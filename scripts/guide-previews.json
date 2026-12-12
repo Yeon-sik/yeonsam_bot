@@ -1,0 +1,589 @@
+{
+  "format": "384-webp-q83-v1",
+  "files": {
+    "LethalCompany/entities/Baboon Hawk.png": [
+      "ca22b35badff34dcd40f7e5083b5d64e2517ee79b7ab219bc976ffa9de9aa8f4",
+      "a0814d0f31cd5390325af75731b4a3ed5dab8ffa9dbeb905b2804b12d0beb613"
+    ],
+    "LethalCompany/entities/Backwater Gunkfish.png": [
+      "f8acbec1a6a8bc1d8f5e55e615af349c42617ecb26e4fdf55200b97feb2b024d",
+      "b3b02950d0633043f2bc52edf38f867613d452e0f3e09fc950297f32e91fce5f"
+    ],
+    "LethalCompany/entities/Barber.png": [
+      "677f728efed5e420beddca6ae4ef19ddad3ba348f9fe2f555b50a94fc749536e",
+      "47663d7205be7bd08189b9466a8196b501057927accfdcc68803f313b3f2931f"
+    ],
+    "LethalCompany/entities/Bracken.png": [
+      "2b6d27be49be7b82db541f61d8fc96abdcf5ae6d5c880bf6debb4b37702a73be",
+      "baba2d4d11d3337fdb9aec9340948ae365d38b3219def0ac4b2e0677f173a47e"
+    ],
+    "LethalCompany/entities/Bunker Spider.png": [
+      "5c16216b851ddfdf1d9d39c61d43f69113754e8168ef40403d99d727bc42c856",
+      "749205e47032b4f8779c21545f4d1d8881b37f3d1703c5491fb6c6b6f7d43b2b"
+    ],
+    "LethalCompany/entities/Butler.png": [
+      "cefa31dbae0ec86551cd2b7712dc55f402aac6376cf50ca4829107ee99993729",
+      "1206475a497c505d69b0b07c3702485b75edcdbd28ccd88e412ae9e2be92f039"
+    ],
+    "LethalCompany/entities/Cadaver Bloom.png": [
+      "aaa88c9ad855987e8af01c5e662823c32af85f3a6bdc68abbd1facd8eb0a36a7",
+      "691dd1f3b34684b8fd8335da710eb9c01fc627803d76c3f8a31fd1ddd1064b16"
+    ],
+    "LethalCompany/entities/Cadaver Growth.png": [
+      "3b9ade529391cdcc9d27bd0698495e75efebf1fc638860394348f458ea1a803c",
+      "f53473808a2411fa4554767f49eba1b6ec9e10371faf12be34dfb99b9c49bf40"
+    ],
+    "LethalCompany/entities/Circuit Bees.webp": [
+      "f9f64a3b44f8f4ec90d19529c4ffd979374756951a809578c7df5a3c22a42ef2",
+      "0743aa2728b9260eca9f5356bfc8c4f5d465a7684de47605d9d9a2bca5e272f9"
+    ],
+    "LethalCompany/entities/Coil Head.png": [
+      "ad4cad313bda506105cfb3403e5d119098044983f4c0d0f3ece697968c711224",
+      "5a0aaccdd173fc8478873c5f1ea8e80bce745eb68fc65ab1d8f671ce9051c61c"
+    ],
+    "LethalCompany/entities/Earth Leviathan.png": [
+      "583f9dca433a7e723b2f94c9bbd487f40892c401c3bc16d91557c1e0d1c2792d",
+      "578448c78c97d1767c914e7bf5c5c207fb364357020d9e859f4099211bfccf6c"
+    ],
+    "LethalCompany/entities/Eyeless Dog.png": [
+      "107605f74a62d79f89e4da5824ff928a8ab489ea19f163486ddbd11cab1d1124",
+      "25d747e6aeb46a9473f4c51837eb46f21287b231d99c332fc970f31a8b6dff4d"
+    ],
+    "LethalCompany/entities/Feiopar.png": [
+      "49a80bbaafde2a829756db4f22b04e39f71f2baba0584e406d3b93424416ad59",
+      "72a70ca676dc829848252bb7e7744f3b3053d12da9a38891ae20ed73ecff9bf0"
+    ],
+    "LethalCompany/entities/Forest Keeper.png": [
+      "854bc046010917408810063110a2eda1bfd25c0fcb3e74f78fd6588ad42b96d3",
+      "5a9ec3de631f9fec739a6c5332663c3dd8c18e9c45add26ff2afb70d12beb904"
+    ],
+    "LethalCompany/entities/Ghost Girl.png": [
+      "db2a13b45354fc1603a98339846c1457f448146ff4bb50f4d15589af48b55e95",
+      "a4ddf187b384725d86fce46e98de5f909a45bd581c1c97ab0bb146152aac6158"
+    ],
+    "LethalCompany/entities/Giant Sapsucker.png": [
+      "a0e529f100e5087abbdfdeb1c9e2811d24bfc1d8f0d553704e9f8529f7305b30",
+      "2314fe75436c3f3c74de64065b3a0a811541e68076ef06a4901ea7dfea9f9f14"
+    ],
+    "LethalCompany/entities/Hoarding Bug.png": [
+      "2134c6c61b814c9b10c3e59b4d1ea3e89fa8c0d99a6db67e4e3cfe164606d7d2",
+      "2272d2a4fdd8c8ef75d44b5ea0f9c37bac1e3fbf67e19a71de352cf25c50b82d"
+    ],
+    "LethalCompany/entities/Hygrodere.png": [
+      "257ef11a7c8179f1e26829674119816dffba3c42634463281150bcfb3b8ac392",
+      "658230d5fafcf904ad2c1eda55ee7baf926b8c04fdce8a733537062446249c79"
+    ],
+    "LethalCompany/entities/Juester.png": [
+      "14dfcc4e239ce2f933b0c5242e94a25f6e27136c6437d3501e41c969a9b4fc3c",
+      "cb00a18a786b3f9f5f5e951ecdd066b9b1581adcd2717df25a26499e09a2501b"
+    ],
+    "LethalCompany/entities/Kidnapper Fox.png": [
+      "b216bb1eaf4f24800e4b73e4980995f09ed509f9d0347ad5d6d086f5cef85211",
+      "60b76a988a2bbbd300f87565c9e87e3bba522e624bdaec5ed6da1d78c3c07b21"
+    ],
+    "LethalCompany/entities/Lasso Man.png": [
+      "417b9e1e7a0a319c6f42d6eef3f0c69f7b2fc9f49b2bc54e79dd28959a557cd3",
+      "58535c89160f6c711dc08a9f426b5c7433c04d62f044b6d610fe819d532fdfd7"
+    ],
+    "LethalCompany/entities/Maneater.png": [
+      "bc1ef966c0d7bb1dc1dd803614834c8f483da5fa1782440c9b3f1c60b37fbc69",
+      "13553f45458a69089eaf4621fcd597ff1fa728d390cc3b99a1738aefa061f160"
+    ],
+    "LethalCompany/entities/Manticoil.webp": [
+      "a895b80dbf39a92e7f19da7fe3d2c684fb8a4bcb66746d2fb7562efbbab07a70",
+      "e8f6b63ddfdc434c4bf77e621ab527c42f32e9f7e9ad1d78c5cddc6f0c31607d"
+    ],
+    "LethalCompany/entities/Mask Hornets.png": [
+      "831cd7f3ff3414f4479a568ab80e3e7ab6db8ffadaee1e5df0bcbd83e183729c",
+      "6e704ee1b99d53b01f01e71e2c036f560e561b2c33f15e0a9df561793ec2bb48"
+    ],
+    "LethalCompany/entities/Masked.png": [
+      "ed98a4aa1aaa48f8fac7dbe46c39ce9f019bcd597b6230e751e8636c585b09d0",
+      "0ec039f49c9169c11a25fb988b39788fc3691f9672dc19cd1011674726a796ad"
+    ],
+    "LethalCompany/entities/Nutcracker.png": [
+      "61a50f8a40394cf9c663b6abfeb3c523d8424970257681b2107165ba4346b058",
+      "b42b6ea5ce49122f57b45492ad5c1ad2fe6b6d7672884b1a384445493519ce01"
+    ],
+    "LethalCompany/entities/Old Bird.png": [
+      "7864511cd724f12fc5e69b573f65d9f8b425f09e03ac9e91967bd72d4cb6628d",
+      "66feab024b9c93e1c089b152271d2532ba608ec4f19f8b4c30a5cb6ecfcf04e4"
+    ],
+    "LethalCompany/entities/Roaming Locust.webp": [
+      "d3c403754cdccc909c7d3afa119d984e1115cda3fe5d632379718e5a8cc96780",
+      "09e54307809450b2c1eb21378c4a7c132fc60bed4e17161e6208b1de6123bac8"
+    ],
+    "LethalCompany/entities/Snare Flea.png": [
+      "9b01d495ed9e492846a4720584bea2ae2c848b298cee129f706df824da3fcd6b",
+      "f7f66a3d552b074bf520eb0dc315cf97e4af8b6ef731c0b5303679793ede4ca0"
+    ],
+    "LethalCompany/entities/Spore Lizard.png": [
+      "dba1541ccf35349adac59d04b479a7887956a9870e5492bd3223588641bbcc96",
+      "eb49f3174b2a25ce162be9cdb711abff257d8265f74ab5971328bb3ae96a5071"
+    ],
+    "LethalCompany/entities/Thumper.png": [
+      "7b0daa9523fe9dc9ddd150c383abee6c97cb7b892fc61764e091653ac0b31354",
+      "a77f3adccdeb87c1081814270c5243042adeba1d01572145919dabed1f3a3492"
+    ],
+    "LethalCompany/entities/Tulip Snake.webp": [
+      "5af0ec58a2b6b37a96c5be4f4e2ff87c04d7a28549fe597550c19ddd4a9af724",
+      "1ed9b01c73904db44d6ac73f1f53848967c8bc12ee7dc5c6987e7dfbc17e4781"
+    ],
+    "LethalCompany/entities/Vain Shrouds.png": [
+      "ee74a371b1056208d89c65169de865f4cd46c49ccbd8b3985b098f03ef048d95",
+      "14a459547d9520aa207fcb7a3a72dfc962543bd3e132b2f1714c2458b0b938cf"
+    ],
+    "LethalCompany/items/extension-ladder.webp": [
+      "7bfb04a26ccb64f8383994bbbfe8a118ffa310760c797da8c87767d28179f3d1",
+      "34688e4c3b029e342f017c54bcaa4c835fc0bc35bd1b2ed153f59527961759a4"
+    ],
+    "LethalCompany/items/flashlight.webp": [
+      "721e18fbd23dfe2c376b53dc2fb771ebfd784152d93fc5d3f849427af3427b3f",
+      "78865b2a6948fe53b86cd274ac2b2623dbcd0ffc4c1aecca79dbc1ba38e5a339"
+    ],
+    "LethalCompany/items/inverse-teleporter.webp": [
+      "c01570dd51dce7b42450c14da311f83e97f61b7cfccd178ec8b02e71197be1b0",
+      "7624844e4be95ee3768f2ddf923e61f0e2bca7d6c22e578883b839cfb8f48a26"
+    ],
+    "LethalCompany/items/jetpack.webp": [
+      "4795d1bcab615417d0938fdb93489e81df710aeea03f7b27cfcba11a60dfe01b",
+      "8c06ac000f780295b39e8512b0e36ed4d5c4e42168f76fb118b7c039f77e0bd4"
+    ],
+    "LethalCompany/items/lockpicker.webp": [
+      "dacba76d9ef0da1b6a68b295969a45ad8aa6affe370e22d682e61c3bd4c32640",
+      "935a96960c2ead2eceee1d3a1865b286ae32a1553a9e01075eb8bdb997fcc6c8"
+    ],
+    "LethalCompany/items/loud-horn.webp": [
+      "b9944e2727e3589b1a9f379cd493a230f4315e5ba8f878a99ce77fe919296b3b",
+      "b011a76a5b1dc5296be5dc4569104c8199578399c060fac60705217acbe0a923"
+    ],
+    "LethalCompany/items/pro-flashlight.webp": [
+      "4b72a28d6e285fa05600df0e66967d2408b7c8f83b7994dbec877457f4db377c",
+      "8436b572d1ffbf6c419bc639dd3045c4ee209cf3870b09b9ca3a61aab606cd72"
+    ],
+    "LethalCompany/items/shovel.webp": [
+      "5caddd9fc75d1c291144994aed32061610630de6a2485175a5b963574f1e2736",
+      "f35f88fc86f6e0dbd938fc0d5896b8a716123f3d5dde0a56529f0a22c22ccbd3"
+    ],
+    "LethalCompany/items/signal-translator.webp": [
+      "62a696f564be7d7d501fc8aa8d4b3fc83061f6fcb0515c894930adc0cfdbf389",
+      "5a6c4ee699761a4d20b33d6208844f5d3db3ce9ae4b0c0e8d1d731b28b4089e2"
+    ],
+    "LethalCompany/items/stun-grenade.webp": [
+      "16f57dd433a6e4dd6f39c0a6394dc9d28305b01a6d0ba45141c71b900142009b",
+      "fbfa8eedeab43ee52c51f6b585b6c865958d493124b16cb67315482dd30726e4"
+    ],
+    "LethalCompany/items/teleporter.webp": [
+      "60e98297f6034c2df935bc8dc800adc89a854aa6d730c60f647d05b053265977",
+      "54864154c0be151bf37f49cef45bd2ad9d4f2c662e4d8e1ba06e594100eb7167"
+    ],
+    "LethalCompany/items/tzp-inhalant.webp": [
+      "3d7d77e3cc318d3a96606e0a5ace6a39c78c63d43ce7d7ff88ddaba90e3cffdd",
+      "954742f85c61e4034c92fb04b0ee1a9b4f793828f3b093ea1d73c90d0d9c613a"
+    ],
+    "LethalCompany/items/walkie-talkie.webp": [
+      "f8165b557b368adc93aaa181d423617a0d168f352cc9cc61d7e21e39737af63f",
+      "53236e5822cf9835f930b8b14bc4b95ceec2934428460187241c5ee5f3daa523"
+    ],
+    "LethalCompany/items/zap-gun.webp": [
+      "8cc410ea0a6e61c29f0886914af00244f789191b8f086073993eaa6f2c59c901",
+      "27e954c31685b4a50dd768a0c1826ab8351cff46970e4236ba8b394d92ecdda3"
+    ],
+    "LethalCompany/mods/bepinexpack.png": [
+      "d674921f6262ccfb403c414f31f1e147110da04446674cc985fe4e5cff1b14d6",
+      "19bda4cc44266b356348ce0adc2dece0e185fe828e93f029f873447c323a2b1a"
+    ],
+    "LethalCompany/mods/biodiversity.png": [
+      "511c544b33179d43161b2cd1f9b1ce4d13f51c1743b7bcb706d6c5fd252f367f",
+      "ee90bacc6e13ef9c7b01c7b0613d71381943c534fe28525ea3c24858927914ef"
+    ],
+    "LethalCompany/mods/brutal-company-minus.png": [
+      "6284da305f6334e40703b67008fc2d04557e908f73218083d593a7e72501b484",
+      "d1fab2970a8501f2e9e5d538ebca4b7de78d6f4ad0a49e07339b8ace6c57223f"
+    ],
+    "LethalCompany/mods/facility-meltdown.png": [
+      "bcd3f5486cfd12f4b7a69009d5fac88601a0e0c152623e0d9f75d6c02cc4e47f",
+      "a1d479a9a37e6f6eb522a78475b6ff2c1581c2feabce25f666e96281787bbdc1"
+    ],
+    "LethalCompany/mods/general-improvements.png": [
+      "e194905a6428ef4a7516958772e7f34e5ecb42ff442cc847010ffb1aa7444125",
+      "48e2ab79565928009485afdd744c963e96c8f40fdb278b29cc23945fb41bdb46"
+    ],
+    "LethalCompany/mods/lategame-upgrades.png": [
+      "497082176ade8969edd30f0a81a8b25375ab120ed442f54e21b1856c049319bd",
+      "9632934466c3d298216ddd324c2c7b5c99b6801f16e23743eb8a2eeebc22e0f3"
+    ],
+    "LethalCompany/mods/lckr.png": [
+      "7c6130b3708eb158aa7202a8c6551f3326c9678354e25f35f9ba95fad75fcbe4",
+      "b3238a1e8c6aa58740661e0cc15e3d8a505fd7d3b8498d46a692f4c704b37b47"
+    ],
+    "LethalCompany/mods/lethal-level-loader.png": [
+      "ffd4413400887e789ea57f7a3f60064fc526e617a9f8263ff3501d95ab7df751",
+      "3905caf48b63ff2cab6edc374bdf93044284c427cb12980f1f12ea64e0f10ef4"
+    ],
+    "LethalCompany/mods/lobby-control-experimental.png": [
+      "93e3e7595df10e83ff71b086d0e18fef8d102df031b222cb17b61a3f3c1fba1e",
+      "fa27337832b5266a71599720de65d797752a9458e82bcb797e2608079466f3d3"
+    ],
+    "LethalCompany/mods/morecompany.png": [
+      "1c962db7f986c27306618f17ca63d65e60f6d4c79f428e39c03dec80b39aa798",
+      "b32ce0f7edda0a2758b4c001070baab32725b03a9b12adcb38b5b9d0b342d9a4"
+    ],
+    "LethalCompany/mods/reserved-flashlight-slot.png": [
+      "b836b7f3bd1c9b8d69f2629e54968aa10b57e247df4606de39dea5d173ec516c",
+      "f6e40db40ec0d24f3eded7a08f3750ae52d477fa122517854141ee25bc882c5c"
+    ],
+    "LethalCompany/mods/reserved-item-slot-core.png": [
+      "b9572c7f4ebf337e5b317c895dd57783afc1db5dc917a459430c881b2e8a836f",
+      "7e325da95a2dcb88f39d79270515670fbc62385104072a003bdf7e15d7170ee0"
+    ],
+    "LethalCompany/mods/sell-bodies-fixed.png": [
+      "7aba53915a92d08d8c42eb8e7d080c54d406ec00f7e0282aec8885949670d365",
+      "6d70b4a6109f9c363025a800c0c2c0e6592b3c9c4a303606060f87f06f7e2be5"
+    ],
+    "REPO/entities/Animal.png": [
+      "b262048ad19767c5109e737f93f4341b55e81e96d7a9abc3b85bfac08a76c3a2",
+      "ed1ed85e6d96eb4877fb8b4ef209cea7c99960055fc441b18f34cb118cb35b85"
+    ],
+    "REPO/entities/Apex Predator.png": [
+      "a98acf37068ee27ce2719f200a74b4516c17ddd8775d996e09ab2cf696a5c68a",
+      "9fabfe13d3e3ca480e6fe51ff594d576062676533fd9d58fb1339a0e63c53a5a"
+    ],
+    "REPO/entities/Bangers.png": [
+      "d02a11793b0830ec82a4b30aa98308a7db3b3a72d94c3fe4ef38e1bb3d28d33d",
+      "b4106d88ca1a2103b337f5066248c9ff6d421c40da16547fb0e7bcc6b488ad25"
+    ],
+    "REPO/entities/Bella.png": [
+      "0af414e6e083786f8524e9d635ee190b48952f7d4e63d9b9a418e556b0ec7150",
+      "2c326a66349e9b775902bcfe899052db074a3eddce724c709aaf7a433f2cdb56"
+    ],
+    "REPO/entities/Birthday Boy.png": [
+      "083d813388a238eb6ee17bbd4f68f5e5ac0ee10986b2ee2c854da0d2d8ead27d",
+      "207c9bf6f32855111996fb591e4c145d14f9fa8bd2ce664d61209274c85a7046"
+    ],
+    "REPO/entities/Bowtie.png": [
+      "63ad9fa67d3935c3daf517292cef523c58c88ddf605df1bb48a9ae6b9eeb1787",
+      "2bc1c8604772c8d46abea977043f83de52e45f7607f2ae04ceb00ca1a855aa45"
+    ],
+    "REPO/entities/Chef.png": [
+      "a92e5c1142a91a7a4ccae2ccbae177c585a57caf400cead3b0f063eed3901714",
+      "220e3e91e34f86b6330c8534e4a2de25793d34435fe1d424ad4b3ed561d5776b"
+    ],
+    "REPO/entities/Cleanup Crew.png": [
+      "0be4a9a309080b0b88918ede8834db02c05471032f7494784345d448a61b5b82",
+      "a4a9f32670ddcd26675291bc7fd911a8f16b28962a4d0c0fa63ca3cc027762d0"
+    ],
+    "REPO/entities/Clown.png": [
+      "8424bdfe6593e3d0933520cd719b6b439c59e73f9e70a028e4ec63a64eec8fd3",
+      "982c6d9bab98c4c240ace747be3cb2a63e28b915a733f4d9d7349a11254360a4"
+    ],
+    "REPO/entities/Elsa.png": [
+      "564e0b57d14db0c4cacebbd5bb4574e29482c26253bfb17f09d50427fda9d5d0",
+      "548efa88bf3ddcaedc6b4b782cf8080a20c88d0636fdcf353b768860b00964d1"
+    ],
+    "REPO/entities/Gambit.png": [
+      "34a62074cfbb1928e73d5de60c48703a81b7cdbdc747a84086ca904adeecea6d",
+      "def91d86ec13a04b51e8d678b359e8f6052aadeb916dfefad21d260fefe84ebb"
+    ],
+    "REPO/entities/Gnomes.png": [
+      "8b9faf6eb1991d69814275fe2a9df36de55d3b0b9e23460ed5f059e3b9d24d56",
+      "99ffd042e5621020aaa36cf982f561e922cd6a83f362bebb4a7cf9248f38b7ca"
+    ],
+    "REPO/entities/Headgrab.png": [
+      "7c962ad2da92485c682582e835359b8f631e70285558ea312e12862004de1a7f",
+      "b348b1dff784d6861d333a96c00bec67d1ac4fee2f374d52a415fdf3f82a1257"
+    ],
+    "REPO/entities/Headsman.png": [
+      "c751c9b7d882726d6133520f817539135569bfe340524008c3d6be173961a900",
+      "9cdaac0c858e4f9d05568b840bb90cbfba70ae128680cf91f5a4531c30e2a118"
+    ],
+    "REPO/entities/Heart Hugger.png": [
+      "a95367ad290572600e6ed7aabf5807b6e4ea0fb486f6d34938f55dddb24f86ee",
+      "2c12e7102417e756f9d506a02dafe6756c5b198d3e0abe58902f850fc25626cf"
+    ],
+    "REPO/entities/Hidden.png": [
+      "9cb7c503c0f42301bee6526097985b3da9b5a2628e07fadcc684d0cfd0ad5e63",
+      "6633b739c15447cfd1357b8b6b37bab33d94c615731f40d6aa06c589f4a6f61d"
+    ],
+    "REPO/entities/Huntsman.png": [
+      "88cbf86e999aeb979571212c6bcfec485383efc731fdb0142b965c6433c2f350",
+      "b070c22461f50bd05330699738f580de0890ca8382481c94de0c8f9ff2d2d562"
+    ],
+    "REPO/entities/Loom.png": [
+      "2ab668e53ca8d061360a70841050e56b6151d9d580404ccc5290cea84d04cd59",
+      "669dcdf9500308bbfb69a3b98dd719a33cf49291115fae8b60c3928297817181"
+    ],
+    "REPO/entities/Mentalist.png": [
+      "621b8fc45967e9e6e5c82e70add7b0430f89ed005204202b56d1dba970e34012",
+      "5a46ed3005abde71148d0e1e5d1d3f3d8382982690ffdeff180dc144c74de9df"
+    ],
+    "REPO/entities/Oogly.png": [
+      "75cb784519470f3368f65f3b0e13f404b663864c139b748ef31398bf8ff871e1",
+      "6f2913f44635a8b2e35d1b48ca5bde33920dc04624ad76c41581a8bf9936effb"
+    ],
+    "REPO/entities/Peeper.png": [
+      "3a7103c48bcbe163f17333f254d944f636d1f7e14544403c0ea8933e1d5fde2c",
+      "297bb45bd265b68cd3a334eee3a22df3fd0187bfb1c23b78a8c49c76b66fc670"
+    ],
+    "REPO/entities/Pony.png": [
+      "abe096e5935ea8d4accde3085213dae70ebb631e0779547f5566466d45560950",
+      "f71875f10371af8ec967ea54a8d2ab319c6e70c7907b98d6c44e6c71dda2daf2"
+    ],
+    "REPO/entities/Reaper.png": [
+      "2d1470cd5e068c2452088dc70a6873755fb19c7ffec7a9f3bc91b972a0b571b0",
+      "0b5827c5c07a59f5ae16c77252d1966ba280e9a6c9e07524c0dff901a88c0341"
+    ],
+    "REPO/entities/Robe.png": [
+      "e23528df374e63461f4be2be79ca0d3ebba99b586a21046be00479ada98e9ae5",
+      "dbb7255e9a03657b744a6fa8b371d3a698a9b23d5d4bcd8ccd8d73003df03a30"
+    ],
+    "REPO/entities/Rugrat.png": [
+      "5c1ab0670509b99bd38d994892d70d4777e998d08b887ccbba8b27090d6e52c8",
+      "031fdf96fabf8bfd1b5af957f360533fb027d2289871bff99966ec9298185b55"
+    ],
+    "REPO/entities/Shadow Child.png": [
+      "8ac37b9875269d175d47347a1f61575777b5ef3282a1b6eedde86f702425deaf",
+      "46b081bd3bd76778269a21c8e1d8caabf4f214b5b423e3b6fee124348d2439c1"
+    ],
+    "REPO/entities/Spewer.png": [
+      "4b31b2b9d8d118aea01fb2e77f79ee0c4af5f42bc4243da978f2e2873be3e813",
+      "02320e81447f06c1c0fe4ee5e3cbad1f5767fcc9d0f288da0c387f9eda4e80c7"
+    ],
+    "REPO/entities/Tick.png": [
+      "a2f1d161a06653837c131c6b6fd25b26952e9a2c85f76435ad76c7a6f0a4f615",
+      "d54b3e0c823abd437d40e4d65ea6b83fb00426e170311c0855b22b73dfd73ec6"
+    ],
+    "REPO/entities/Trudge.png": [
+      "7b24371c61db2c162034cb23e40242876ca02607781de08249819ea4fbf4bc61",
+      "7b6d198c0abed8544fbde918a4c4ffa5fae00c023785359a3bac384b984450d7"
+    ],
+    "REPO/entities/Upscream.png": [
+      "c26e6bdca94cab9398e66f8be5c018f8d6b25a7522b6d3b6d72735b6e94b8233",
+      "c75b32e8fa2923df6c0b4c02c1ca18c0392b6006873bb8c9ef7520904ad12a52"
+    ],
+    "REPO/items/cart.webp": [
+      "8a6b4338fc6e7c3115edbbb545e7566d6939f1b796db4747cd83d36a4655d08e",
+      "3a51081bf447d6703c4e46c89e8b128247fa4a95642a4c41bd4fef2aef7215f5"
+    ],
+    "REPO/items/defibro.webp": [
+      "666cb426ddf0139b2755cecc4a4f443a180d476ffefa5d0613ee76cd0e4b64d4",
+      "150bb5006abf65da0bf7bc0e7bbe138ac7a74aea9df11f352336c02052d83802"
+    ],
+    "REPO/items/energy-crystal.webp": [
+      "e1d2e0b85b13b2007976cb8eb77a9bb5e1efa26b42f38afb5e36a7979b51558a",
+      "f41e8561e9984a9152ef36d9885037cfedd35a43256e2b13328701a249961593"
+    ],
+    "REPO/items/extra-jump.webp": [
+      "33482bafa250c93b1b872b0b1301fe30ac66ad08527ab1b9e96ff634c13b6c10",
+      "100a6d2b34a5fdcb5dd0cec7670a6683931b53822540cbe39a161729d822ea0b"
+    ],
+    "REPO/items/extraction-tracker.webp": [
+      "42e5ef4b5380a8a47d73f5395a7d5bf8d5d875e8303adede59b76acf21406bcd",
+      "ac4041192a1944783780818eab93e6de64cd3511c14435545d04728b3271cafb"
+    ],
+    "REPO/items/feather-drone.webp": [
+      "6613c36e807fe1b4ecfb4df3fb81853d1118ce28b191d7e1342a283c87d6205a",
+      "5b7acf4c8ed525359007ea6756de79131bb8a59593e53fc7de5c290674fdf0ee"
+    ],
+    "REPO/items/frying-pan.webp": [
+      "0f42ca90e54588a0e1c04fe93fd6146989c766576682c363677abd5658ee2911",
+      "011c111dd5ad1d8c59cbb613e8c15bc5bb9546174e7eaafb24fa2603805ce80b"
+    ],
+    "REPO/items/grenade.webp": [
+      "29aff22dd264250b5e27649a76cc4838db33574d6b9568a7bd0b7e3e2e7e0043",
+      "8b349f4925c3c5d029574e4100b3785b295cdd8b37d9aae561af292a584f1657"
+    ],
+    "REPO/items/gun.webp": [
+      "1a462f0f484b51dc333795e9950236bb09f1f61b56b3b3b96046f1568cb03802",
+      "3d9ec9e98ca572abc0791c610a59e608314670045109856cabf8302146c22fde"
+    ],
+    "REPO/items/hauler.webp": [
+      "b359d54ad13303c8c2c6a8022d4430829750317611f05c688a514bd37d65a3a5",
+      "de9a9bec9d441348258110eb12466a50a1ce8222e77089f3354488e1f67f7d6e"
+    ],
+    "REPO/items/health-upgrade.webp": [
+      "059f9f8058e30032cbb3375f5aa17a8eeaf65e970ba5100387fc956959a08367",
+      "029489593b72d6e14c7171322bf1513d1c4365dbb9ad3d7de40fa1462c88b7bb"
+    ],
+    "REPO/items/human-adventure-cable.png": [
+      "058f53ee30995d8ef63f8a625a47a51560097d905789b809912a4d1a84af4db2",
+      "250741be5ff38dde89bf4bf2f44efcdc2a6ba7c782612ba9f923edefa3df0f21"
+    ],
+    "REPO/items/human-gun.png": [
+      "008375c219b21003211ee402c171dbd3b2f429aaf98fc2ce9c894ab05167823e",
+      "6130c28ef5651673459f861c7cdd06689ba3710f8787b3303cbc2677e2d9d5cb"
+    ],
+    "REPO/items/inflatable-hammer.webp": [
+      "55c1101298357b7d8bb08dcbcde7de28cd7eb281f37b3ff26095ca43ebbe1ae3",
+      "8d9d4a53a0912669a1fcd2aacd985746d69ec426e8c4b1391446547d1a373a6d"
+    ],
+    "REPO/items/large-health-pack.webp": [
+      "3e5de974d1e6f337e8884bed837af2b0d1242cceef90b363562f46356c5b62ec",
+      "59ea237c8d8981e8b398f861294326d2d206e5642fe42a20ff3c613eedc6c2aa"
+    ],
+    "REPO/items/leaf-blower.webp": [
+      "d26327fd3317f3dc97dd70dbb903160f84623c880b3c5259f37a27bdd595066b",
+      "aec7792093e8f5dbe14a88d735dd2d381bcb8aff4273ee1a22ac1cbea10afa64"
+    ],
+    "REPO/items/map-player-count-upgrade.webp": [
+      "9d46d2c04b01f626d3d1775284b1f5fd8f4ad2a44a331d93d090f34774054cb5",
+      "1b92bd3823334e3a03351bbdac96668d3de105d97657acd61e9374dbeebd1120"
+    ],
+    "REPO/items/medium-health-pack.webp": [
+      "49744a32a92ddaa524bdfae06cf35c7c08bc17521b77ea24b48516e46ec7d198",
+      "caf27036d7c995ccc816df583c34061479a6d22eba4db0a093685d242e150cd7"
+    ],
+    "REPO/items/pocket-cart.webp": [
+      "30d2c0c79ae38dca6ec7ffa57abb135e3773232fd4971d86f29071a1a5ab85ed",
+      "51b7d6c61a548fa06792b6672fa04f7e7380c3c49c61e516347b3c93a8131cbe"
+    ],
+    "REPO/items/range-upgrade.webp": [
+      "b37c1ffa588b9c095eb76070c2fc3ad0c90937c264851e116ffc504c3790c33d",
+      "b9919b60734d3b4b0140afd279bce3e66876ee17d9fe691647719a08be2bb905"
+    ],
+    "REPO/items/recharge-drone.webp": [
+      "754894434a4d16d8bf67ee3d1a8345030674d6f6222a793b66d45ad784bf9ab0",
+      "900d497b05674826dee9922787e2c1de4008ada91d4529bdcc49db65d75d3f8e"
+    ],
+    "REPO/items/recharge-orb.png": [
+      "04b425335c39a7581c0eef18a14e76bf734c65fec2a00ff9e23c341ad14497f4",
+      "d6ec71edbf26168920d5e89719706956ef81cd6073f4bfecbbc1d908dc13a9b2"
+    ],
+    "REPO/items/roll-drone.webp": [
+      "bbe14454a890dc01e454f2b7dc54e921f4b46397d58140fa188b470e815e451b",
+      "2a86901f52b662b1c8bc935c9fc3f7fceaf2def093d8669ae10cef817f5f8876"
+    ],
+    "REPO/items/roll-staff.webp": [
+      "1057c94b3293f95c0f0bc2cded6a330d06aee2e03e79fe8e902e2536676f4ac3",
+      "300003910305589c89bb1ae137a109e0e1794e37c07042e9e92ec3cd0664dadc"
+    ],
+    "REPO/items/rubber-duck.webp": [
+      "b610ec9c42eb9763bfdb8a4132a5b2d1eb534ca87a77028dba86f90b057db232",
+      "47ef14530b36e69f3604baf64a7c8e41a8c45f07e2c2f1bcca517953f836795d"
+    ],
+    "REPO/items/scout.webp": [
+      "f19a1f627cf21ba2285a69d21091eab87d7be3eb7d4ceeadaf65792dd316ce2c",
+      "673b44a1e61382f4f112358727fbc7e3132526190a258860abf016cbbe7d9fe8"
+    ],
+    "REPO/items/semibot-walkies.webp": [
+      "c9a02b12cb27b8b0a5188be307614777ab3580130464277486c37012249cadb4",
+      "c657a88a8b4990e4a4b403b69caea22eb21e81c81e4cbbbc6121dbee4281156d"
+    ],
+    "REPO/items/shockwave-grenade.webp": [
+      "f529a3f5ffb7729ee72537514615fde5c83776db3c96590f232f39652ba8c6a5",
+      "026b4c4c7e05ed4fd9b7c2b4adc6320e7d3377c1b5ed7c435fb5d4502fa6583a"
+    ],
+    "REPO/items/shockwave-mine.webp": [
+      "6474b1c38a718ede71e2551202494f1903b38f81136aea652139dbd72ce4e303",
+      "590c81b3ec48f555badc493eb5625b2c005bbc8fa7bed5d8de645e58cc21c07e"
+    ],
+    "REPO/items/sledge-hammer.webp": [
+      "db0c75ffc4c97e475cd42cb84d96b0d8b87bcc73a2388a362d1c2fed360d7ba4",
+      "debf3dfd7b9e8983166b2e4ac51d44580cd2f6f052d950b9531008f6438636a3"
+    ],
+    "REPO/items/small-health-pack.webp": [
+      "6e60a12dc27a283a6eb947ee2b262522731d70cdcddc3b71f300615649fad38b",
+      "207aaf2d0c232a257edcedd91363792b7965aec3b2fa8d3a169032cc331f19af"
+    ],
+    "REPO/items/sprint-speed-upgrade.webp": [
+      "144baddf65308d3e58e5c542b5c95887e7230bdf31fda75bc86db6ebedc5c2db",
+      "53b1d95f35374df419c286ebe38ceea014377b626fead6ea8bd6bb67e24d03a0"
+    ],
+    "REPO/items/stamina-upgrade.webp": [
+      "20102181d2ab114fa9e2868e3502717b4abc41ada77a04a62002bfcf3e08b70e",
+      "f3be9becfff072d0d5a8a38b108cb03785480fa3e8a0dc73fdc53cc1dba1c98e"
+    ],
+    "REPO/items/strength-upgrade.webp": [
+      "5b1db3be0f9688e41b108ce4d0d5f65c1b5e18fbccccc284996f6a909cc845bf",
+      "4ff3994742fd1f0a5e88ba07773bf25d7b65b433c617e44d52ec123485838b8e"
+    ],
+    "REPO/items/stun-grenade.webp": [
+      "2e3820c8bbc1503b3de9e0a69aa3e5af72725decaa72aedd9af3b7f00c1285fa",
+      "20c2d992b849a84435f387d95daba98860070af6027fcf2c2ca83a0ac0ba9a50"
+    ],
+    "REPO/items/stun-mine.webp": [
+      "4775314f672d681f08a49251c6b992645ea1c1b5981d303cdf6be4c091f2fed9",
+      "ccd953ff99f3366bc04c698f20b456d59a74c6749e99ec8faf4e11545fd46782"
+    ],
+    "REPO/items/sword.webp": [
+      "0c3a629437c8d80eef5a5c110753bb6a353d18ec10a13f12ea4a02c8fd2bd1c1",
+      "50df026555137d757fd6a5970a8e1274c9e0664a5ee9e7ab254b442ee03e3765"
+    ],
+    "REPO/items/tumble-launch-upgrade.webp": [
+      "079258dbd92e975c76e64148479fc376449e842af6e3c594422f36029bdc8856",
+      "f7cb01c2393dd52b7d2bd881bae5cfcceb1c6ce970ed833f8b804ad1d7ae50ce"
+    ],
+    "REPO/items/valuable-tracker.webp": [
+      "47a791b39403c1b120635a94f0a46a9404fc60e586ba9a00be0290b41a086c54",
+      "1c0aa3e6780c7a9f8e4a10c2ba3b97103bb895ea7605b1a24ca4a390d005f3eb"
+    ],
+    "REPO/items/void-staff.webp": [
+      "80d6b0e7b7ce1e4bbb8fa3bb98db34aa70d7d55d2c3f3084c9ce5efa26c6debd",
+      "2540df6a304f545fb16b659d795301e08dd234203c7bbeb9cad2917d82bd6774"
+    ],
+    "REPO/items/zero-gravity-drone.webp": [
+      "208411c0aeaf740fd66ff73314702a9350d8f15fd83d1477f221eaac40ceed00",
+      "1a8c27020fee5c62c3e2f0cef513471c20966877aa315ee9697599fd33faea48"
+    ],
+    "REPO/items/zero-gravity-orb.webp": [
+      "b77e527141d662c602ae18cabe5ad63c19347abb93cd2a9e4caa558e21c4640a",
+      "db60e5348a760d6749d1229717c7403ee184bac06cbae1dbc36e900e5c8977ec"
+    ],
+    "REPO/items/zero-gravity-staff.webp": [
+      "6c3820e002533219c61ba675a64cee2868fec76671ca9f5709ff20d0ea62d41f",
+      "8299b40d9853ee43f41a2122cd7931d2c6051f6720ded20b9c27baa70a7543e7"
+    ],
+    "REPO/mods/bepinex-pack.png": [
+      "d674921f6262ccfb403c414f31f1e147110da04446674cc985fe4e5cff1b14d6",
+      "19bda4cc44266b356348ce0adc2dece0e185fe828e93f029f873447c323a2b1a"
+    ],
+    "REPO/mods/better-truck-heals.png": [
+      "b30b67ca36426fd933a2c9c301b751ff2ddfc93ca059a6ff75890135c052ab76",
+      "31a1977b5ccc4b84f77bb58c2696705b48b6067356b0d6f0a25679e9611dce91"
+    ],
+    "REPO/mods/enemy-report.png": [
+      "67283278627eefa0d24fa0b464fe27e5a5e8bc07c7d9eaa45112ba8904c7d843",
+      "bb7bce966f07d20e70871657c4a8df4486d23e4e4bef407862a42d7fd33f2a18"
+    ],
+    "REPO/mods/map-vote.png": [
+      "caa3a900fa90513e3c4bb6a296a4b76b44bc30a9dd7944308cd66f5cdd00f3aa",
+      "5285782ef8e6dbbeac3b1b66315e133b03838a1887d1b7c71bb31362d93d951e"
+    ],
+    "REPO/mods/more-head.png": [
+      "3078d01f320fcea89e535b63a4fd3b7b8d83c10d0f735ade77d7a182e51390bb",
+      "52346b8e5b2d80e86408e159b6a2360d358b4ccd3fc6bb1816ddf621a2aa8ddf"
+    ],
+    "REPO/mods/more-players-simple.png": [
+      "eae17d614721c9e61bbe41f6b16fb027d0ceb285c0ab798453924ef00ffb9109",
+      "a7698f0e5694a25c763ff969006e9844c49581ef3a75c6ec6fad4b8feb2a401a"
+    ],
+    "REPO/mods/more-upgrades.png": [
+      "8e6a081e1e6919635bc04aa58ff529c11b0f53cc665b9c5f44fdf11ae86f549e",
+      "6128f348df27ed1afdb8b1d20f75e8271fb1ffbe16123ab4f0de138af2797f21"
+    ],
+    "REPO/mods/repo-config.png": [
+      "51346861aed7636416fa782a4aff9f04515d35f0e851ef03007017a03ff815d8",
+      "c919a7df8b9fb46e55a918f4359778d439a28032fefd45cc326565cabdd01d98"
+    ],
+    "REPO/mods/repo-fidelity.png": [
+      "aab07c9b395a04686be9089cf31989fe440d8027cb12557816e19a9b132396c5",
+      "d4713808cc5f9eda6c23d41ade912b8b04ddbc08c189d0ba4c675d1bdf4b93f7"
+    ],
+    "REPO/mods/repolib.png": [
+      "346dc6428ada7f138a0340c4f2d26abc02fd61ee14d1660a40e49dd3d641c5ab",
+      "e68ca6f57ad8036234c7fb0a16bc7460ab6c4b5bd254b26b918a74161261393b"
+    ],
+    "REPO/mods/rpkp.png": [
+      "d4db3f687fe1ef45b93d5ccc143b276ecc1712d66320aaf7b177c64f385bec07",
+      "46350d8f35e9847d129898134ddad5fddf2353dad2989ba06b91125aaf9e6d91"
+    ],
+    "REPO/mods/shared-upgrades-plus.png": [
+      "a75cc89926c4e0be26b5c07f2f9a8c06ccd2849013321e63b030760869651efb",
+      "93a2880f2030f18708f16dbf34ab15e664a9765fa1701211b30e9e7aed56e10d"
+    ],
+    "yeonsam-avatar.png": [
+      "d275482e184a107d16f0255bb6725959739c69fff0714d6ac4f48eb111232f8f",
+      "2d4546d6745114c8f4d840106526c9a844104cbcfd22ef3bef4ad10c92d14c36"
+    ]
+  }
+}

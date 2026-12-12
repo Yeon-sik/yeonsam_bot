@@ -10,7 +10,12 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DOCS_ROOT = REPO_ROOT / "docs"
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-from sync_game_fallbacks import discover_game_sources, read_inline_fallback  # noqa: E402
+from sync_game_fallbacks import (  # noqa: E402
+    GUIDE_INDEX,
+    discover_game_sources,
+    read_inline_fallback,
+    render_guide_index,
+)
 
 
 class _LocalAssetParser(HTMLParser):
@@ -62,6 +67,98 @@ def _iter_nested_image_references(node: object, path: tuple[str, ...] = ()) -> l
 
 
 class StaticSiteContractTests(unittest.TestCase):
+    def test_public_pages_load_search_and_guide_styles(self):
+        for page in DOCS_ROOT.rglob("*.html"):
+            with self.subTest(page=page.name):
+                parser = _LocalAssetParser()
+                parser.feed(page.read_text(encoding="utf-8"))
+                refs = parser.references
+                assets = "./assets" if page.parent == DOCS_ROOT else "../assets"
+                self.assertLess(refs.index(f"{assets}/guide-index.js"), refs.index(f"{assets}/navigation.js"))
+                if page.name == "index.html" or page.parent == DOCS_ROOT / "games":
+                    self.assertIn(f"{assets}/scroll-motion.js", refs)
+                if page.parent == DOCS_ROOT / "games":
+                    self.assertIn(f"{assets}/guide.css", refs)
+                    self.assertLess(refs.index(f"{assets}/guide-visuals.js"), refs.index(f"{assets}/game-page.js"))
+                    self.assertLess(refs.index(f"{assets}/navigation.js"), refs.index(f"{assets}/game-page.js"))
+
+    def test_home_topic_links_match_the_versioned_guides(self):
+        parser = _LocalAssetParser()
+        parser.feed((DOCS_ROOT / "index.html").read_text(encoding="utf-8"))
+        for _, page, game in discover_game_sources():
+            if not game.get("release"):
+                continue
+            prefix = f"./games/{page.name}#"
+            with self.subTest(game=page.name):
+                expected = {prefix + category["id"] for category in game["guides"]}
+                self.assertEqual(expected, {ref for ref in parser.references if ref.startswith(prefix)})
+
+    def test_starter_links_target_existing_records_in_the_same_game(self):
+        for _, page, game in discover_game_sources():
+            if not game.get("release"):
+                continue
+            with self.subTest(page=page.name):
+                records = {
+                    f"{topic['id']}-{entry['id']}"
+                    for topic in game["guides"]
+                    for group in topic.get("groups", [])
+                    for entry in group.get("entries", [])
+                }
+                starter = next(topic for topic in game["guides"] if topic["id"] == "starter")
+                self.assertFalse(starter["entrySelectable"])
+                self.assertEqual(len(starter["groups"]), 3)
+                for step in starter["groups"]:
+                    self.assertTrue(step["items"])
+                    self.assertTrue(step["related"])
+                    self.assertFalse(set(step["related"]) - records)
+
+    def test_offline_search_index_matches_guides_and_routes(self):
+        sources = discover_game_sources()
+        code = GUIDE_INDEX.read_text(encoding="utf-8")
+        self.assertEqual(code, render_guide_index(sources))
+        self.assertTrue(code.startswith("window.YEONSAM_GUIDE_INDEX = ["))
+        entries = json.loads(code.split(" = ", 1)[1].removesuffix(";\n"))
+        by_href = {entry["href"]: entry for entry in entries}
+        self.assertEqual(len(entries), len(by_href), "Duplicate guide links")
+
+        expected = set()
+        for _, page, game in sources:
+            self.assertTrue(page.is_file())
+            path = f"./games/{page.name}"
+            expected.add(path)
+            for category in game["guides"]:
+                section = f"{path}#{category['id']}"
+                expected.add(section)
+                expected.update(f"{path}#monster-{m['id']}" for m in category.get("monsters", []))
+                for group in category.get("groups", []):
+                    expected.update(f"{section}-{item['id']}" for item in group.get("entries", []))
+        self.assertEqual(set(by_href), expected)
+
+        for href, entry in by_href.items():
+            with self.subTest(href=href):
+                self.assertEqual(set(entry), {"game", "topic", "title", "keywords", "href", "image"})
+                self.assertTrue(all(isinstance(value, str) for value in entry.values()))
+                self.assertEqual(bool(entry["topic"]), "#" in href)
+                if entry["image"]:
+                    self.assertTrue(entry["image"].startswith("./games/"))
+                    self.assertTrue((DOCS_ROOT / unquote(entry["image"])).is_file())
+
+        self.assertIn("포니", by_href["./games/REPO.html#monster-pony"]["title"])
+        self.assertIn("Charging Orb", by_href["./games/REPO.html#items-recharge-orb"]["keywords"])
+        self.assertIn("Shovel", by_href["./games/LethalCompany.html#items-shovel"]["keywords"])
+        self.assertIn("배그", by_href["./games/PUBG.html"]["keywords"])
+        self.assertEqual(by_href["./games/Thunderstore.html#install-run"]["topic"], "설치부터 실행")
+
+    def test_pages_use_the_yeonsam_icon_and_avatar(self):
+        for page in DOCS_ROOT.rglob("*.html"):
+            with self.subTest(page=page.name):
+                assets = "./assets" if page.parent == DOCS_ROOT else "../assets"
+                self.assertIn(f'rel="icon" href="{assets}/yeonsam.ico"', page.read_text(encoding="utf-8"))
+        home = (DOCS_ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('src="./assets/yeonsam-avatar.png"', home)
+        self.assertIn('src="./assets/yeonsam-canine.webp"', home)
+        self.assertIn('property="og:image" content="./assets/yeonsam-canine.webp"', home)
+
     def test_inline_game_fallbacks_match_shared_json(self):
         sources = discover_game_sources()
         self.assertGreater(len(sources), 0)
@@ -126,7 +223,9 @@ class StaticSiteContractTests(unittest.TestCase):
         ):
             with self.subTest(command=command):
                 self.assertIn(command, index_html)
-        self.assertIn("일반 할인율 추적이 아니라", index_html)
+        self.assertIn("기간 한정 무료 배포", index_html)
+        self.assertIn("일반 할인 상품은 제외", index_html)
+        self.assertIn("YeonsamBot.exe", index_html)
 
     def test_pubg_canonical_name_and_korean_alias_are_consistent(self):
         json_path = DOCS_ROOT / "games" / "PUBG" / "PUBG.json"

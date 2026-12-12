@@ -1,0 +1,150 @@
+.guide-tools, .guide-actions, .guide-dialog header, .gallery-controls, .library-heading, .library-row, .library-row a, .compare-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 18px;
+}
+.guide-tools, .guide-actions { justify-content: start; flex-wrap: wrap; }
+.guide-tools { margin: -6px 0 14px; }
+.guide-actions { gap: 4px 18px; margin-top: 12px; }
+.guide-tools button, .guide-actions button, .guide-dialog button, .offline-tools button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0;
+    background: none;
+    color: var(--text-muted);
+    border: none;
+    min-height: 44px;
+    font-size: .91rem;
+    font-weight: 700;
+}
+.guide-actions [aria-pressed="true"], .guide-tools button:first-child, .guide-dialog button[data-copy-compare] { color: var(--aqua); }
+.guide-actions [aria-pressed="true"]::before {
+    content: "";
+    width: 9px;
+    height: 13px;
+    background: currentColor;
+    clip-path: polygon(0 0,100% 0,100% 100%,50% 70%,0 100%);
+}
+.guide-tools [data-library] { margin-left: auto; }
+.guide-tools button:hover, .guide-actions button:hover, .guide-dialog button:hover, .library-row a:hover,
+.offline-tools button:hover { color: var(--pink); }
+.guide-tools svg, .guide-dialog svg, .expand-image svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.expand-image { display: block; position: relative; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.expand-image svg {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    padding: 5px;
+    height: 29px;
+    width: 29px;
+    background: var(--black);
+    border-radius: 6px;
+    color: var(--text-muted);
+}
+.expand-image:hover svg { color: var(--pink); }
+.guide-dialog {
+    --stat-color: var(--aqua);
+    color: var(--text);
+    width: min(620px, 100% - 24px);
+    max-width: none;
+    max-height: 90dvh;
+    padding: 0;
+    background: var(--black);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overscroll-behavior: contain;
+}
+body:has(.guide-dialog[open]) { overflow: hidden; }
+.guide-dialog::backdrop { background: rgb(5 5 16 / .8); }
+.guide-dialog header {
+    position: sticky;
+    top: 0;
+    background: var(--black);
+    z-index: 2;
+    padding: 10px 12px 10px 24px;
+    border-bottom: 1px solid var(--line);
+}
+.guide-dialog header button { min-width: 44px; }
+.guide-dialog h2 { font: 700 clamp(1.05rem, 3vw, 1.32rem) var(--display); margin: 0; }
+.guide-dialog h3 { font-size: 1rem; margin-block: 18px 10px; }
+.tool-body { padding: clamp(14px, 3vw, 24px); }
+.tool-note, .missing-value { color: var(--text-muted); font-size: .88rem; }
+.tool-note { margin: 12px 0 0; }
+.tool-note a { color: var(--aqua); text-decoration: underline; }
+.library-row { min-height: 56px; border-bottom: 1px solid var(--line); }
+.library-row img { object-fit: contain; }
+.library-row a { color: var(--text); flex: 1; justify-content: start; min-height: 44px; }
+.library-row button, .gallery-controls button { padding: 0 10px; }
+.gallery-image { width: 100%; height: min(60dvh, 560px); display: block; object-fit: contain; }
+.guide-dialog button:disabled { opacity: .6; cursor: default; }
+.guide-calc, .compare-pickers { display: grid; gap: 16px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.guide-calc label, .compare-pickers label { display: grid; gap: 6px; color: var(--text-muted); font-size: .875rem; }
+.guide-dialog input, .guide-dialog select {
+    padding: 8px;
+    min-width: 0;
+    width: 100%;
+    border: 1px solid var(--pink-line);
+    background: var(--surface);
+    color: var(--text);
+    min-height: 44px;
+    border-radius: 6px;
+    font: 1rem var(--body);
+}
+.guide-calc output { display: grid; grid-column: 1 / -1; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+.guide-calc strong { font-size: 1.2rem; color: var(--aqua); }
+.guide-calc .stat-track, .compare-table .stat-track { margin-top: 4px; display: block; }
+.guide-dialog[data-kind="compare"] { width: min(940px, 100% - 20px); }
+.compare-pickers { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.compare-info { margin: 10px 0; }
+.compare-info button { flex: none; }
+.compare-info p, .tool-body > p:first-child { margin: 0; }
+.compare-scroll { overflow-x: auto; }
+.compare-hint { color: var(--text-muted); font-size: .85rem; margin: 0 0 8px; }
+.compare-table { width: 100%; border-spacing: 0; table-layout: fixed; min-width: calc(96px + 172px * var(--columns)); text-align: left; }
+.compare-table th:first-child { width: 96px; position: sticky; left: 0; background: var(--black); z-index: 1; color: var(--pink); }
+.compare-table td, .compare-table th { padding: 12px; border-bottom: 1px solid var(--line); font-size: .93rem; }
+.compare-table td { vertical-align: top; }
+.compare-table thead th { background: var(--surface); }
+.compare-table a { display: flex; align-items: center; gap: 6px; color: var(--aqua); flex-wrap: wrap; }
+.compare-table img { object-fit: contain; }
+.patch-history { padding: 0; list-style: none; }
+.patch-history li { padding: 10px 0; border-top: 1px solid var(--line); }
+.patch-history strong { color: var(--aqua); }
+.patch-history time { margin-left: 12px; font-size: .87rem; color: var(--text-muted); }
+.patch-history p { margin: 4px 0 0; }
+.patch-history a, .moon-overview > a { color: var(--pink); }
+.offline-tools { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--text-muted); }
+.offline-tools button { margin-right: 16px; color: var(--aqua); }
+.offline-tools output { display: block; font-size: .86rem; }
+
+@media (max-width: 620px) {
+    .compare-pickers { gap: 6px; }
+    .compare-pickers select { padding: 4px; font-size: .925rem; }
+    .guide-calc { grid-template-columns: 1fr; gap: 10px; }
+    .guide-tools { gap: 4px 14px; }
+    .guide-tools button { font-size: .86rem; gap: 4px; }
+    .guide-dialog header { padding-left: 14px; }
+    .compare-info { align-items: start; gap: 6px; flex-wrap: wrap; }
+    .compare-table { min-width: calc(72px + 130px * var(--columns)); }
+    .compare-table th:first-child { width: 72px; }
+    .compare-table td, .compare-table th { padding: 10px 6px; font-size: .86rem; }
+    .compare-table .hp-value { flex-wrap: wrap; }
+    .compare-table .hp-value svg { display: none; }
+    .subtab-list:has(:nth-child(6)) .subtab-button { font-size: .83rem; padding-inline: 3px; }
+}
+@media (max-width: 370px) {
+    .guide-tools svg { display: none; }
+    .guide-tools { column-gap: 9px; }
+    .subtab-list:has(:nth-child(6)) { display: grid; grid-template-columns: repeat(3, 1fr); }
+}

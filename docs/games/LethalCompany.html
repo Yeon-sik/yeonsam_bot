@@ -4,7 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lethal Company</title>
+    <link rel="icon" href="../assets/yeonsam.ico">
     <link rel="stylesheet" href="../assets/styles.css">
+    <link rel="stylesheet" href="../assets/guide.css">
+    <link rel="stylesheet" href="../assets/guide-tools.css">
+    <script src="../assets/guide-index.js" defer></script>
+    <script src="../assets/navigation.js" defer></script>
+    <script src="../assets/scroll-motion.js" defer></script>
+    <script src="../assets/guide-visuals.js" defer></script>
+    <script src="../assets/guide-calculators.js" defer></script>
+    <script src="../assets/guide-compare.js" defer></script>
+    <script src="../assets/guide-tools.js" defer></script>
+    <script src="../assets/guide-offline.js" defer></script>
     <script src="../assets/game-page.js" defer></script>
 </head>
 <body data-game-json="./LethalCompany/LethalCompany.json">
@@ -12,17 +23,118 @@
     <script id="game-data-fallback" type="application/json">
 {
     "slug": "LethalCompany",
+    "aliases": [
+        "리썰 컴퍼니",
+        "리설 컴퍼니"
+    ],
     "name": "Lethal Company",
-    "profileImage": "./LethalCompany/LethalCompany_Profile.jpg",
+    "profileImage": "./LethalCompany/steam-header.jpg",
+    "release": {
+        "version": "v81",
+        "releasedAt": "2026-04-17",
+        "verifiedAt": "2026-12-13",
+        "history": [
+            {
+                "version": "v81",
+                "releasedAt": "2026-04-17",
+                "summary": "다인 등 일부 달의 실내 생물 출현 비율과 함선 가구의 행운이 할당량에 반대로 적용되던 문제를 고쳤습니다. 커뮤니티에 재게시된 공지를 참고했습니다.",
+                "url": "https://www.reddit.com/r/lethalcompany/comments/1snp1bv/update_no_notes/"
+            },
+            {
+                "version": "v80",
+                "releasedAt": "2026-04-05",
+                "summary": "마치의 지형을 바꾸고 숲 생물 3종을 추가했습니다. 상점에서 산 도구는 전용 칸에 넣을 수 있습니다.",
+                "url": "https://steamcommunity.com/games/1966720/announcements/detail/516365152240535510"
+            },
+            {
+                "version": "v73",
+                "releasedAt": "2025-10-04",
+                "summary": "시계와 사탕이 나오지 않던 문제를 고치고 저택 침실과 차고에서 일부 생물의 이동 경로를 수정했습니다.",
+                "url": "https://steamcommunity.com/games/1966720/announcements/detail/535488328615593671"
+            }
+        ],
+        "highlights": [
+            "v81 핫픽스에서 일부 달의 실내 생물 출현과 할당량 계산 오류를 수정했습니다.",
+            "v80에서 마치의 지형을 바꾸고 숲 생물 3종과 상점 도구 전용 칸을 추가했습니다."
+        ],
+        "sources": [
+            {
+                "label": "v81 공개 빌드 22825947",
+                "url": "https://steamdb.info/app/1966720/depots/#branches"
+            },
+            {
+                "label": "핫픽스 공지 재게시",
+                "url": "https://www.reddit.com/r/lethalcompany/comments/1snp1bv/update_no_notes/"
+            },
+            {
+                "label": "v80 공식 패치 노트",
+                "url": "https://store.steampowered.com/news/app/1966720/view/1828894815563326"
+            }
+        ]
+    },
     "description": {
         "genre": "협동 생존 호러",
-        "summary": "폐시설을 탐사하며 자원을 회수하고, 팀 단위로 할당량을 채우는 협동 생존형 게임입니다.",
+        "summary": "버려진 달의 시설에서 스크랩을 회수해 회사에 팔고, 기한 안에 팀 할당량을 채우세요.",
         "details": [
-            "긴장감 있는 탐사 흐름이 핵심입니다.",
-            "맵 이해도, 팀 커뮤니케이션, 탈출 타이밍이 생존 효율을 크게 좌우합니다."
+            "착륙 전에 터미널에서 moons로 날씨를 확인하고, 귀환 시각과 집결할 출구를 정하세요.",
+            "상점 도구 전용 칸에 손전등이나 무전기를 넣으면 일반 칸을 스크랩 운반에 쓸 수 있습니다."
         ]
     },
     "guides": [
+        {
+            "id": "starter",
+            "label": "입문",
+            "title": "첫날, 스크랩을 함선까지 가져오기",
+            "aliases": [
+                "초보",
+                "뉴비",
+                "첫 판",
+                "첫날",
+                "게임 설치",
+                "친구 합류",
+                "버전 불일치",
+                "리썰 입문",
+                "리설 입문"
+            ],
+            "entrySelectable": false,
+            "groups": [
+                {
+                    "title": "팀원과 버전을 맞추고 행선지 정하기",
+                    "items": [
+                        "Steam에서 설치한 뒤 모드 없이 한 번 실행하세요. 친구 방에 들어가지 못하면 먼저 모두 같은 버전인지 확인하세요. 정식판으로 모일 때는 게임 속성에서 베타 참여를 끕니다.",
+                        "모드를 쓴다면 같은 프로필 코드를 가져오세요. 서버 목록에 모드 로더 표시가 같아도 각 모드의 버전은 다를 수 있습니다.",
+                        "터미널에서 moons를 입력해 날씨를 확인하세요. 날씨가 무난하다면 입장료가 없고 함선에서 시설까지 가까운 실험(Experimentation)부터 시작해 보세요.",
+                        "처음 내리면 입구를 찾은 뒤 뒤돌아보세요. 함선이 어느 방향인지 먼저 알아 두면 짐을 들고 나올 때 덜 헤맵니다."
+                    ],
+                    "related": [
+                        "maps-experimentation",
+                        "terminal-moons"
+                    ]
+                },
+                {
+                    "title": "흩어지기 전에 복귀 약속 정하기",
+                    "items": [
+                        "어느 출구에서 언제 다시 만날지 정하세요. 무전기가 있다면 함선 담당자와 탐사조가 한 대씩 켜고 서로 들리는지 확인하세요.",
+                        "한 명이 갈림길을 지날 때마다 ‘입구에서 오른쪽 두 번’처럼 돌아올 길을 말로 남겨 보세요."
+                    ],
+                    "related": [
+                        "items-walkie-talkie",
+                        "terminal-monitor"
+                    ]
+                },
+                {
+                    "title": "첫 짐부터 함선에 내려놓기",
+                    "items": [
+                        "손전등은 도구 전용 칸에 두고 일반 칸은 스크랩에 쓰세요. 공장에서는 돌아서기 전에 복도 끝도 비춰 보세요.",
+                        "첫 짐을 함선에 내려놓고 팀원 위치와 남은 시간을 확인하세요. 텔레포터로 팀원을 데려오면 들고 있던 짐은 현장에 남으니, 짐을 옮길 때는 직접 돌아오세요."
+                    ],
+                    "related": [
+                        "items-flashlight",
+                        "items-teleporter"
+                    ]
+                }
+            ]
+        },
         {
             "id": "monsters",
             "label": "몬스터",
@@ -32,7 +144,7 @@
                 "verifiedAt": "2026-08-11",
                 "method": "공식 Steam 패치와 공개 브랜치 빌드를 먼저 고정한 뒤, 현재 공개 빌드의 Assembly-CSharp 동작과 유지보수 위키의 Entity·무기·히트박스·출현표를 교차 확인했습니다. 실전 팁은 이 동작과 충돌하지 않는 항목만 채택했습니다.",
                 "notes": [
-                    "Steam은 한국어를 공식 지원하지 않으므로 nameKr는 공식 번역이 아니라 기존 저장소·커뮤니티 별칭입니다. 사실을 오도한 Feiopar와 Vain Shroud의 기존 한국명은 제거하고 비공식 음역임을 표시했습니다.",
+                    "한국어 명칭은 커뮤니티에서 쓰는 별칭과 비공식 음역입니다. 게임 내 도감과 대조할 때는 영문명을 확인하세요.",
                     "health의 삽·칼 횟수는 애니메이션 스윙 수가 아니라 피해가 정상 등록된 유효 타격 수입니다. 벽, 시체, 낮은 히트박스와 V81 Snare Flea 판정 결함 때문에 실제 스윙 수는 늘 수 있습니다.",
                     "구버전 Shovel 표의 Bracken 3회, Hoarding Bug·Snare Flea 2회 범위는 다중 콜라이더 중복 피해 기록이므로 현재 기본 수치로 사용하지 않습니다.",
                     "샷건은 거리에 따라 개체 피해가 5·3·2로 달라집니다. Manticoil은 샷건 면역이고 Maneater 성체와 Cadaver Bloom은 한 발당 최대 1 피해이므로 일괄적인 '샷건 1~2대' 표기를 사용하지 않습니다.",
@@ -53,6 +165,11 @@
                         "label": "SteamDB public branch and build 22825947",
                         "url": "https://steamdb.info/app/1966720/depots/",
                         "type": "build-metadata"
+                    },
+                    {
+                        "label": "V81 핫픽스 내역 · 커뮤니티 재게시",
+                        "url": "https://www.reddit.com/r/lethalcompany/comments/1snp1bv/update_no_notes/",
+                        "type": "community"
                     },
                     {
                         "label": "Steam language support",
@@ -415,7 +532,7 @@
                     "health": "삽 무효 / 칼 무효(무한 HP)",
                     "stun": "기절 가능",
                     "loot": "없음",
-                    "versionNote": "Earth Leviathan은 활성 여부와 관계없이 제거할 수 있지만 일반 무기 처치는 불가능합니다."
+                    "versionNote": "V80부터 숲의 거인처럼 다리를 밟아 무너뜨릴 수 있습니다. 돌아갈 때 쓸 우회로를 미리 확인하세요."
                 },
                 {
                     "id": "kidnapper-fox",
@@ -494,7 +611,7 @@
                     "health": "삽 4회 / 칼 4회 / 샷건 4회",
                     "stun": "기절 가능",
                     "loot": "처치 시 원래 플레이어 시체 복원",
-                    "versionNote": "V80 추가. 모든 비즉사 피해가 한 번에 1로 제한되므로 현재 JSON의 처치 불가 표기는 오류입니다."
+                    "versionNote": "V80에서 추가됐습니다. 감염자가 숨진 뒤 모습을 바꾸므로 함선 모니터에 동료 표시가 남아 있어도 먼저 생존 여부를 확인하세요."
                 },
                 {
                     "id": "cadaver-growth",
@@ -510,7 +627,7 @@
                     "health": "삽 무효 / 칼 무효(Weed Killer로 관리)",
                     "stun": "기절 무효",
                     "loot": "없음",
-                    "versionNote": "V80 추가. 무기 처치 대상인 Cadaver Bloom과 제거 불가능한 Cadaver Growth를 분리해 설명해야 합니다."
+                    "versionNote": "V81 핫픽스로 제초제가 시체 풀의 증식을 잠시 멈추게 하는 효과가 복구됐습니다. 효과가 끝나면 다시 번질 수 있습니다."
                 },
                 {
                     "id": "feiopar",
@@ -526,7 +643,7 @@
                     "health": "삽 4회 / 칼 4회",
                     "stun": "기절 가능",
                     "loot": "없음",
-                    "versionNote": "V80 추가. 현재 JSON의 한국명 '늑대'와 삽 3회는 오류입니다. nameKr는 공식명이 아닌 영문명의 비공식 음역입니다."
+                    "versionNote": "V80에 추가된 숲의 포식자입니다. 서약(Vow)과 행진(March)에서 나무 사이를 지날 때 뒤쪽까지 살피세요."
                 },
                 {
                     "id": "ghost-girl",
@@ -590,7 +707,7 @@
                     "health": "삽 무효 / 칼 무효",
                     "stun": "기절 무효",
                     "loot": "없음",
-                    "versionNote": "현재 JSON의 outside 분류와 물가·건물 숨기 전략은 반대입니다. Butler 개별 페이지의 오래된 Adamance 출현표가 있으나 현재 Butler 자연 출현은 Rend, Dine, Artifice입니다."
+                    "versionNote": "집사가 자연 출현하는 렌드·다인·아티피스의 실내에서 만날 수 있습니다."
                 },
                 {
                     "id": "spore-lizard",
@@ -620,10 +737,11 @@
                     "health": "삽 무효 / 칼 무효(Weed Killer로 제거)",
                     "stun": "기절 대상 아님",
                     "loot": "없음",
-                    "versionNote": "V80에서 재추가. 기술적으로 적 개체가 아닌 식물이며, 기존 '허무한 가리개 / 보라색 풀'은 사실과 달라 영문명의 비공식 음역만 표기했습니다."
+                    "versionNote": "V80에서는 함선 바로 옆에서 자라기 시작하지 않지만, 다른 곳에서 퍼져 함선까지 닿을 수 있습니다."
                 },
                 {
                     "id": "company-monster",
+                    "imagePage": "https://lethal-company.fandom.com/wiki/File:Jeb_Image.png",
                     "section": "company",
                     "name": "The Company Monster",
                     "nameKr": "컴퍼니 몬스터 / 젭 (커뮤니티 별칭)",
@@ -635,7 +753,7 @@
                     "health": "삽 무효 / 칼 무효(판매 창구 안쪽의 비전투 대상)",
                     "stun": "기절 대상 아님",
                     "loot": "없음; 판매한 스크랩을 회수해 크레딧으로 정산",
-                    "versionNote": "정상 플레이 위협이지만 기존 JSON에는 누락돼 있었습니다. nameKr는 커뮤니티 별칭이며 정상 이미지 에셋이 없어 image는 생략했습니다."
+                    "versionNote": "젭(Jeb)은 커뮤니티에서 쓰는 별칭입니다."
                 }
             ]
         },
@@ -643,85 +761,149 @@
             "id": "maps",
             "label": "맵",
             "title": "맵 공략",
+            "description": "탐사할 수 있는 달 11곳입니다. 터미널에 영문명을 입력하고 이동 비용과 날씨를 확인한 뒤 confirm으로 출발하세요. 출현 수치는 실내·외 각 구역의 기본 비율입니다.",
+            "research": {
+                "gameVersion": "V81 · 공개 빌드 22825947",
+                "verifiedAt": "2026-12-13",
+                "method": "Steam 업데이트 공지와 커뮤니티 위키를 대조해 숲 지형, 이동 비용과 주요 생물의 기본 출현 비율을 정리했습니다.",
+                "notes": [
+                    "각 구역의 대표 생물만 골랐습니다. 한 판에서 만날 확률은 시각, 날씨, 다른 생물의 출현 여부에 따라 달라집니다.",
+                    "44-Liquidation은 미출시 지역이라 일반 게임에서 이동할 수 없습니다."
+                ],
+                "sources": [
+                    {
+                        "label": "Steam · 숲 지형과 실내 구조 변경",
+                        "url": "https://steamcommunity.com/app/1966720/announcements/?l=english",
+                        "type": "official"
+                    },
+                    {
+                        "label": "공개 빌드 기록",
+                        "url": "https://steamdb.info/app/1966720/depots/",
+                        "type": "build-metadata"
+                    },
+                    {
+                        "label": "달별 이동 비용",
+                        "url": "https://lethal-company.fandom.com/wiki/Moons",
+                        "type": "maintained-wiki"
+                    },
+                    {
+                        "label": "달별 기본 출현 비율",
+                        "url": "https://lethal-company.fandom.com/wiki/Entity",
+                        "type": "maintained-wiki"
+                    },
+                    {
+                        "label": "March 지형과 비상구",
+                        "url": "https://lethal-company.fandom.com/wiki/March",
+                        "type": "maintained-wiki"
+                    },
+                    {
+                        "label": "Liquidation 개발 상태",
+                        "url": "https://lethal-company.fandom.com/wiki/Liquidation",
+                        "type": "maintained-wiki"
+                    },
+                    {
+                        "label": "V81 핫픽스 내역 · 커뮤니티 재게시",
+                        "url": "https://www.reddit.com/r/lethalcompany/comments/1snp1bv/update_no_notes/",
+                        "type": "community"
+                    }
+                ]
+            },
             "groups": [
                 {
                     "id": "beginner",
                     "label": "초급",
-                    "title": "초급 행성",
-                    "description": "무료로 진입할 수 있는 초반 행성입니다. 기본 동선과 외부 위협 파악에 적합합니다.",
+                    "title": "초급 달",
+                    "description": "이동 비용 없이 기본 동선과 외부 위협을 익힐 수 있습니다.",
                     "entries": [
                         {
                             "id": "experimentation",
+                            "imagePage": "https://lethal-company.fandom.com/wiki/File:Experimentationmap.jpg",
                             "name": "Experimentation",
                             "nameKr": "실험",
                             "price": 0,
-                            "terminalCommand": "41 experimentation",
-                            "description": "기본 시작 행성입니다. 시설까지 거리가 짧고 시야가 비교적 단순해 입문용으로 좋습니다.",
+                            "terminalCommand": "experimentation",
+                            "aliases": [
+                                "41 experimentation"
+                            ],
+                            "description": "함선에서 시설까지 이동 거리가 짧습니다. 공장형 실내에서는 V80부터 일반 복도 끝에도 스크랩이 생기므로 돌아서기 전에 끝까지 비춰 보세요.",
                             "spawnMonsters": [
                                 {
                                     "name": "Bunker Spider",
                                     "nameKr": "거미",
-                                    "chance": "내부 25.55%"
+                                    "chance": "실내 기본 25.33%"
                                 },
                                 {
                                     "name": "Snare Flea",
                                     "nameKr": "올가미 벼룩",
-                                    "chance": "내부 22.47%"
+                                    "chance": "실내 기본 22.27%"
                                 },
                                 {
                                     "name": "Eyeless Dog",
                                     "nameKr": "눈 없는 개",
-                                    "chance": "외부 출현, 낮음"
+                                    "chance": "외부 기본 55.56%"
                                 }
                             ]
                         },
                         {
                             "id": "assurance",
+                            "imagePage": "https://lethal-company.fandom.com/wiki/File:Assurancemap.jpg",
                             "name": "Assurance",
                             "nameKr": "보장",
                             "price": 0,
-                            "terminalCommand": "220 assurance",
-                            "description": "절벽과 고저차가 있지만 가치 높은 스크랩 기대치가 좋은 편입니다. 사다리 동선 숙지가 중요합니다.",
+                            "terminalCommand": "assurance",
+                            "aliases": [
+                                "220 assurance"
+                            ],
+                            "description": "절벽과 고저차 때문에 올라갈 때와 내려올 때의 체감 거리가 다릅니다. 짐을 싣기 전에 사다리 위치를 확인하고, 돌아올 때는 땅이 흔들리는 구간을 피하세요.",
                             "spawnMonsters": [
                                 {
                                     "name": "Snare Flea",
                                     "nameKr": "올가미 벼룩",
-                                    "chance": "내부 25.91%"
+                                    "chance": "실내 기본 26.57%"
                                 },
                                 {
                                     "name": "Bunker Spider",
                                     "nameKr": "거미",
-                                    "chance": "내부 19.22%"
+                                    "chance": "실내 기본 19.71%"
                                 },
                                 {
-                                    "name": "Forest Giant",
+                                    "name": "Forest Keeper",
                                     "nameKr": "숲의 거인",
-                                    "chance": "외부 출현, 낮음"
+                                    "chance": "외부 기본 0.52%"
                                 }
                             ]
                         },
                         {
                             "id": "vow",
+                            "imagePage": "https://lethal-company.fandom.com/wiki/File:Vowmap.jpg",
                             "name": "Vow",
                             "nameKr": "서약",
                             "price": 0,
-                            "terminalCommand": "56 vow",
-                            "description": "숲과 다리 구간이 인상적인 무료 행성입니다. 외부 시야 관리와 팀 단위 이동이 중요합니다.",
+                            "terminalCommand": "vow",
+                            "aliases": [
+                                "56 vow"
+                            ],
+                            "description": "V80에서 숲이 더 울창해졌습니다. 다리 앞에서 일행을 기다릴 때는 나무 사이로 접근하는 페이오파와 숲의 거인을 함께 살피세요.",
                             "spawnMonsters": [
                                 {
-                                    "name": "Forest Giant",
+                                    "name": "Forest Keeper",
                                     "nameKr": "숲의 거인",
-                                    "chance": "외부 출현, 높음"
+                                    "chance": "외부 기본 42.92%"
                                 },
                                 {
                                     "name": "Snare Flea",
                                     "nameKr": "올가미 벼룩",
-                                    "chance": "내부 13.33%"
+                                    "chance": "실내 기본 12.66%"
                                 },
                                 {
                                     "name": "Bunker Spider",
                                     "nameKr": "거미",
-                                    "chance": "내부 11.11%"
+                                    "chance": "실내 기본 10.55%"
+                                },
+                                {
+                                    "name": "Feiopar",
+                                    "nameKr": "페이오파",
+                                    "chance": "외부 기본 42.92%"
                                 }
                             ]
                         }
@@ -730,81 +912,108 @@
                 {
                     "id": "intermediate",
                     "label": "중급",
-                    "title": "중급 행성",
-                    "description": "무료지만 외부 위협과 이동 거리가 커집니다. 탈출 경로와 시간 감각이 중요합니다.",
+                    "title": "중급 달",
+                    "description": "이동 비용은 없지만 회수 거리가 길어집니다. 착륙 직후 귀환 경로를 확인하세요.",
                     "entries": [
                         {
                             "id": "offense",
+                            "imagePage": "https://lethal-company.fandom.com/wiki/File:Offensemap.jpg",
                             "name": "Offense",
                             "nameKr": "공세",
                             "price": 0,
-                            "terminalCommand": "21 offense",
-                            "description": "바위 언덕과 긴 외곽 동선이 특징입니다. 내부는 광산형 비중이 높아 시야 확보가 어렵습니다.",
+                            "terminalCommand": "offense",
+                            "aliases": [
+                                "21 offense"
+                            ],
+                            "description": "광산형 실내가 자주 나옵니다. V80부터 주 동굴 외에도 작은 동굴이 생기므로 갈림길마다 복귀 방향을 표시하세요.",
                             "spawnMonsters": [
                                 {
                                     "name": "Baboon Hawk",
                                     "nameKr": "개코매",
-                                    "chance": "외부 출현, 중간"
+                                    "chance": "외부 기본 28.44%"
                                 },
                                 {
                                     "name": "Bunker Spider",
                                     "nameKr": "거미",
-                                    "chance": "내부 19.30%"
+                                    "chance": "실내 기본 18.93%"
                                 },
                                 {
                                     "name": "Thumper",
                                     "nameKr": "덤퍼",
-                                    "chance": "내부 출현, 중간"
+                                    "chance": "실내 기본 22.22%"
                                 }
                             ]
                         },
                         {
                             "id": "march",
+                            "imagePage": "https://lethal-company.fandom.com/wiki/File:MarchMapNew.jpg",
                             "name": "March",
                             "nameKr": "행진",
                             "price": 0,
-                            "terminalCommand": "61 march",
-                            "description": "연못 중심의 대형 무료 행성입니다. 3개의 화구 출구가 있어 숙련되면 회수 루트를 넓게 짜야 수 있습니다.",
+                            "terminalCommand": "march",
+                            "aliases": [
+                                "61 march"
+                            ],
+                            "description": "V80에서 외부가 깊은 물웅덩이와 나무다리가 이어지는 습지로 바뀌었습니다. 정문 외에 비상구가 세 곳이니 출구별로 짐을 모을 장소를 정하세요.",
                             "spawnMonsters": [
+                                {
+                                    "name": "Backwater Gunkfish",
+                                    "nameKr": "백워터 건크피쉬",
+                                    "chance": "실내 기본 17.91%"
+                                },
                                 {
                                     "name": "Bunker Spider",
                                     "nameKr": "거미",
-                                    "chance": "내부 20.32%"
+                                    "chance": "실내 기본 17.63%"
                                 },
                                 {
-                                    "name": "Forest Giant",
+                                    "name": "Forest Keeper",
                                     "nameKr": "숲의 거인",
-                                    "chance": "외부 출현, 중간"
+                                    "chance": "외부 기본 34.41%"
                                 },
                                 {
                                     "name": "Eyeless Dog",
                                     "nameKr": "눈 없는 개",
-                                    "chance": "외부 출현, 중간"
+                                    "chance": "외부 기본 26.34%"
+                                },
+                                {
+                                    "name": "Feiopar",
+                                    "nameKr": "페이오파",
+                                    "chance": "외부 기본 15.05%"
                                 }
                             ]
                         },
                         {
                             "id": "adamance",
+                            "imagePage": "https://lethal-company.fandom.com/wiki/File:Adamance_moon_map.png",
                             "name": "Adamance",
                             "nameKr": "아다먼스",
                             "price": 0,
-                            "terminalCommand": "20 adamance",
-                            "description": "절벽과 낙하 구간이 위협적인 행성입니다. 바분 호크와 외곽 이동 실수가 겹치기 쉬운 편입니다.",
+                            "terminalCommand": "adamance",
+                            "aliases": [
+                                "20 adamance"
+                            ],
+                            "description": "절벽 옆의 수풀이 시야를 가립니다. 다리를 건너기 전에 우회로를 확인하고, 실내에서 시체 풀이 보이면 포자에 노출되지 않도록 돌아가세요.",
                             "spawnMonsters": [
                                 {
                                     "name": "Baboon Hawk",
                                     "nameKr": "개코매",
-                                    "chance": "외부 출현, 높음"
+                                    "chance": "외부 기본 55.32%"
                                 },
                                 {
                                     "name": "Bunker Spider",
                                     "nameKr": "거미",
-                                    "chance": "내부 15.27%"
+                                    "chance": "실내 기본 11.49%"
                                 },
                                 {
                                     "name": "Snare Flea",
                                     "nameKr": "올가미 벼룩",
-                                    "chance": "내부 10.34%"
+                                    "chance": "실내 기본 7.72%"
+                                },
+                                {
+                                    "name": "Cadaver Growth",
+                                    "nameKr": "시체 풀",
+                                    "chance": "실내 기본 37.66%"
                                 }
                             ]
                         }
@@ -813,156 +1022,156 @@
                 {
                     "id": "advanced-special",
                     "label": "상급 및 특수",
-                    "title": "상급 및 특수 행성",
-                    "description": "유료 진입 또는 특수 규칙이 붙는 고난도 행성입니다. 팀 운영과 장비 완성도가 크게 중요합니다.",
+                    "title": "상급 및 특수 달",
+                    "description": "이동 비용이 드는 달입니다. 렌드·다인·타이탄 외에 터미널 목록에 숨겨진 엠브리온과 아티피스도 포함합니다.",
                     "entries": [
                         {
                             "id": "rend",
+                            "imagePage": "https://lethal-company.fandom.com/wiki/File:Rend_Map_Log_Update_2024011.png",
                             "name": "Rend",
                             "nameKr": "렌드",
                             "price": 550,
-                            "terminalCommand": "85 rend",
-                            "description": "안개와 설원이 겹치는 고난도 행성입니다. 저택형 내부가 자주 떠서 시야와 길 찾기가 까다롭습니다.",
+                            "terminalCommand": "rend",
+                            "aliases": [
+                                "85 rend"
+                            ],
+                            "description": "눈과 안개에 가려 귀환 경로를 놓치기 쉽습니다. 저택에서 나온 팀원이 짐을 맡길 지점과 함선으로 출발할 시각을 미리 정하세요.",
                             "spawnMonsters": [
                                 {
                                     "name": "Nutcracker",
                                     "nameKr": "호두까기 인형",
-                                    "chance": "내부 24.10%"
+                                    "chance": "실내 기본 23.42%"
                                 },
                                 {
                                     "name": "Bracken",
-                                    "nameKr": "브래킀",
-                                    "chance": "내부 출현, 중간"
+                                    "nameKr": "브래켄",
+                                    "chance": "실내 기본 11.94%"
                                 },
                                 {
-                                    "name": "Forest Giant",
+                                    "name": "Forest Keeper",
                                     "nameKr": "숲의 거인",
-                                    "chance": "외부 출현, 중간"
+                                    "chance": "외부 기본 44.78%"
                                 }
                             ]
                         },
                         {
                             "id": "dine",
+                            "imagePage": "https://lethal-company.fandom.com/wiki/File:DineMap.png",
                             "name": "Dine",
                             "nameKr": "다인",
                             "price": 600,
-                            "terminalCommand": "7 dine",
-                            "description": "절벽과 안개가 겹치는 설원 행성입니다. 길이 복잡해 팀 간 이탈이 잊고 회수 시간이 길어집니다.",
+                            "terminalCommand": "dine",
+                            "aliases": [
+                                "7 dine"
+                            ],
+                            "description": "V81 핫픽스로 실내 생물의 출현 비율이 획일적으로 적용되던 오류가 수정됐습니다. 드문 개체도 다시 등장하므로 출구 쪽 동선을 비워 두세요.",
                             "spawnMonsters": [
                                 {
                                     "name": "Nutcracker",
                                     "nameKr": "호두까기 인형",
-                                    "chance": "내부 6.98%"
+                                    "chance": "실내 기본 5.77%"
                                 },
                                 {
                                     "name": "Jester",
                                     "nameKr": "제스터",
-                                    "chance": "내부 출현, 중간"
+                                    "chance": "실내 기본 5.77%"
                                 },
                                 {
                                     "name": "Eyeless Dog",
                                     "nameKr": "눈 없는 개",
-                                    "chance": "외부 출현, 중간"
+                                    "chance": "외부 기본 14.39%"
+                                },
+                                {
+                                    "name": "Cadaver Growth",
+                                    "nameKr": "시체 풀",
+                                    "chance": "실내 기본 11.54%"
                                 }
                             ]
                         },
                         {
                             "id": "titan",
+                            "imagePage": "https://lethal-company.fandom.com/wiki/File:Titanmap.png",
                             "name": "Titan",
                             "nameKr": "타이탄",
                             "price": 700,
-                            "terminalCommand": "8 titan",
-                            "description": "최고 수준 보상을 기대할 수 있지만 내부 규모와 외부 접근 위험이 모두 큽니다.",
+                            "terminalCommand": "titan",
+                            "aliases": [
+                                "8 titan"
+                            ],
+                            "description": "넓은 실내에서 길을 잃기 쉽습니다. 수색 구간을 나누고, 외부 계단으로 짐을 나르기 전에 눈 없는 개가 근처에 있는지 확인하세요.",
                             "spawnMonsters": [
                                 {
                                     "name": "Nutcracker",
                                     "nameKr": "호두까기 인형",
-                                    "chance": "내부 12.84%"
+                                    "chance": "실내 기본 11.64%"
                                 },
                                 {
-                                    "name": "Coil-head",
+                                    "name": "Coil-Head",
                                     "nameKr": "코일 헤드",
-                                    "chance": "내부 출현, 중간"
+                                    "chance": "실내 기본 9.67%"
                                 },
                                 {
                                     "name": "Eyeless Dog",
                                     "nameKr": "눈 없는 개",
-                                    "chance": "외부 출현, 중간"
+                                    "chance": "외부 기본 65.04%"
                                 }
                             ]
                         },
                         {
                             "id": "embrion",
+                            "imagePage": "https://lethal-company.fandom.com/wiki/File:Embrion_Map.png",
                             "name": "Embrion",
                             "nameKr": "엠브리온",
                             "price": 150,
-                            "terminalCommand": "5 embrion",
-                            "description": "버려진 전장 느낌의 특수 행성입니다. 올드 버드가 핵심 변수로 작동합니다.",
+                            "terminalCommand": "embrion",
+                            "aliases": [
+                                "5 embrion"
+                            ],
+                            "description": "숨겨진 유료 달입니다. 올드 버드가 많이 배치되므로 착륙 직후 함선에서 정문까지 엄폐물을 확인하세요.",
                             "spawnMonsters": [
                                 {
                                     "name": "Old Bird",
                                     "nameKr": "올드 버드",
-                                    "chance": "외부 출현, 매우 높음"
+                                    "chance": "외부 기본 86.96%"
                                 },
                                 {
                                     "name": "Nutcracker",
                                     "nameKr": "호두까기 인형",
-                                    "chance": "내부 6.94%"
+                                    "chance": "실내 기본 6.94%"
                                 },
                                 {
                                     "name": "Snare Flea",
                                     "nameKr": "올가미 벼룩",
-                                    "chance": "내부 4.73%"
+                                    "chance": "실내 기본 4.73%"
                                 }
                             ]
                         },
                         {
                             "id": "artifice",
+                            "imagePage": "https://lethal-company.fandom.com/wiki/File:Artifice_Moon.png",
                             "name": "Artifice",
                             "nameKr": "아티피스",
                             "price": 1500,
-                            "terminalCommand": "68 artifice",
-                            "description": "극한 난이도의 종반 행성입니다. 외부 대형 위협과 내부 압박이 동시에 강합니다.",
+                            "terminalCommand": "artifice",
+                            "aliases": [
+                                "68 artifice"
+                            ],
+                            "description": "이동 비용이 가장 높은 숨겨진 달입니다. 함선 근처와 창고 사이의 안전한 길을 먼저 정하고, 외부 위협이 늘기 전에 고가 스크랩부터 옮기세요.",
                             "spawnMonsters": [
                                 {
                                     "name": "Old Bird",
                                     "nameKr": "올드 버드",
-                                    "chance": "외부 출현, 높음"
+                                    "chance": "외부 기본 45.00%"
                                 },
                                 {
                                     "name": "Nutcracker",
                                     "nameKr": "호두까기 인형",
-                                    "chance": "내부 8.29%"
+                                    "chance": "실내 기본 7.94%"
                                 },
                                 {
                                     "name": "Bunker Spider",
                                     "nameKr": "거미",
-                                    "chance": "내부 8.29%"
-                                }
-                            ]
-                        },
-                        {
-                            "id": "liquidation",
-                            "name": "Liquidation",
-                            "nameKr": "리퀴데이션",
-                            "price": 700,
-                            "terminalCommand": "44 liquidation",
-                            "description": "수중 기지 콘셉트로 알려진 특수 행성입니다. 업데이트에 따라 접근성과 세부 규칙 변동 여지가 큽니다.",
-                            "spawnMonsters": [
-                                {
-                                    "name": "Nutcracker",
-                                    "nameKr": "호두까기 인형",
-                                    "chance": "내부 13.30%"
-                                },
-                                {
-                                    "name": "Bunker Spider",
-                                    "nameKr": "거미",
-                                    "chance": "내부 11.05%"
-                                },
-                                {
-                                    "name": "Old Bird",
-                                    "nameKr": "올드 버드",
-                                    "chance": "외부/특수 출현, 변동 가능"
+                                    "chance": "실내 기본 7.94%"
                                 }
                             ]
                         }
@@ -974,7 +1183,7 @@
             "id": "items",
             "label": "아이템",
             "title": "아이템 공략",
-            "description": "상점에서 구매하는 핵심 장비 14종을 할인 전 기본가, 운용 수치, 실제 사용법 기준으로 정리했습니다.",
+            "description": "장비와 함선 업그레이드 14종의 할인 전 가격과 용도입니다. V80부터 상점에서 산 도구 대부분을 전용 칸에 넣을 수 있습니다. 스크랩과 삽은 일반 칸을 사용합니다.",
             "research": {
                 "gameVersion": "V80/V81 상점 데이터 기준",
                 "verifiedAt": "2026-08-11",
@@ -984,6 +1193,11 @@
                     "이미지는 Zeekerss 게임 자산을 표시한 Fandom CDN 원본을 로컬에 보관했으며, 각 카드에는 수치와 용도를 확인한 위키 문서 링크를 남겼습니다. 이미지별 재배포 라이선스는 추정하지 않습니다."
                 ],
                 "sources": [
+                    {
+                        "label": "Steam · V80 도구 전용 칸과 예외",
+                        "url": "https://steamcommunity.com/app/1966720/announcements/?l=english",
+                        "type": "official"
+                    },
                     {
                         "label": "Lethal Company Wiki — Store",
                         "url": "https://lethal-company.fandom.com/wiki/Store",
@@ -1006,7 +1220,7 @@
                             "price": 10,
                             "terminalCommand": "walkie-talkie",
                             "description": "켜진 무전기끼리 맵 전역에서 통신하는 배터리 장비입니다.",
-                            "usage": "함선 담당자와 탐사조가 최소 한 대씩 켜 두되, 송신할 때만 눌러 배터리를 절약하세요.",
+                            "usage": "함선 담당자와 탐사조가 한 대씩 켜고 출발 전에 교신을 확인하세요. 길 안내를 받는 팀원이 도구 전용 칸에 무전기를 넣으면 짐을 실을 자리가 남습니다.",
                             "stats": [
                                 {
                                     "label": "배터리",
@@ -1033,7 +1247,7 @@
                             "price": 15,
                             "terminalCommand": "flashlight",
                             "description": "가장 저렴한 기본 조명 장비입니다.",
-                            "usage": "무게가 없어 초반 정찰에 좋지만 지속 시간이 짧으므로 깊은 탐사에서는 프로 손전등을 우선하세요.",
+                            "usage": "V80에서 어둠 속 시야가 짧아졌습니다. 도구 전용 칸에 넣어 두고 공장 복도 끝과 갈림길을 살필 때 켜세요.",
                             "stats": [
                                 {
                                     "label": "배터리",
@@ -1086,7 +1300,7 @@
                             "image": "./LethalCompany/items/shovel.webp",
                             "price": 30,
                             "terminalCommand": "shovel",
-                            "description": "근접 대응이 가능한 대표 도구입니다.",
+                            "description": "상점에서 구매해도 도구 전용 칸에 넣을 수 없는 예외 품목입니다. 운반할 때 일반 칸 한 개가 필요합니다.",
                             "usage": "붙잡힌 팀원 구출과 처치 가능한 몬스터 대응에 쓰되, 전도성 장비이므로 폭풍 날씨에는 낙뢰를 주의하세요.",
                             "stats": [
                                 {
@@ -1395,14 +1609,14 @@
         {
             "id": "mods",
             "label": "모드",
-            "title": "현행 인기 모드 가이드",
-            "description": "누적 다운로드, 최근 유지보수, V81 대응 기록과 Reddit 실사용 사례를 함께 확인해 기반·편의·콘텐츠 모드로 나눴습니다.",
+            "title": "모드 13종과 설치 조건",
+            "description": "한국어 패치부터 로비 확장까지, 목적에 맞는 모드를 골라 보세요. V80부터 도구 전용 칸 한 개는 기본으로 제공됩니다.",
             "research": {
                 "gameVersion": "Lethal Company V81",
-                "verifiedAt": "2026-08-11",
-                "method": "Thunderstore 공식 API·패키지 페이지로 버전과 의존성을 확인하고, Reddit 사용 사례는 호환 보증이 아닌 실사용 참고 자료로만 반영했습니다.",
+                "verifiedAt": "2026-12-13",
+                "method": "버전과 배포일은 Thunderstore의 Versions 탭, 필수 모드는 Required 탭의 표기를 따릅니다. 개별 모드 조합의 호환성은 별도로 확인하세요.",
                 "notes": [
-                    "다운로드 수에는 모드팩 의존성 설치와 재다운로드가 포함되므로 활성 사용자 수와 같지 않습니다.",
+                    "다운로드 수는 확인 시점의 근삿값이며 모드팩을 통한 설치와 재다운로드도 포함됩니다.",
                     "모드 매니저에서 새 프로필을 만든 뒤 팀원과 프로필 코드를 공유하고, 기존 프로필은 복제해 보존하세요.",
                     "Deprecated인 LateCompany와 ShipLoot은 대표 추천에서 제외했습니다. Late Join 대안은 실험판 경고와 함께 별도 표기했습니다."
                 ],
@@ -1449,12 +1663,12 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
+                                    "label": "버전 · 배포일",
                                     "value": "5.4.2305 · 2026-03-17"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 32M 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 3,470만 회"
                                 },
                                 {
                                     "label": "의존성",
@@ -1464,8 +1678,8 @@
                             "sources": [
                                 {
                                     "label": "Thunderstore — BepInExPack",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/BepInEx/BepInExPack/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/BepInEx/BepInExPack/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — BepInEx",
@@ -1489,12 +1703,12 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
+                                    "label": "버전 · 배포일",
                                     "value": "2.1.1 · 2026-04-04"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 1.7M 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 170만 회"
                                 },
                                 {
                                     "label": "적용 범위",
@@ -1508,8 +1722,8 @@
                             "sources": [
                                 {
                                     "label": "Thunderstore — LCKR",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/Piggy/LCKR/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/Piggy/LCKR/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — LCKorean",
@@ -1532,12 +1746,12 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
-                                    "value": "1.7.8 · 2026-07-05"
+                                    "label": "버전 · 배포일",
+                                    "value": "1.7.13 · 2026-09-18"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 13M 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 1,340만 회"
                                 },
                                 {
                                     "label": "호환",
@@ -1545,14 +1759,14 @@
                                 },
                                 {
                                     "label": "의존성",
-                                    "value": "BepInExPack 5.4.2305 외 2개"
+                                    "value": "BepInExPack 5.4.2305 · FixPluginTypesSerialization 1.1.4"
                                 }
                             ],
                             "sources": [
                                 {
                                     "label": "Thunderstore — LethalLevelLoader",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — LethalLevelLoader",
@@ -1583,12 +1797,12 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
+                                    "label": "버전 · 배포일",
                                     "value": "1.14.0 · 2026-04-25"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 27M 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 2,720만 회"
                                 },
                                 {
                                     "label": "멀티 권장",
@@ -1602,8 +1816,8 @@
                             "sources": [
                                 {
                                     "label": "Thunderstore — MoreCompany",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/notnotnotswipez/MoreCompany/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/notnotnotswipez/MoreCompany/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — MoreCompany",
@@ -1626,12 +1840,12 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
+                                    "label": "버전 · 배포일",
                                     "value": "1.5.5 · 2026-04-15"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 3.1M 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 320만 회"
                                 },
                                 {
                                     "label": "호환",
@@ -1645,8 +1859,8 @@
                             "sources": [
                                 {
                                     "label": "Thunderstore — GeneralImprovements",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/ShaosilGaming/GeneralImprovements/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/ShaosilGaming/GeneralImprovements/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — GeneralImprovements",
@@ -1669,12 +1883,12 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
+                                    "label": "버전 · 배포일",
                                     "value": "2.0.55 · 2026-04-11"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 23M 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 2,290만 회"
                                 },
                                 {
                                     "label": "주의",
@@ -1688,8 +1902,8 @@
                             "sources": [
                                 {
                                     "label": "Thunderstore — ReservedItemSlotCore",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — ReservedItemSlotMods",
@@ -1703,7 +1917,7 @@
                             "name": "ReservedFlashlightSlot",
                             "nameKr": "손전등 전용 슬롯",
                             "image": "./LethalCompany/mods/reserved-flashlight-slot.png",
-                            "description": "손전등을 기본 인벤토리와 분리된 전용 슬롯에 넣는 대표 애드온입니다.",
+                            "description": "기본 도구 칸과 별도로 손전등만 담는 칸을 추가합니다. 무전기와 조명을 함께 휴대할 때 유용합니다.",
                             "usage": "ReservedItemSlotCore와 함께 설치하고, 팀원도 같은 슬롯 구성을 쓰게 프로필 코드를 공유하세요.",
                             "installLink": "https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedFlashlightSlot/",
                             "aliases": [
@@ -1712,12 +1926,12 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
-                                    "value": "2.0.10"
+                                    "label": "버전 · 배포일",
+                                    "value": "2.0.10 · 2025-02-04"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 16M 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 1,630만 회"
                                 },
                                 {
                                     "label": "의존성",
@@ -1727,8 +1941,8 @@
                             "sources": [
                                 {
                                     "label": "Thunderstore — ReservedFlashlightSlot",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedFlashlightSlot/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedFlashlightSlot/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — ReservedItemSlotMods",
@@ -1743,7 +1957,7 @@
                             "nameKr": "중도 참여·호스트 제어 실험판",
                             "image": "./LethalCompany/mods/lobby-control-experimental.png",
                             "description": "Deprecated LateCompany를 대신해 중도 참여와 로비 제어를 제공하는 실험판 모드입니다.",
-                            "usage": "안정 추천이 아닙니다. LateCompany·ShipLobby·VeryLateCompany·AdvancedCompany와 함께 쓰지 말고, 복제 프로필에서 먼저 시험하세요.",
+                            "usage": "호스트가 궤도에서 로비를 다시 열 수 있습니다. 실험판이므로 다른 중도 참여 모드를 끄고 복제한 프로필에서 먼저 시험하세요.",
                             "installLink": "https://thunderstore.io/c/lethal-company/p/mattymatty/LobbyControl_Experimental/",
                             "aliases": [
                                 "mattymatty-LobbyControl_Experimental",
@@ -1752,12 +1966,12 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
-                                    "value": "5.12.3 · 2026-07-01"
+                                    "label": "버전 · 배포일",
+                                    "value": "21.7.0 · 2026-10-12"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 134K 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 14.7만 회"
                                 },
                                 {
                                     "label": "안정성",
@@ -1771,8 +1985,8 @@
                             "sources": [
                                 {
                                     "label": "Thunderstore — LobbyControl Experimental",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/mattymatty/LobbyControl_Experimental/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/mattymatty/LobbyControl_Experimental/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — LobbyControl",
@@ -1803,12 +2017,12 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
-                                    "value": "3.14.1 · 2026-08-10"
+                                    "label": "버전 · 배포일",
+                                    "value": "3.14.3 · 2026-11-15"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 11M 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 1,080만 회"
                                 },
                                 {
                                     "label": "의존성",
@@ -1822,8 +2036,8 @@
                             "sources": [
                                 {
                                     "label": "Thunderstore — Lategame Upgrades",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — LC-LateGameUpgrades",
@@ -1838,7 +2052,7 @@
                             "nameKr": "고난도 이벤트 오버홀",
                             "image": "./LethalCompany/mods/brutal-company-minus.png",
                             "description": "40개 이상의 이벤트와 날씨·난이도 변수를 추가해 매 판의 압박을 크게 높입니다.",
-                            "usage": "바닐라 난이도에 익숙한 팀이 별도 프로필로 시작하세요. 초보자 온보딩 프로필에는 넣지 않는 편이 좋습니다.",
+                            "usage": "기본 난이도에 익숙해진 뒤 별도 프로필에서 시작하세요. 처음 플레이하는 팀원과는 이벤트 수를 줄여 적응할 시간을 두세요.",
                             "installLink": "https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/",
                             "aliases": [
                                 "DrinkableWater-Brutal_Company_Minus",
@@ -1846,12 +2060,12 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
-                                    "value": "0.13.21 · 2026-07-01"
+                                    "label": "버전 · 배포일",
+                                    "value": "0.13.22 · 2026-10-08"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 1.2M 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 120만 회"
                                 },
                                 {
                                     "label": "호환",
@@ -1865,8 +2079,8 @@
                             "sources": [
                                 {
                                     "label": "Thunderstore — Brutal Company Minus",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — BrutalCompanyMinus",
@@ -1889,16 +2103,16 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
-                                    "value": "1.14.0 · 2026-04-27"
+                                    "label": "버전 · 배포일",
+                                    "value": "1.14.1 · 2026-10-24"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 3M 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 310만 회"
                                 },
                                 {
                                     "label": "의존성",
-                                    "value": "BepInExPack · LethalLib 외 3개"
+                                    "value": "BepInExPack · LethalLib 외 2개"
                                 },
                                 {
                                     "label": "용량 주의",
@@ -1908,8 +2122,8 @@
                             "sources": [
                                 {
                                     "label": "Thunderstore — SellBodiesFixed",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/Entity378/SellBodiesFixed/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/Entity378/SellBodiesFixed/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — SellBodiesFixed",
@@ -1931,12 +2145,12 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
-                                    "value": "0.2.9 · 2026-05-16"
+                                    "label": "버전 · 배포일",
+                                    "value": "0.2.95 · 2026-09-14"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 854K 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 93만 회"
                                 },
                                 {
                                     "label": "호환",
@@ -1950,8 +2164,8 @@
                             "sources": [
                                 {
                                     "label": "Thunderstore — Biodiversity",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/super_fucking_cool_and_badass_team/Biodiversity/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/super_fucking_cool_and_badass_team/Biodiversity/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — BiodiversityLC",
@@ -1974,12 +2188,12 @@
                             ],
                             "stats": [
                                 {
-                                    "label": "최신 확인",
+                                    "label": "버전 · 배포일",
                                     "value": "2.7.5 · 2026-05-17"
                                 },
                                 {
-                                    "label": "인기 신호",
-                                    "value": "누적 약 4.5M 다운로드"
+                                    "label": "누적 다운로드",
+                                    "value": "약 470만 회"
                                 },
                                 {
                                     "label": "탈출 시간",
@@ -1993,8 +2207,8 @@
                             "sources": [
                                 {
                                     "label": "Thunderstore — FacilityMeltdown",
-                                    "url": "https://thunderstore.io/c/lethal-company/p/loaforc/FacilityMeltdown/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/lethal-company/p/loaforc/FacilityMeltdown/versions/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "GitHub — FacilityMeltdown",
@@ -2002,6 +2216,180 @@
                                     "checkedAt": "2026-08-11"
                                 }
                             ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "terminal",
+            "label": "터미널",
+            "title": "함선 명령어와 날씨",
+            "display": "media",
+            "aliases": [
+                "터미널 명령어",
+                "기상",
+                "날씨",
+                "함선 명령어"
+            ],
+            "description": "함선 터미널의 입력 예시와 날씨 경보 5종입니다. 이동과 구매는 화면에 나온 비용을 확인한 뒤 결정하세요.",
+            "research": {
+                "gameVersion": "v81",
+                "verifiedAt": "2026-12-13",
+                "method": "커뮤니티 위키의 명령어 목록과 날씨별 지형 변화를 참고했습니다. 기본 게임의 영문 입력 예시입니다.",
+                "sources": [
+                    {
+                        "label": "Lethal Company Wiki · 터미널 명령어",
+                        "url": "https://lethal-company.fandom.com/wiki/Terminal",
+                        "type": "maintained-wiki"
+                    },
+                    {
+                        "label": "Lethal Company Wiki · 날씨와 침수 예외",
+                        "url": "https://lethal-company.fandom.com/wiki/Weather",
+                        "type": "maintained-wiki"
+                    }
+                ]
+            },
+            "groups": [
+                {
+                    "id": "commands",
+                    "label": "Commands",
+                    "title": "함선 명령어",
+                    "entries": [
+                        {
+                            "id": "moons",
+                            "name": "Moons",
+                            "nameKr": "달 목록과 날씨",
+                            "terminalCommand": "moons",
+                            "description": "착륙할 수 있는 달과 날씨를 확인합니다. 처음이라면 이름 옆에 기상 경보가 없는 무료 달을 고르세요.",
+                            "aliases": [
+                                "날씨 보기",
+                                "행선지"
+                            ]
+                        },
+                        {
+                            "id": "info",
+                            "name": "Info",
+                            "nameKr": "달 정보 조회",
+                            "terminalCommand": "info assurance",
+                            "description": "어슈어런스의 설명을 확인합니다. 다른 달을 보려면 assurance 자리에 해당 달의 영문명을 넣으세요.",
+                            "aliases": [
+                                "정보"
+                            ]
+                        },
+                        {
+                            "id": "route",
+                            "name": "Route",
+                            "nameKr": "행선지 변경",
+                            "terminalCommand": "route experimentation",
+                            "description": "실험으로 이동을 요청합니다. 이동 비용을 확인한 뒤 confirm으로 확정하거나 deny로 취소하세요.",
+                            "aliases": [
+                                "이동",
+                                "confirm",
+                                "deny"
+                            ]
+                        },
+                        {
+                            "id": "store",
+                            "name": "Store",
+                            "nameKr": "상점 열기",
+                            "terminalCommand": "store",
+                            "description": "판매 중인 도구와 가격을 봅니다. 주문 전에 다음 이동에 필요한 비용부터 남겨 두세요.",
+                            "aliases": [
+                                "상점"
+                            ]
+                        },
+                        {
+                            "id": "buy",
+                            "name": "Buy",
+                            "nameKr": "같은 도구 여러 개 주문",
+                            "terminalCommand": "buy flashlight 2",
+                            "description": "손전등 두 개를 주문하는 예시입니다. 수량과 금액을 확인한 뒤 confirm을 입력하세요.",
+                            "aliases": [
+                                "구매",
+                                "주문"
+                            ]
+                        },
+                        {
+                            "id": "scan",
+                            "name": "Scan",
+                            "nameKr": "남은 스크랩 확인",
+                            "terminalCommand": "scan",
+                            "description": "함선 밖에 남은 물건 수와 예상 가치를 확인합니다. 표시된 추정액은 실제 판매액과 다를 수 있습니다.",
+                            "aliases": [
+                                "스캔",
+                                "스크랩"
+                            ]
+                        },
+                        {
+                            "id": "monitor",
+                            "name": "View Monitor",
+                            "nameKr": "함선 레이더 보기",
+                            "terminalCommand": "view monitor",
+                            "description": "터미널에서 함선 모니터 지도를 엽니다. 탐사조가 갈림길에 도착하면 주변 통로를 확인해 무전으로 안내하세요.",
+                            "aliases": [
+                                "레이더",
+                                "모니터"
+                            ]
+                        },
+                        {
+                            "id": "switch",
+                            "name": "Switch",
+                            "nameKr": "관찰할 팀원 변경",
+                            "terminalCommand": "switch",
+                            "description": "관찰 대상을 다음 팀원으로 바꿉니다. 특정 팀원을 보려면 switch 뒤에 그 팀원의 이름을 입력하세요.",
+                            "aliases": [
+                                "시점 변경"
+                            ]
+                        },
+                        {
+                            "id": "bestiary",
+                            "name": "Bestiary",
+                            "nameKr": "발견한 생물 목록",
+                            "terminalCommand": "bestiary",
+                            "description": "스캔해 등록한 생물 목록을 확인합니다. 상세 내용은 info 뒤에 해당 생물의 영문명을 붙여 조회하세요.",
+                            "aliases": [
+                                "도감",
+                                "생물 도감"
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "weather",
+                    "label": "Weather",
+                    "title": "날씨별 주의점",
+                    "description": "moons 목록에서 달의 이름 옆에 표시되는 영문 경보를 찾으세요.",
+                    "entries": [
+                        {
+                            "id": "rainy",
+                            "name": "Rainy",
+                            "nameKr": "비",
+                            "description": "검게 젖은 땅은 발이 빠지는 유사일 수 있습니다. 밟았다면 들어온 방향으로 곧바로 빠져나오세요."
+                        },
+                        {
+                            "id": "stormy",
+                            "name": "Stormy",
+                            "nameKr": "뇌우",
+                            "description": "야외에서 들고 있는 물건에 전기가 튀며 소리가 나면 내려놓고 멀리 떨어지세요. 연달아 번개가 칠 수 있으니 바로 집지 마세요."
+                        },
+                        {
+                            "id": "foggy",
+                            "name": "Foggy",
+                            "nameKr": "안개",
+                            "description": "시야가 짧아져 함선이나 주변 생물을 놓치기 쉽습니다. 입구에서 뒤돌아 함선 방향을 확인하고, 갈림길마다 눈에 띄는 지형을 기억하세요."
+                        },
+                        {
+                            "id": "flooded",
+                            "name": "Flooded",
+                            "nameKr": "침수",
+                            "description": "대부분의 달은 시간이 지나면서 낮은 길부터 잠깁니다. 돌아올 수 있을 때 짐을 먼저 옮기세요. 다인은 반대로 시작할 때 수위가 높고 점차 낮아집니다."
+                        },
+                        {
+                            "id": "eclipsed",
+                            "name": "Eclipsed",
+                            "nameKr": "일식",
+                            "description": "착륙 직후부터 야외 생물이 나타날 수 있고 실내 위협도 늘어납니다. 첫 탐사라면 다른 달을 고르세요."
                         }
                     ]
                 }
@@ -2019,7 +2407,8 @@
                     "items": [
                         "Steam에서 Lethal Company를 구매하거나 라이브러리에 추가합니다.",
                         "설치 후 한 번 실행해서 기본 폴더와 설정 파일이 생성되도록 합니다.",
-                        "멀티플레이 전에 게임 버전이 팀원들과 같은지 확인합니다."
+                        "팀원과 게임 버전을 맞추세요. 일반 버전으로 플레이할 때는 Steam 속성의 베타 참여를 끕니다.",
+                        "화면 흔들림이 불편하면 설정에서 달리기·점프 시 머리 흔들림을 끄세요. 달리기를 토글 방식으로 바꿀 수도 있습니다."
                     ]
                 }
             ]
@@ -2034,7 +2423,8 @@
                     "items": [
                         "가장 쉬운 방법은 Thunderstore Mod Manager 또는 r2modman을 사용하는 것입니다.",
                         "프로필을 만든 뒤 Lethal Company를 선택하고 필요한 모드를 추가합니다.",
-                        "팀 플레이 시에는 사용 모드 목록과 버전을 동일하게 맞춰야 접속 문제가 줄어듭니다."
+                        "팀원과 프로필 코드를 공유해 모드 목록과 버전을 맞추세요.",
+                        "V80부터 서버 목록에 모드 로더 사용 여부가 표시됩니다. 이 표시만으로 같은 모드가 설치됐는지는 알 수 없습니다."
                     ]
                 },
                 {
@@ -2051,31 +2441,21 @@
     </script>
     <div class="page-shell">
         <main class="game-page" id="game-main">
-            <header class="game-page-header">
-                <div>
-                    <p class="panel-label">GAME PAGE</p>
-                    <h1 class="game-page-title">Lethal Company</h1>
-                </div>
-                <nav class="placeholder-nav" aria-label="가이드 이동">
-                    <a href="../index.html">홈</a>
-                    <a href="../index.html#game">가이드 목록</a>
-                </nav>
-            </header>
-
-            <section class="game-hero pixel-box">
+            <section class="game-hero">
                 <div class="game-hero-media">
-                    <img id="game-hero-image" src="./LethalCompany/LethalCompany_Profile.jpg" alt="Lethal Company 대표 이미지" width="220" height="220" decoding="async">
+                    <img id="game-hero-image" src="./LethalCompany/steam-header.jpg" alt="Lethal Company 대표 이미지" width="460" height="215" decoding="async">
                 </div>
                 <div class="game-hero-copy">
+                    <h1 class="game-page-title">Lethal Company</h1>
                     <p class="panel-label" id="game-panel-label">LETHAL COMPANY</p>
                     <h2 class="game-section-title" id="game-genre">게임 정보를 불러오는 중</h2>
-                    <p class="game-meta" id="game-summary">JSON 데이터를 읽어와 페이지와 디스코드 봇이 같은 내용을 사용할 수 있게 구성했습니다.</p>
-                    <div class="game-hero-details pixel-box">
-                        <p class="panel-label">CORE POINTS</p>
+                    <p class="game-meta" id="game-summary"></p>
+                    <details class="game-hero-details">
+                        <summary>첫 탐사 준비하기</summary>
                         <ul class="game-detail-list" id="game-detail-list">
                             <li>핵심 포인트를 불러오는 중입니다.</li>
                         </ul>
-                    </div>
+                    </details>
                 </div>
             </section>
 

@@ -11,7 +11,7 @@
             permissions: "134269952"
         });
         installLink.href = `https://discord.com/oauth2/authorize?${query.toString()}`;
-        installLink.textContent = "Discord에 연삼이 추가";
+        installLink.lastChild.textContent = "Discord에 연삼이 추가";
         if (installHelp) {
             installHelp.textContent = "채널 보기·메시지·임베드·파일 첨부·닉네임 관리 권한만 요청합니다.";
         }
@@ -24,6 +24,50 @@
         });
     }
 
+    const filter = document.getElementById("command-filter");
+    if (filter) {
+        const groups = document.querySelectorAll(".command-group");
+        const result = document.getElementById("command-result");
+        const roles = document.querySelectorAll(".role-filter button");
+        const empty = document.querySelector(".command-empty");
+        const normalize = (value) => value.toLowerCase().replace(/\s+/g, "");
+        let role = "all";
+        function filterCommands() {
+            const query = normalize(filter.value);
+            let count = 0;
+            for (const group of groups) {
+                const topic = normalize(group.querySelector("div").textContent);
+                const allowed = role === "all" || role === group.dataset.access;
+                for (const item of group.querySelectorAll("li")) {
+                    item.hidden = !allowed || (!topic.includes(query) && !normalize(item.textContent).includes(query));
+                    if (!item.hidden) count++;
+                }
+                group.hidden = !group.querySelector("li:not([hidden])");
+            }
+            result.textContent = `명령어 ${count}개`;
+            empty.hidden = count !== 0;
+            roles.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.role === role)));
+        }
+        function resetCommands() {
+            filter.value = "";
+            role = "all";
+            filterCommands();
+        }
+        filter.closest("label").hidden = false;
+        document.querySelector(".command-tools").hidden = false;
+        filter.addEventListener("input", filterCommands);
+        roles.forEach(button => button.addEventListener("click", () => {
+            role = button.dataset.role;
+            filterCommands();
+        }));
+        empty.querySelector("button").addEventListener("click", () => {
+            resetCommands();
+            filter.focus();
+        });
+        installHelp?.querySelector("a")?.addEventListener("click", resetCommands);
+        filterCommands();
+    }
+
     const statusNode = document.getElementById("service-status");
     const statusDetail = document.getElementById("service-status-detail");
     const healthUrl = String(config.botHealthUrl ?? "").trim();
@@ -31,9 +75,9 @@
         return;
     }
     if (!/^https:\/\//.test(healthUrl)) {
-        statusNode.textContent = "모니터링 주소 미설정";
+        statusNode.textContent = "실시간 상태 정보 없음";
         statusNode.dataset.state = "unknown";
-        statusDetail.textContent = "운영 배포에서 BOT_HEALTH_URL을 설정하면 실시간 상태를 확인할 수 있습니다.";
+        statusDetail.textContent = "디스코드에서 /연삼을 입력해 봇이 응답하는지 확인하세요.";
         return;
     }
 

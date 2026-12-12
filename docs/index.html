@@ -3,241 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="협동 게임 디스코드 서버의 멤버 환영, 서버 설정, 게임 가이드와 패치 알림을 연결하는 연삼이 봇입니다.">
+    <meta name="theme-color" content="#10101c">
+    <meta name="description" content="연삼이 디스코드 봇으로 협동 게임 공략을 찾고, 공식 패치와 무료 게임 소식을 받아보세요. 서버 설정과 Windows 실행 방법도 안내합니다.">
     <meta property="og:title" content="연삼이 디스코드 봇">
-    <meta property="og:description" content="서버 운영과 협동 게임 가이드를 한곳에서 확인하세요.">
+    <meta property="og:description" content="게임별 업데이트와 공략, 디스코드 명령어를 확인하세요.">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="./games/Thunderstore/Thunderstore_Profile.png">
-    <title>연삼이 디스코드 봇</title>
+    <meta property="og:image" content="./assets/yeonsam-canine.webp">
+    <title>연삼이 디스코드 봇 | 게임 가이드와 명령어</title>
+    <link rel="icon" href="./assets/yeonsam.ico">
+    <link rel="preload" href="./assets/fonts/Galmuri11-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./assets/styles.css">
+    <link rel="stylesheet" href="./assets/home.css">
     <script src="./assets/site-config.js"></script>
+    <script src="./assets/guide-index.js" defer></script>
+    <script src="./assets/navigation.js" defer></script>
+    <script src="./assets/scroll-motion.js" defer></script>
     <script src="./assets/site.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">본문 바로가기</a>
-
-    <div class="site-shell">
-        <header class="site-header">
+    <header class="site-header">
+        <div class="home-width">
             <a class="brand" href="./index.html" aria-label="연삼이 홈">
-                <span class="brand-mark" aria-hidden="true"></span>
-                <span>YEONSAM</span>
+                <img src="./assets/yeonsam-avatar.png" srcset="./assets/yeonsam-avatar-sm.webp 1x" alt="" width="40" height="40">YEONSAM
             </a>
-
-            <nav class="top-nav" aria-label="주요 메뉴">
-                <a href="#start">사용법</a>
-                <a href="#features">기능</a>
-                <a href="#game">가이드</a>
-                <a href="./status.html">상태</a>
+            <nav id="main-menu" class="top-nav" aria-label="주요 메뉴">
+                <a href="#game">게임 가이드</a>
+                <a href="#features">명령어</a>
+                <a href="#local">PC 실행</a>
+                <a href="#faq">자주 묻는 질문</a>
+                <a href="./status.html">서비스 상태</a>
             </nav>
-        </header>
+        </div>
+    </header>
 
-        <main id="main-content" class="guide-layout">
-            <section class="main-panel" aria-labelledby="page-title">
-                <div id="intro" class="intro-block pixel-box">
-                    <p class="panel-label">YEONSAM BOT</p>
-                    <h1 id="page-title">서버 안내와 게임 공략을 한곳에서</h1>
-                    <p class="hero-copy">
-                        연삼이는 새 멤버 안내, 서버 설정, 게임 가이드, 공식 패치와 여러 플랫폼의 무료 배포 알림을 연결하는 Discord 봇입니다.
-                        아래에서 권한과 명령어, 실제 사용 순서를 한 번에 확인할 수 있습니다.
-                    </p>
+    <main id="main-content">
+        <section id="intro" aria-labelledby="page-title">
+            <div class="home-width intro-content">
+                <img class="cityscape" src="./assets/yeonsam-canine.webp" alt="분홍빛 도시 야경 속 사이버 강아지 연삼이" fetchpriority="high" width="1774" height="887">
+                <div class="intro-copy">
+                    <h1 id="page-title">게임할 땐, <span>연삼이</span></h1>
+                    <p>디스코드에서 함께할 게임의 공략을 찾아보세요.<br>패치와 무료 게임 소식은 원하는 채널로 보내드려요.</p>
                     <div class="hero-actions">
-                        <a class="action-button action-button-primary" href="#game">게임 가이드 보기</a>
-                        <a id="install-bot-link" class="action-button" href="#start">봇 사용법 보기</a>
+                        <a class="action-button action-button-primary" href="#game"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6h12c2 0 3 3 4 10 0 3-2 4-4 2l-3-3H9l-3 3c-2 2-4 1-4-2C3 9 4 6 6 6ZM6 10.5h4M8 8.5v4M15.5 11.5h.1m2.4-2.2h.1"/></svg>게임 가이드 보기</a>
+                        <a id="install-bot-link" class="action-button" href="#start"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5l7 7-7 7m9-1h7"/></svg>봇 사용법</a>
                     </div>
-                    <p id="install-help" class="config-notice">
-                        초대 링크는 현재 준비 중입니다. 게임 가이드와 사용법은 바로 확인할 수 있습니다.
-                    </p>
+                    <p id="install-help">연삼이가 있는 서버에서 <a href="#invite-command"><code>/초대</code></a>로 초대 링크를 받으세요.</p>
                 </div>
+            </div>
+        </section>
 
-                <section id="start" class="content-section">
-                    <div class="section-header">
-                        <p class="panel-label">QUICK START</p>
-                        <h2>처음에는 이 명령어만 알면 됩니다</h2>
-                        <p class="section-lead">관리자 설정부터 가이드 탐색과 서버 초대까지 세 단계로 끝납니다.</p>
-                    </div>
-
-                    <div class="info-grid">
-                        <article class="pixel-box info-card">
-                            <code>/설정</code>
-                            <strong>서버 설정</strong>
-                            <p>환영 채널과 안내 문구를 3단계로 설정합니다.</p>
-                        </article>
-                        <article class="pixel-box info-card">
-                            <code>/도움</code>
-                            <strong>게임 가이드</strong>
-                            <p>게임과 주제를 고르고 필요한 공략을 바로 엽니다.</p>
-                        </article>
-                        <article class="pixel-box info-card">
-                            <code>/초대</code>
-                            <strong>다른 서버에 추가</strong>
-                            <p>필요한 권한이 포함된 공식 초대 링크를 확인합니다.</p>
-                        </article>
-                    </div>
-                </section>
-
-                <section id="features" class="content-section" aria-labelledby="features-title">
-                    <div class="section-header">
-                        <p class="panel-label">FEATURES &amp; HOW TO</p>
-                        <h2 id="features-title">기능별 사용법</h2>
-                        <p class="section-lead">일반 사용자는 바로 조회하고, 서버 관리자는 원하는 채널에 자동 알림을 연결할 수 있습니다.</p>
-                    </div>
-
-                    <div class="feature-grid">
-                        <article class="pixel-box feature-card">
-                            <div class="feature-card__header">
-                                <p class="feature-card__eyebrow">WELCOME</p>
-                                <span class="feature-badge">관리자 설정</span>
-                            </div>
-                            <h3>신규 멤버 환영</h3>
-                            <p>새 멤버가 들어오면 지정 채널에 서버 안내와 링크가 포함된 환영 메시지를 자동으로 보냅니다.</p>
-                            <ol class="command-steps">
-                                <li><code>/설정</code> 실행 후 환영 채널을 선택합니다.</li>
-                                <li>환영 문구와 규칙·안내 링크를 입력합니다.</li>
-                                <li>권한 진단 후 <strong>테스트 발송</strong>으로 확인합니다.</li>
-                            </ol>
-                            <p class="feature-note">채널 보기·메시지 보내기·링크 임베드·파일 첨부 권한이 필요합니다. 설정은 서버 관리자만 변경할 수 있습니다.</p>
-                        </article>
-
-                        <article class="pixel-box feature-card">
-                            <div class="feature-card__header">
-                                <p class="feature-card__eyebrow">MULTI-PLATFORM FREE</p>
-                                <span class="feature-badge">조회 + 자동 알림</span>
-                            </div>
-                            <h3>여러 플랫폼 기간 한정 무료 배포</h3>
-                            <p>GamerPower에서 확인된 유료 게임의 무료 배포와 플랫폼, 종료 시각, 받기 링크를 보여줍니다.</p>
-                            <ul class="command-list">
-                                <li><code>/무료게임</code><span>현재 목록을 본인에게만 보이게 조회</span></li>
-                                <li><code>/무료알림설정 채널</code><span>관리자가 자동 알림 채널 지정</span></li>
-                                <li><code>/무료알림상태</code> · <code>/무료알림해제</code><span>설정 확인·해제</span></li>
-                            </ul>
-                            <p class="feature-note">기본 확인 주기는 6시간입니다. 일반 할인율 추적이 아니라 <strong>기간 한정 무료 배포</strong>만 다룹니다.</p>
-                        </article>
-
-                        <article class="pixel-box feature-card">
-                            <div class="feature-card__header">
-                                <p class="feature-card__eyebrow">PATCH NOTES</p>
-                                <span class="feature-badge">공식 Steam 소식</span>
-                            </div>
-                            <h3>게임 업데이트·패치노트</h3>
-                            <p>Lethal Company와 R.E.P.O.의 Steam 공식 공지를 감지해 선택한 채널에 전달합니다.</p>
-                            <ul class="command-list">
-                                <li><code>/패치알림설정 게임 채널</code><span>게임별 알림 시작</span></li>
-                                <li><code>/패치알림목록</code><span>현재 서버 설정 확인</span></li>
-                                <li><code>/패치알림테스트 게임</code><span>최신 공지 시험 발송</span></li>
-                                <li><code>/패치알림해제 게임</code><span>선택한 게임 알림 해제</span></li>
-                            </ul>
-                            <p class="feature-note">기본 확인 주기는 30분이며 모든 설정 명령은 서버 관리자 전용입니다.</p>
-                        </article>
-
-                        <article class="pixel-box feature-card">
-                            <div class="feature-card__header">
-                                <p class="feature-card__eyebrow">GAME GUIDES</p>
-                                <span class="feature-badge">누구나 사용</span>
-                            </div>
-                            <h3>게임 공략 검색</h3>
-                            <p>Discord 선택 메뉴나 이름 검색으로 몬스터, 아이템, 무기와 모드 설치 정보를 바로 엽니다.</p>
-                            <ul class="command-list">
-                                <li><code>/도움</code><span>게임 → 주제 → 항목 순서로 탐색</span></li>
-                                <li><code>/도움 항목검색: 배그</code><span>PUBG BATTLE GROUND 바로 열기</span></li>
-                                <li><code>/도움 항목검색: 삽</code><span>등록된 세부 항목 바로 열기</span></li>
-                            </ul>
-                            <p class="feature-note">웹 가이드는 아래 게임 카드를 눌러 명령어 없이도 이용할 수 있습니다.</p>
-                        </article>
-
-                        <article class="pixel-box feature-card feature-card--wide">
-                            <div class="feature-card__header">
-                                <p class="feature-card__eyebrow">SERVER TOOLS</p>
-                                <span class="feature-badge">운영·편의</span>
-                            </div>
-                            <h3>서버 운영과 Steam 순위</h3>
-                            <div class="command-columns">
-                                <ul class="command-list">
-                                    <li><code>/연삼</code><span>현재 서버 안내와 빠른 설정 버튼</span></li>
-                                    <li><code>/연삼도움말</code><span>주요 명령어 사용 흐름</span></li>
-                                    <li><code>/초대</code><span>최소 권한 설치 링크</span></li>
-                                </ul>
-                                <ul class="command-list">
-                                    <li><code>/스팀인기게임 표시개수: 10</code><span>Steam 공식 Most Played 순위</span></li>
-                                    <li><code>/연삼통계</code><span>관리자용 최근 7일 서버 단위 지표</span></li>
-                                    <li><code>/랜덤 시작 끝 개수</code><span>1~100 범위 랜덤 숫자</span></li>
-                                </ul>
-                            </div>
-                            <p class="feature-note">통계는 개인 사용자 ID를 저장하지 않고 서버 단위로 집계합니다.</p>
-                        </article>
-                    </div>
-                </section>
+        <div class="home-width">
+            <section id="game" class="home-section" aria-labelledby="guides-title">
+                <div class="section-heading">
+                    <h2 id="guides-title"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>게임 가이드</h2>
+                    <span>공략에서 몬스터를 비교하거나 저장하세요. 디스코드에서는 <code>/도움</code>으로 검색할 수 있습니다.</span>
+                </div>
+                <div class="guide-library">
+                    <article class="featured-guide">
+                        <a class="guide-cover" href="./games/LethalCompany.html">
+                            <img src="./games/LethalCompany/steam-header.jpg" width="460" height="215" alt="">
+                            <span class="guide-copy">
+                                <strong>Lethal Company</strong>
+                                <span data-release="LethalCompany">v81 · 2026-12-13 기준</span>
+                            </span>
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                        </a>
+                        <nav class="topic-links" aria-label="Lethal Company 주제 바로가기">
+                                <a href="./games/LethalCompany.html#starter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg>입문</a>
+                                <a href="./games/LethalCompany.html#monsters"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V11a8 8 0 0 1 16 0v9l-4-3-4 3-4-3Zm5-10v2m6-2v2"/></svg>몬스터</a>
+                                <a href="./games/LethalCompany.html#maps"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16"/></svg>맵</a>
+                                <a href="./games/LethalCompany.html#items"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10L3 7m9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>아이템</a>
+                                <a href="./games/LethalCompany.html#mods"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h3a3 3 0 1 1 6 0h3v6a3 3 0 1 0 0 6v4h-6a3 3 0 1 0-6 0H4v-6a3 3 0 1 0 0-6V4Z"/></svg>모드</a>
+                                <a href="./games/LethalCompany.html#terminal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5l7 7-7 7m9-1h7"/></svg>터미널</a>
+                        </nav>
+                    </article>
+                    <article class="featured-guide">
+                        <a class="guide-cover" href="./games/REPO.html">
+                            <img src="./games/REPO/steam-header.jpg" width="460" height="215" alt="">
+                            <span class="guide-copy">
+                                <strong>R.E.P.O.</strong>
+                                <span data-release="REPO">v0.5.4 · 2026-12-13 기준</span>
+                            </span>
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                        </a>
+                        <nav class="topic-links" aria-label="R.E.P.O. 주제 바로가기">
+                                <a href="./games/REPO.html#starter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg>입문</a>
+                                <a href="./games/REPO.html#monsters"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V11a8 8 0 0 1 16 0v9l-4-3-4 3-4-3Zm5-10v2m6-2v2"/></svg>몬스터</a>
+                                <a href="./games/REPO.html#items"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10L3 7m9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>아이템</a>
+                                <a href="./games/REPO.html#mods"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h3a3 3 0 1 1 6 0h3v6a3 3 0 1 0 0 6v4h-6a3 3 0 1 0-6 0H4v-6a3 3 0 1 0 0-6V4Z"/></svg>모드</a>
+                                <a href="./games/REPO.html#valuables"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9l5-6h10l5 6-10 12ZM2 9h20M9 3 7 9l5 12 5-12-2-6"/></svg>귀중품</a>
+                        </nav>
+                    </article>
+                    <a class="guide-link" href="./games/Thunderstore.html">
+                        <img src="./games/Thunderstore/Thunderstore_Profile.png" alt="" width="44" height="44">
+                        <span class="guide-copy"><strong>Thunderstore</strong><span>모드 설치 · 프로필 공유</span></span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                    </a>
+                    <a class="guide-link" href="./games/PUBG.html">
+                        <span class="pubg-mark" aria-hidden="true">PUBG</span>
+                        <span class="guide-copy"><strong>PUBG BATTLE GROUND</strong><span>장비 · 소모품 · 운영</span></span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                    </a>
+                </div>
             </section>
 
-            <aside class="right-panel" aria-label="게임 가이드와 지원">
-                <section id="game" class="sidebar-section">
-                    <p class="panel-label">GAME GUIDES</p>
-                    <h2>바로 열어보는 가이드</h2>
-                    <p class="section-note">게임을 선택하면 세부 주제로 바로 이동할 수 있습니다.</p>
-
-                    <div class="game-feature-list">
-                        <a class="game-feature" href="./games/LethalCompany.html">
-                            <img src="./games/LethalCompany/LethalCompany_Profile.jpg" alt="" width="120" height="120" loading="lazy" decoding="async">
-                            <span class="game-feature-copy">
-                                <small class="guide-kind">GAME GUIDE</small>
-                                <strong>Lethal Company</strong>
-                                <small>몬스터·맵·아이템·모드</small>
-                                <span class="game-feature-action">가이드 열기 →</span>
-                            </span>
-                        </a>
-                        <a class="game-feature" href="./games/REPO.html">
-                            <img src="./games/REPO/repo_profile.jpg" alt="" width="120" height="120" loading="lazy" decoding="async">
-                            <span class="game-feature-copy">
-                                <small class="guide-kind">GAME GUIDE</small>
-                                <strong>R.E.P.O.</strong>
-                                <small>몬스터·아이템·모드·운영 팁</small>
-                                <span class="game-feature-action">가이드 열기 →</span>
-                            </span>
-                        </a>
-                        <a class="game-feature" href="./games/Thunderstore.html">
-                            <img src="./games/Thunderstore/Thunderstore_Profile.png" alt="" width="120" height="120" loading="lazy" decoding="async">
-                            <span class="game-feature-copy">
-                                <small class="guide-kind">MOD GUIDE</small>
-                                <strong>Thunderstore</strong>
-                                <small>설치·프로필 공유·모드 실행</small>
-                                <span class="game-feature-action">가이드 열기 →</span>
-                            </span>
-                        </a>
-                        <a class="game-feature" href="./games/PUBG.html">
-                            <img src="./games/PUBG/weapons/m416.webp" alt="" width="120" height="120" loading="lazy" decoding="async">
-                            <span class="game-feature-copy">
-                                <small class="guide-kind">GAME GUIDE</small>
-                                <strong>PUBG BATTLE GROUND</strong>
-                                <small>무기·소모품·투척물·교전 운영</small>
-                                <span class="game-feature-action">가이드 열기 →</span>
-                            </span>
-                        </a>
+            <section id="start" class="home-section" aria-labelledby="commands-title">
+                <div class="section-heading" id="features">
+                    <div>
+                        <h2 id="commands-title"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5l7 7-7 7m9-1h7"/></svg>디스코드 명령어</h2>
+                        <p>채팅창에 <code>/</code>를 입력하고 연삼이의 명령어를 선택하세요.</p>
                     </div>
-                </section>
-
-                <section class="sidebar-section support-section">
-                    <p class="panel-label">SERVICE</p>
-                    <h2>상태와 문의</h2>
-                    <div class="quick-link-list">
-                        <a class="quick-link" href="./status.html">
-                            <span>서비스 상태</span>
-                            <span aria-hidden="true">→</span>
-                        </a>
-                        <a class="quick-link" data-support-link href="https://github.com/Yeon-sik/yeonsam_bot/issues" target="_blank" rel="noreferrer">
-                            <span>지원·문의</span>
-                            <span aria-hidden="true">↗</span>
-                        </a>
+                    <label class="command-search" hidden>
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                        <input id="command-filter" type="search" autocomplete="off" aria-label="명령어 검색" placeholder="명령어나 기능 검색">
+                    </label>
+                </div>
+                <div class="command-tools" hidden>
+                    <div class="role-filter" role="group" aria-label="명령어 권한">
+                        <button type="button" data-role="all" aria-pressed="true">전체</button>
+                        <button type="button" data-role="member" aria-pressed="false">모든 멤버</button>
+                        <button type="button" data-role="admin" aria-pressed="false">관리자 전용</button>
                     </div>
-                </section>
-            </aside>
-        </main>
-    </div>
-
-    <footer class="site-footer" aria-label="사이트 푸터">
+                    <output id="command-result" for="command-filter" aria-live="polite"></output>
+                </div>
+                <div class="command-empty" hidden>
+                    <p>조건에 맞는 명령어가 없습니다.</p>
+                    <button type="button">검색과 필터 초기화</button>
+                </div>
+                <div class="command-group" data-access="member">
+                    <div><h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2M5 7a4 4 0 1 0 8 0 4 4 0 0 0-8 0m12-3a4 4 0 0 1 0 7m1 3q3 1 3 6"/></svg>게임과 서버 정보</h3><p>모든 멤버</p></div>
+                    <ul>
+                        <li><code>/도움</code><span>게임과 주제를 선택하세요. 처음이라면 항목검색에 ‘입문’을 입력하고 원하는 게임을 고르세요. ‘포니’, ‘삽’, ‘배그’도 검색할 수 있습니다.</span></li>
+                        <li><code>/무료게임</code><span>GamerPower의 기간 한정 무료 배포 목록과 종료 시각, 받기 링크를 확인합니다. 일반 할인 상품은 제외하며 결과는 본인에게만 보입니다.</span></li>
+                        <li><code>/스팀인기게임</code><span>Steam 인기 게임 순위를 현재 채널에 공유합니다. 기본 10개이며 표시할 게임 수를 바꿀 수 있습니다.</span></li>
+                        <li><code>/랜덤</code><span>숫자 추첨이나 게임과 플레이 조건 뽑기를 선택하세요.</span></li>
+                        <li><code>/비교</code><span>같은 게임에 나오는 몬스터 두 종류의 체력과 특징을 나란히 확인합니다.</span></li>
+                        <li><code>/오늘의팁</code><span>리썰 컴퍼니와 레포의 첫 플레이에 도움이 되는 팁을 하나 뽑습니다.</span></li>
+                        <li><code>/패치노트</code><span>공략에 반영된 게임 버전과 변경 내용, 출처를 확인합니다.</span></li>
+                        <li><code>/즐겨찾기</code><span>도움 메뉴에서 저장한 공략을 다시 열거나 삭제합니다.</span></li>
+                        <li><code>/모집</code><span>현재 채널에 참가 버튼과 참가자 명단이 공개되는 모집 글을 올립니다.</span></li>
+                        <li><code>/봇상태</code><span>연결 상태와 가동 시간, 응답 지연을 확인합니다.</span></li>
+                        <li><code>/연삼</code><span>서버 안내와 빠른 설정 버튼을 엽니다.</span></li>
+                        <li><code>/연삼도움말</code><span>명령어별 사용법을 확인합니다.</span></li>
+                        <li id="invite-command"><code>/초대</code><span>다른 서버에 연삼이를 추가할 링크를 받습니다.</span></li>
+                    </ul>
+                </div>
+                <div class="command-group" data-access="admin">
+                    <div><h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5ZM8 12l3 3 5-6"/></svg>서버 관리</h3><p>관리자 전용</p></div>
+                    <ul>
+                        <li><code>/설정</code><span>환영 채널을 고르고 안내 문구와 규칙 링크를 입력하세요. 채널 보기, 메시지 보내기, 링크 임베드, 파일 첨부 권한을 확인한 후 테스트를 발송하세요.</span></li>
+                        <li><code>/연삼통계</code><span>최근 7일간 서버 단위로 집계한 사용량을 확인합니다.</span></li>
+                    </ul>
+                </div>
+                <div class="command-group" data-access="admin">
+                    <div><h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 17h14l-1.5-2V9a5.5 5.5 0 0 0-11 0v6Zm5 3q2 3 4 0M12 2v1"/></svg>게임 패치 알림</h3><p>관리자 전용 · 기본 30분마다 확인</p></div>
+                    <ul>
+                        <li><code>/패치알림설정</code><span>Lethal Company 또는 R.E.P.O.의 공식 Steam 소식을 받을 채널을 지정합니다.</span></li>
+                        <li><code>/패치알림목록</code><span>게임별 수신 채널을 확인합니다.</span></li>
+                        <li><code>/패치알림테스트</code><span>선택한 게임의 최신 공지를 지정 채널에 한 번 보냅니다.</span></li>
+                        <li><code>/패치알림해제</code><span>선택한 게임의 알림을 중지합니다.</span></li>
+                    </ul>
+                </div>
+                <div class="command-group" data-access="admin">
+                    <div><h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18v5H3Zm2 5v8h14v-8M12 8v13M12 8C2 8 4 1 8 3q2 1 4 5 2-4 4-5c4-2 6 5-4 5"/></svg>무료 배포 알림</h3><p>관리자 전용 · 기본 6시간마다 확인</p></div>
+                    <ul>
+                        <li><code>/무료알림설정</code><span>여러 플랫폼의 기간 한정 무료 게임 목록을 받을 채널을 지정합니다.</span></li>
+                        <li><code>/무료알림상태</code><span>현재 알림을 받는 채널을 확인합니다.</span></li>
+                        <li><code>/무료알림해제</code><span>무료 배포 알림을 중지합니다.</span></li>
+                    </ul>
+                </div>
+            </section>
+            <section id="local" class="home-section" aria-labelledby="local-title">
+                <h2 id="local-title"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v13H2Zm10 13v4m-5 0h10"/></svg>내 PC에서 봇 실행하기</h2>
+                <p>직접 봇을 운영하는 서버 관리자용 안내입니다. <a href="https://github.com/Yeon-sik/yeonsam_bot/releases">Windows 배포 목록</a>에서 실행 파일을 확인하세요. 배포 전에는 <a href="./local-bot-run.md">로컬 빌드 안내</a>를 따라 만들 수 있습니다.</p>
+                <ol>
+                    <li><strong>실행 파일 열기</strong>Windows에서 <code>YeonsamBot.exe</code>를 더블클릭하세요.</li>
+                    <li><strong>첫 실행 시 토큰 설정</strong>실행 파일 옆 <code>.env</code>에 내 봇의 <code>DISCORD_BOT_TOKEN</code>을 저장한 뒤 관리자 패널에서 <strong>봇 시작</strong>을 누르세요. 토큰은 다른 사람과 공유하지 마세요.</li>
+                    <li><strong>연결 확인</strong>관리자 패널에서 Discord가 연결됐는지 확인하세요. 봇을 사용하는 동안 PC와 실행 창을 켜 두세요.</li>
+                </ol>
+            </section>
+            <section id="faq" class="home-section" aria-labelledby="faq-title">
+                <h2 id="faq-title"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M9.5 8a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .7-1 1.2m0 3h.01"/></svg>자주 묻는 질문</h2>
+                <details>
+                    <summary>처음 하는 게임은 어디서부터 보면 되나요?</summary>
+                    <p>디스코드에서 <code>/도움</code>의 항목검색에 ‘입문’을 입력하고 게임을 고르세요. 웹에서는 단계를 마칠 때마다 체크하고 필요한 장비의 설명을 바로 열 수 있습니다.</p>
+                    <p class="faq-links"><a href="./games/LethalCompany.html#starter">Lethal Company 첫날</a><a href="./games/REPO.html#starter">R.E.P.O. 첫 추출</a></p>
+                </details>
+                <details>
+                    <summary>다른 서버에도 연삼이를 초대할 수 있나요?</summary>
+                    <p>연삼이가 있는 서버에서 <code>/초대</code>를 입력하고 본인에게만 보이는 ‘다른 서버에 연삼이 추가’를 선택하세요. 초대한 뒤 환영 메시지나 게임 알림을 설정하려면 해당 서버의 관리자 권한이 필요합니다.</p>
+                </details>
+                <details>
+                    <summary>검색 결과가 다른 사람에게도 보이나요?</summary>
+                    <p><code>/도움</code>, <code>/무료게임</code>, <code>/즐겨찾기</code>, <code>/초대</code>의 응답은 본인에게만 보입니다. <code>/스팀인기게임</code>의 순위와 <code>/모집</code> 참가 명단은 해당 채널에 공개됩니다.</p>
+                </details>
+                <details>
+                    <summary>패치 알림을 켰는데 왜 공지가 오지 않나요?</summary>
+                    <p>설정 시점 이후에 올라온 새 공지부터 보냅니다. <code>/패치알림목록</code>으로 게임과 채널이 맞는지 먼저 확인하세요. <code>/패치알림테스트</code>를 실행하면 지정한 채널에 최신 공지가 실제로 한 번 올라갑니다.</p>
+                </details>
+                <details>
+                    <summary>무료 게임 목록은 6시간마다 오나요?</summary>
+                    <p>설정 직후 현재 목록을 한 번 보내고 기본 6시간마다 변경 여부를 확인합니다. 봇이 실행되는 동안 목록이 같으면 다시 보내지 않습니다. <code>/무료알림상태</code>로 채널을 확인한 뒤 봇에 채널 보기, 메시지 보내기, 링크 임베드 권한이 있는지 살펴보세요.</p>
+                </details>
+                <details>
+                    <summary>관리자 패널을 닫아도 봇이 계속 실행되나요?</summary>
+                    <p>브라우저 탭을 닫아도 봇은 실행됩니다. PC와 실행 창은 켜 두세요. 같은 PC에서 기본 주소 <code>http://127.0.0.1:8787/</code>를 열면 다시 관리할 수 있습니다. 봇을 종료하려면 실행 창에서 <kbd>Ctrl</kbd> + <kbd>C</kbd>를 누르세요.</p>
+                </details>
+                <details>
+                    <summary>다른 PC로 옮길 때 서버 설정은 어떻게 가져가나요?</summary>
+                    <p>기존 PC의 봇을 먼저 종료하세요. 기본 설정을 사용한다면 실행 파일 옆의 <code>.env</code> 파일과 <code>data</code> 폴더를 실행 파일과 함께 새 PC로 옮긴 뒤 실행하세요. <code>BOT_DATA_DIR</code>을 따로 지정했다면 해당 폴더를 옮기고 새 경로를 확인하세요. 토큰이 들어 있는 <code>.env</code>는 다른 사람에게 공유하지 마세요.</p>
+                </details>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer">
         <div class="site-footer__inner">
-            <div class="site-footer__copy">
-                <p class="site-footer__eyebrow">OFFICIAL SITE</p>
-                <p class="site-footer__copyright">&copy; 2026 yeonsik. All rights reserved.</p>
-            </div>
+            <p class="site-footer__copyright">&copy; 2026 yeonsik</p>
             <nav class="site-footer__links" aria-label="서비스 링크">
                 <a class="site-footer__link" data-support-link href="https://github.com/Yeon-sik/yeonsam_bot/issues" target="_blank" rel="noreferrer">지원·문의</a>
                 <a class="site-footer__link" href="./status.html">서비스 상태</a>

@@ -1,4 +1,5 @@
 import json
+from datetime import date
 from pathlib import Path
 import re
 import unittest
@@ -7,8 +8,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 GAMES_ROOT = ROOT / "docs" / "games"
 GAME_NAMES = ("LethalCompany", "REPO")
-EXPECTED_MONSTER_COUNTS = {"LethalCompany": 34, "REPO": 29}
-EXPECTED_ITEM_COUNTS = {"LethalCompany": 14, "REPO": 40}
+EXPECTED_MONSTER_COUNTS = {"LethalCompany": 34, "REPO": 30}
+EXPECTED_ITEM_COUNTS = {"LethalCompany": 14, "REPO": 43}
 EXPECTED_MOD_COUNTS = {"LethalCompany": 13, "REPO": 12}
 FALLBACK_PATTERN = re.compile(
     r'<script id="game-data-fallback" type="application/json">(?P<payload>.*?)</script>',
@@ -43,6 +44,20 @@ def monsters_by_id(game_name: str) -> dict[str, dict]:
 
 
 class GameGuideDataTests(unittest.TestCase):
+    def test_public_release_metadata_and_homepage_agree(self):
+        home = (GAMES_ROOT.parent / "index.html").read_text(encoding="utf-8")
+        for game_name in GAME_NAMES:
+            with self.subTest(game=game_name):
+                release = load_game(game_name)["release"]
+                version = release["version"]
+                verified = release["verifiedAt"]
+                self.assertRegex(version, r"^v\d+(?:\.\d+)*$")
+                self.assertLessEqual(date.fromisoformat(release["releasedAt"]), date.fromisoformat(verified))
+                self.assertTrue(release["highlights"])
+                self.assertTrue(release["sources"])
+                self.assertTrue(all(s["url"].startswith("https://") for s in release["sources"]))
+                self.assertIn(f'<span data-release="{game_name}">{version} · {verified} 기준</span>', home)
+
     def test_html_fallbacks_match_canonical_json(self):
         for game_name in GAME_NAMES:
             with self.subTest(game=game_name):
@@ -106,7 +121,8 @@ class GameGuideDataTests(unittest.TestCase):
             tier: sum(monster["tier"] == tier for monster in guide["monsters"])
             for tier in (1, 2, 3)
         }
-        self.assertEqual(tier_counts, {1: 9, 2: 12, 3: 8})
+        self.assertEqual(tier_counts, {1: 9, 2: 12, 3: 9})
+        self.assertEqual(monsters_by_id("REPO")["pony"]["tier"], 3)
 
     def test_item_and_mod_guides_have_current_sources_and_local_images(self):
         thunderstore_categories = {"LethalCompany": "lethal-company", "REPO": "repo"}
@@ -210,9 +226,7 @@ class GameGuideDataTests(unittest.TestCase):
             self.assertNotIn(deprecated_id, repo_mods)
 
     def test_item_guides_have_local_images_and_expected_critical_entries(self):
-        expected_counts = {"LethalCompany": 14, "REPO": 40}
-
-        for game_name, expected_count in expected_counts.items():
+        for game_name, expected_count in EXPECTED_ITEM_COUNTS.items():
             guide = get_guide(load_game(game_name), "items")
             entries = [entry for group in guide["groups"] for entry in group.get("entries", [])]
 
@@ -252,6 +266,7 @@ class GameGuideDataTests(unittest.TestCase):
         self.assertEqual(repo_items["hauler"]["stats"][0]["value"], "탑승형 차량")
         self.assertEqual(repo_items["energy-crystal"]["priceRange"], "$5,000~$24,000")
         self.assertEqual(repo_items["semibot-walkies"]["stats"][2]["value"], "제한 없음")
+        self.assertTrue({"human-gun", "human-adventure-cable", "recharge-orb"} <= repo_items.keys())
 
     def test_mod_guides_have_install_links_local_images_and_no_deprecated_recommendations(self):
         deprecated_ids = {
@@ -284,7 +299,7 @@ class GameGuideDataTests(unittest.TestCase):
             for entry in group.get("entries", [])
         }
         self.assertEqual(lethal_mods["bepinexpack"]["installLink"], "https://thunderstore.io/c/lethal-company/p/BepInEx/BepInExPack/")
-        self.assertEqual(lethal_mods["lategame-upgrades"]["stats"][0]["value"], "3.14.1 · 2026-08-10")
+        self.assertEqual(lethal_mods["lategame-upgrades"]["stats"][0]["value"], "3.14.3 · 2026-11-15")
 
         repo_mods = {
             entry["id"]: entry
@@ -292,7 +307,7 @@ class GameGuideDataTests(unittest.TestCase):
             for entry in group.get("entries", [])
         }
         self.assertEqual(repo_mods["repolib"]["installLink"], "https://thunderstore.io/c/repo/p/Zehs/REPOLib/")
-        self.assertIn("v0.4.4", " ".join(stat["value"] for stat in repo_mods["more-players-simple"]["stats"]))
+        self.assertIn("v0.5.x", " ".join(stat["value"] for stat in repo_mods["more-players-simple"]["stats"]))
         self.assertEqual(repo_mods["repo-fidelity"]["installLink"], "https://thunderstore.io/c/repo/p/Vippy/REPOFidelity/")
 
 

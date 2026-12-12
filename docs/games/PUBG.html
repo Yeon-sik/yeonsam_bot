@@ -4,7 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PUBG BATTLE GROUND</title>
+    <link rel="icon" href="../assets/yeonsam.ico">
     <link rel="stylesheet" href="../assets/styles.css">
+    <link rel="stylesheet" href="../assets/guide.css">
+    <script src="../assets/guide-index.js" defer></script>
+    <script src="../assets/navigation.js" defer></script>
+    <script src="../assets/scroll-motion.js" defer></script>
+    <script src="../assets/guide-visuals.js" defer></script>
     <script src="../assets/game-page.js" defer></script>
 </head>
 <body data-game-json="./PUBG/PUBG.json">
@@ -1857,31 +1863,21 @@
     </script>
     <div class="page-shell">
         <main class="game-page" id="game-main">
-            <header class="game-page-header">
-                <div>
-                    <p class="panel-label">GAME PAGE</p>
-                    <h1 class="game-page-title">PUBG BATTLE GROUND</h1>
-                </div>
-                <nav class="placeholder-nav" aria-label="가이드 이동">
-                    <a href="../index.html">홈</a>
-                    <a href="../index.html#game">가이드 목록</a>
-                </nav>
-            </header>
-
-            <section class="game-hero pixel-box">
+            <section class="game-hero">
                 <div class="game-hero-media">
                     <img id="game-hero-image" src="./PUBG/weapons/m416.webp" alt="PUBG M416 무기 대표 이미지" width="220" height="220" decoding="async">
                 </div>
                 <div class="game-hero-copy">
+                    <h1 class="game-page-title">PUBG BATTLE GROUND</h1>
                     <p class="panel-label" id="game-panel-label">PUBG</p>
                     <h2 class="game-section-title" id="game-genre">가이드를 불러오는 중</h2>
                     <p class="game-meta" id="game-summary">JSON 데이터를 기반으로 PUBG 공략 페이지를 구성합니다.</p>
-                    <div class="game-hero-details pixel-box">
-                        <p class="panel-label">CORE POINTS</p>
+                    <details class="game-hero-details">
+                        <summary>가이드 이용 팁</summary>
                         <ul class="game-detail-list" id="game-detail-list">
                             <li>무기, 회복 아이템, 투척물, 운영 팁을 불러오는 중입니다.</li>
                         </ul>
-                    </div>
+                    </details>
                 </div>
             </section>
 
