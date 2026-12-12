@@ -1,3 +1,4 @@
+import asyncio
 import json
 from pathlib import Path
 import random
@@ -7,10 +8,10 @@ from discord import app_commands
 from discord.ext import commands
 
 from cogs.welcome import WelcomeView
-from utils.game_content import DATA_ROOT, list_games, load_game_data
+from utils.game_content import COOP_GAMES, DATA_ROOT, list_games, load_game_data
 from utils.profile import update_member_nickname
 from utils.storage import FILE as GUILD_CONFIG_FILE
-from utils.storage import get_guild, load_data, record_metric, update_guild
+from utils.storage import BOOKMARK_LIMIT, get_guild, list_bookmarks, load_data, record_metric, save_bookmark, update_guild
 from utils.validation import is_http_url
 from utils.welcome_message import build_welcome_embed
 
@@ -20,6 +21,7 @@ IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp"}
 SEARCH_ROUTE_SEPARATOR = "|"
 RANDOM_NUMBER_LIMIT = 100
 EMBED_FIELD_LIMIT = 25
+SELECT_LIMIT = 25
 SECTION_CHOICES = [
     ("개요", "overview"),
     ("공략", "guides"),
@@ -288,6 +290,7 @@ def build_search_candidates() -> list[dict[str, object]]:
                 topic_entry.get("id"),
                 topic_entry.get("label"),
                 topic_entry.get("title"),
+                *flatten_entry_aliases(topic_entry),
             ]
 
             candidates.append(
@@ -322,6 +325,7 @@ def build_search_candidates() -> list[dict[str, object]]:
                                 monster.get("id"),
                                 monster.get("name"),
                                 monster.get("nameKr"),
+                                *flatten_entry_aliases(monster),
                             ],
                         )
                     )
@@ -402,16 +406,39 @@ def score_search_candidate(candidate: dict[str, object], query: str) -> tuple[in
     return best_score, len(str(candidate["choice_name"]))
 
 
-def find_search_candidates(query: str, *, limit: int = 25) -> list[dict[str, object]]:
+def _ranked_search(query: str, limit: int) -> tuple[str, list[dict[str, object]]]:
+    # 게임명만 입력하면 홈을 열고, 게임명 뒤의 검색어는 해당 게임 안에서만 찾습니다.
+    # 예를 들어 '레포'를 '텔레포터'의 일부로 잘못 선택하지 않습니다.
+    query = " ".join(normalize_text(query).split())
+    candidates = build_search_candidates()
+    prefixes = []
+    for candidate in candidates:
+        route = str(candidate["route"])
+        if not route.endswith("|||"):
+            continue
+        for alias in candidate["keywords"]:
+            if query.replace(" ", "") == alias.replace(" ", ""):
+                return alias, [candidate][:limit]
+            if query.startswith(alias + " "):
+                prefixes.append((len(alias), route.split("|", 1)[0] + "|"))
+    if prefixes:
+        prefix_length, game_prefix = max(prefixes)
+        candidates = [item for item in candidates if str(item["route"]).startswith(game_prefix)]
+        query = query[prefix_length:].strip()
+
     scored_matches: list[tuple[tuple[int, int], dict[str, object]]] = []
-    for candidate in build_search_candidates():
+    for candidate in candidates:
         score = score_search_candidate(candidate, query)
         if score is None:
             continue
         scored_matches.append((score, candidate))
 
     scored_matches.sort(key=lambda item: (item[0][0], item[0][1], str(item[1]["choice_name"])))
-    return [candidate for _, candidate in scored_matches[:limit]]
+    return query, [candidate for _, candidate in scored_matches[:limit]]
+
+
+def find_search_candidates(query: str, *, limit: int = SELECT_LIMIT) -> list[dict[str, object]]:
+    return _ranked_search(query, limit)[1]
 
 
 def resolve_search_selection(search_value: str | None) -> tuple[str, str | None, str | None, str | None] | None:
@@ -422,11 +449,10 @@ def resolve_search_selection(search_value: str | None) -> tuple[str, str | None,
     if not search_value:
         return None
 
-    matches = find_search_candidates(search_value, limit=5)
+    normalized_query, matches = _ranked_search(search_value, 5)
     if len(matches) == 1:
         return parse_search_route(str(matches[0]["route"]))
 
-    normalized_query = normalize_text(search_value)
     exact_matches = [
         candidate
         for candidate in matches
@@ -630,7 +656,7 @@ def build_game_browser_response(
 
     if files:
         embed.set_image(url=f"attachment://{files[0].filename}")
-    elif game:
+    elif game and not embed.footer.text:
         embed.set_footer(text="이미지 없음")
 
     return embed, files
@@ -877,6 +903,12 @@ def build_spawn_lines(spawns: list[dict]) -> str:
     )
 
 
+def add_image_page(embed: discord.Embed, item: dict):
+    url = item.get("imagePage")
+    if url and is_http_url(url):
+        safe_add_embed_field(embed, name="이미지 보기", value=url)
+
+
 def add_record_entry_fields(embed: discord.Embed, data: dict, category_id: str, group: dict, item: dict):
     # 구조화된 레코드 항목을 가격, 명령어, 설명, 링크 순서로 Discord 임베드 필드에 배치합니다.
     name = item.get("name", item.get("id", "-"))
@@ -910,6 +942,10 @@ def add_record_entry_fields(embed: discord.Embed, data: dict, category_id: str, 
     if item.get("usage"):
         safe_add_embed_field(embed, name="사용법", value=item["usage"], inline=False)
 
+    for key, title in (("versionNote", "버전 주의"), ("caution", "주의사항")):
+        if item.get(key):
+            safe_add_embed_field(embed, name=title, value=item[key])
+
     if item.get("spawnMonsters"):
         safe_add_embed_field(embed, name="출현 몬스터 및 확률", value=build_spawn_lines(item["spawnMonsters"]), inline=False)
 
@@ -917,6 +953,7 @@ def add_record_entry_fields(embed: discord.Embed, data: dict, category_id: str, 
     if install_link:
         safe_add_embed_field(embed, name="설치 링크", value=install_link, inline=False)
 
+    add_image_page(embed, item)
     sources_value = build_entry_sources_field_value(item)
     if sources_value:
         safe_add_embed_field(embed, name="출처", value=sources_value, inline=False)
@@ -955,31 +992,35 @@ def build_game_browser_embed(
     embed = discord.Embed(title=data["name"], color=0xFF00FF)
     resolved_section = resolve_section(section)
 
-    if resolved_section is None:
-        description = data["description"]
-        embed.description = description["summary"]
-        embed.add_field(name="장르", value=description["genre"], inline=False)
-        embed.add_field(
-            name="핵심 포인트",
-            value="\n".join(f"- {item}" for item in description["details"]),
-            inline=False,
-        )
-        embed.add_field(
-            name="다음 단계",
-            value="`구역 선택` 메뉴에서 `개요`, `공략` 중 하나를 고르세요.",
-            inline=False,
-        )
-        return embed
+    release = data.get("release")
+    if release:
+        embed.set_footer(text=f"공개 버전 {release['version']} · {release['verifiedAt']} 기준")
 
-    if resolved_section == "overview":
+    if resolved_section in (None, "overview"):
         description = data["description"]
         embed.description = description["summary"]
         embed.add_field(name="장르", value=description["genre"], inline=False)
+        if release:
+            changes = [f"- {item}" for item in release["highlights"]]
+            sources = build_entry_sources_field_value(release)
+            if sources:
+                changes.append(sources)
+            safe_add_embed_field(
+                embed,
+                name=f"{release['version']} 업데이트 · {release['releasedAt']} 배포",
+                value="\n".join(changes),
+            )
         embed.add_field(
             name="핵심 포인트",
             value="\n".join(f"- {item}" for item in description["details"]),
             inline=False,
         )
+        if resolved_section is None:
+            embed.add_field(
+                name="다음 단계",
+                value="`구역 선택` 메뉴에서 `개요`, `공략` 중 하나를 고르세요.",
+                inline=False,
+            )
         return embed
 
     entries = get_section_entries(data, resolved_section)
@@ -1017,6 +1058,11 @@ def build_game_browser_embed(
         return embed
 
     embed.description = f"{data['name']} - {matched_entry['label']}"
+    if release and matched_entry["id"] in ("monsters", "items"):
+        research = matched_entry.get("research") or {}
+        baseline = research.get("baselineAt") or research.get("verifiedAt")
+        if baseline:
+            embed.set_footer(text=f"공개 버전 {release['version']} · 버전 확인 {release['verifiedAt']} · 기존 수치 {baseline}")
 
     if matched_entry["id"] == "monsters" and matched_entry.get("monsters"):
         monsters = matched_entry["monsters"]
@@ -1029,13 +1075,10 @@ def build_game_browser_embed(
                 value="\n".join(f"- {name}: {count}" for name, count in section_counts.items()),
                 inline=False,
             )
-            embed.add_field(
+            safe_add_embed_field(
+                embed,
                 name="선택 가능한 항목",
-                value=", ".join(
-                    f"`{monster['id']}` ({monster['name']} / {monster.get('nameKr', '-')})"
-                    for monster in monsters[:25]
-                )
-                or "없음",
+                value=", ".join(monster.get("nameKr") or monster["name"] for monster in monsters),
                 inline=False,
             )
             add_monster_research_fields(embed, matched_entry.get("research"))
@@ -1119,6 +1162,7 @@ def build_game_browser_embed(
                 value=clamp_field_value(str(matched_monster["versionNote"])),
                 inline=False,
             )
+        add_image_page(embed, matched_monster)
         add_monster_research_fields(embed, matched_entry.get("research"))
         embed.add_field(
             name="안내 링크",
@@ -1194,6 +1238,31 @@ def build_disabled_select_options(label: str) -> list[discord.SelectOption]:
     return [discord.SelectOption(label=label, value="__disabled__")]
 
 
+def random_game_embed(mode: str) -> discord.Embed:
+    game = random.choice(COOP_GAMES) if mode == "game" else mode
+    data = load_game_data(game)
+    if mode == "game":
+        title, text = "오늘 할 게임", data["description"]["summary"]
+    else:
+        title = "연삼이의 도전 미션"
+        missions = {
+            "LethalCompany": (
+                "이번 착륙에서는 출발 전에 전원이 돌아올 시각을 정하고, 약속한 시각까지 함선에 모여 보세요.",
+                "첫 스크랩을 찾으면 입구까지 돌아가는 길을 동료에게 말로 안내해 보세요.",
+                "팀원과 함께 무료로 갈 수 있는 달을 고르고, 복귀할 때 각자 스크랩 하나씩 가져와 보세요.",
+            ),
+            "REPO": (
+                "첫 추출까지 귀중품의 가치를 한 번도 떨어뜨리지 않고 운반해 보세요.",
+                "두 명이 한 조가 되어 한 명은 길을 안내하고 한 명은 운반하세요. 다음 물건에서는 역할을 바꿔 보세요.",
+                "추출 지점을 찾으면 전원이 카트까지 돌아오는 길을 확인한 뒤 한 번에 이동해 보세요.",
+            ),
+        }
+        text = random.choice(missions[game])
+    return discord.Embed(
+        title=f"{title} · {data['name']}", description=text, url=build_game_page_link(data), color=0xFF00FF
+    )
+
+
 def draw_random_numbers(start: int, end: int, count: int) -> list[int]:
     return [random.randint(start, end) for _ in range(count)]
 
@@ -1231,6 +1300,8 @@ class GameBrowserView(discord.ui.View):
         section: str | None = None,
         topic: str | None = None,
         entry: str | None = None,
+        *,
+        entry_page: int = 0,
     ):
         super().__init__(timeout=300)
         self.user_id = user_id
@@ -1242,6 +1313,13 @@ class GameBrowserView(discord.ui.View):
         self.data: dict | None = None
         self.topic_entry: dict | None = None
         self._normalize_state()
+        self._entry_options = self._all_entry_options()
+        self.page_count = 1 + (len(self._entry_options) - 1) // SELECT_LIMIT
+        self.entry_page = max(0, min(entry_page, self.page_count - 1))
+        for index, option in enumerate(self._entry_options):
+            if option.default:
+                self.entry_page = index // SELECT_LIMIT
+                break
         self._build_items()
 
     def _normalize_state(self):
@@ -1306,7 +1384,12 @@ class GameBrowserView(discord.ui.View):
         self.add_item(SectionSelect(self))
         self.add_item(TopicSelect(self))
         self.add_item(EntrySelect(self))
+        if self.page_count > 1:
+            self.add_item(EntryPageButton(self, -1))
+            self.add_item(EntryPageButton(self, 1))
         self.add_item(QueryGameBrowserButton())
+        if self.topic_entry:
+            self.add_item(SaveGuideButton())
         self.add_item(ResetGameBrowserButton())
 
     def build_embed(self) -> discord.Embed:
@@ -1369,6 +1452,10 @@ class GameBrowserView(discord.ui.View):
         return options or build_disabled_select_options("선택 가능한 주제가 없습니다")
 
     def entry_options(self) -> list[discord.SelectOption]:
+        start = self.entry_page * SELECT_LIMIT
+        return self._entry_options[start:start + SELECT_LIMIT]
+
+    def _all_entry_options(self) -> list[discord.SelectOption]:
         if not self.topic_entry:
             return build_disabled_select_options("먼저 주제를 선택하세요")
 
@@ -1377,13 +1464,7 @@ class GameBrowserView(discord.ui.View):
 
         if self.topic_entry["id"] == "monsters" and self.topic_entry.get("monsters"):
             options: list[discord.SelectOption] = []
-            monsters = self.topic_entry["monsters"]
-            visible_monsters = monsters[:25]
-            selected_monster = resolve_selected_monster(monsters, self.entry)
-            if selected_monster is not None and selected_monster not in visible_monsters:
-                visible_monsters = [*visible_monsters[:24], selected_monster]
-
-            for monster in visible_monsters:
+            for monster in self.topic_entry["monsters"]:
                 label = monster.get("nameKr") or monster["name"]
                 description = shorten_text(
                     f"{monster['name']} · {monster_category_label(monster)}",
@@ -1401,7 +1482,7 @@ class GameBrowserView(discord.ui.View):
 
         if category_has_record_entries(self.topic_entry):
             options = []
-            for group, item in flatten_category_entries(self.topic_entry)[:25]:
+            for group, item in flatten_category_entries(self.topic_entry):
                 label = item.get("nameKr") or item.get("name") or item["id"]
                 description_parts = [group.get("title", "")]
                 if item.get("price") is not None:
@@ -1422,7 +1503,7 @@ class GameBrowserView(discord.ui.View):
             return options or build_disabled_select_options("선택 가능한 항목이 없습니다")
 
         options = []
-        for group in self.topic_entry.get("groups", [])[:25]:
+        for group in self.topic_entry.get("groups", []):
             options.append(
                 discord.SelectOption(
                     label=group["title"][:100],
@@ -1441,11 +1522,12 @@ class GameBrowserView(discord.ui.View):
             section=self.section,
             topic=self.topic,
             entry=self.entry,
+            entry_page=self.entry_page,
         )
         embed, files = view.build_response()
         await interaction.response.edit_message(embed=embed, attachments=files, view=view)
 
-    async def refresh_controls(self, interaction: discord.Interaction):
+    async def refresh_controls(self, interaction: discord.Interaction, *, entry_page: int = 0):
         # Select 변경 중에는 임베드 본문을 유지하고 다음 단계 컨트롤만 갱신합니다.
         view = GameBrowserView(
             user_id=self.user_id,
@@ -1453,6 +1535,7 @@ class GameBrowserView(discord.ui.View):
             section=self.section,
             topic=self.topic,
             entry=self.entry,
+            entry_page=entry_page,
         )
         await interaction.response.edit_message(view=view)
 
@@ -1534,8 +1617,9 @@ class TopicSelect(discord.ui.Select):
 class EntrySelect(discord.ui.Select):
     def __init__(self, game_view: GameBrowserView):
         self.game_view = game_view
+        page = f" · {game_view.entry_page + 1}/{game_view.page_count}" if game_view.page_count > 1 else ""
         super().__init__(
-            placeholder="항목 선택",
+            placeholder="항목 선택" + page,
             min_values=1,
             max_values=1,
             options=game_view.entry_options(),
@@ -1546,6 +1630,20 @@ class EntrySelect(discord.ui.Select):
     async def callback(self, interaction: discord.Interaction):
         self.game_view.entry = self.values[0]
         await self.game_view.refresh_controls(interaction)
+
+
+class EntryPageButton(discord.ui.Button):
+    def __init__(self, view: GameBrowserView, step: int):
+        self.page = view.entry_page + step
+        super().__init__(
+            label="이전" if step < 0 else "다음",
+            row=4,
+            disabled=not 0 <= self.page < view.page_count,
+        )
+
+    async def callback(self, interaction: discord.Interaction):
+        self.view.entry = None
+        await self.view.refresh_controls(interaction, entry_page=self.page)
 
 
 class QueryGameBrowserButton(discord.ui.Button):
@@ -1565,10 +1663,31 @@ class QueryGameBrowserButton(discord.ui.Button):
         await game_view.refresh_message(interaction)
 
 
+class SaveGuideButton(discord.ui.Button):
+    def __init__(self):
+        super().__init__(label="저장", row=4)
+
+    async def callback(self, interaction: discord.Interaction):
+        view = self.view
+        route = build_search_route(view.game, view.section, view.topic, view.entry)
+        candidate = next((item for item in build_search_candidates() if item["route"] == route), None)
+        if not candidate:
+            await interaction.response.send_message("다시 검색해서 저장할 공략을 선택해 주세요.", ephemeral=True)
+            return
+        await interaction.response.defer(ephemeral=True, thinking=True)
+        if await asyncio.to_thread(save_bookmark, interaction.user.id, route):
+            text = f"**{candidate['choice_name']}** 저장 완료! `/즐겨찾기`에서 열거나 삭제할 수 있어요."
+        elif route in await asyncio.to_thread(list_bookmarks, interaction.user.id):
+            text = "이미 저장한 공략이에요. `/즐겨찾기`에서 확인하세요."
+        else:
+            text = f"공략은 {BOOKMARK_LIMIT}개까지 저장할 수 있어요. `/즐겨찾기`에서 먼저 비워 주세요."
+        await interaction.followup.send(text, ephemeral=True)
+
+
 class ResetGameBrowserButton(discord.ui.Button):
     def __init__(self):
         super().__init__(
-            label="처음부터 다시 선택",
+            label="초기화",
             style=discord.ButtonStyle.secondary,
             row=4,
         )
@@ -1740,20 +1859,32 @@ class Yeonsam(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
 
-    @app_commands.command(name="랜덤", description="입력한 범위와 개수로 랜덤 숫자를 출력합니다.")
+    @app_commands.command(name="랜덤", description="숫자, 오늘 할 게임 또는 도전 미션을 뽑습니다.")
     @app_commands.describe(
         start="시작 숫자입니다. 최소 1입니다.",
         end="끝 숫자입니다. 최대 100입니다.",
         count="한 번에 출력할 숫자 개수입니다.",
+        mode="숫자 이외의 종류는 시작·끝·개수 설정 없이 한 번 뽑습니다.",
     )
-    @app_commands.rename(start="시작", end="끝", count="개수")
+    @app_commands.rename(start="시작", end="끝", count="개수", mode="종류")
+    @app_commands.choices(mode=[
+        app_commands.Choice(name="숫자", value="number"),
+        app_commands.Choice(name="오늘 할 게임", value="game"),
+        app_commands.Choice(name="Lethal Company 미션", value="LethalCompany"),
+        app_commands.Choice(name="R.E.P.O. 미션", value="REPO"),
+    ])
     async def random_numbers(
         self,
         interaction: discord.Interaction,
         start: app_commands.Range[int, 1, RANDOM_NUMBER_LIMIT] = 1,
         end: app_commands.Range[int, 1, RANDOM_NUMBER_LIMIT] = RANDOM_NUMBER_LIMIT,
         count: app_commands.Range[int, 1, RANDOM_NUMBER_LIMIT] = 1,
+        mode: str = "number",
     ):
+        if mode != "number":
+            await interaction.response.send_message(embed=random_game_embed(mode), ephemeral=True)
+            return
+
         if start > end:
             await interaction.response.send_message(
                 "시작 숫자는 끝 숫자보다 클 수 없어요.",
@@ -1830,7 +1961,23 @@ class Yeonsam(commands.Cog):
             value=(
                 "명령어 입력 후 선택 메뉴가 열립니다.\n"
                 "`문서 -> 구역 -> 주제 -> 항목` 순서로 클릭해서 탐색합니다.\n"
-                "예: `항목검색: 배그`를 입력하면 PUBG BATTLE GROUND 가이드를 바로 엽니다."
+                "목록이 길면 이전·다음으로 이동하세요. `/도움 항목검색: 레포 포니`처럼 게임과 이름을 함께 검색해도 돼요."
+            ),
+            inline=False,
+        )
+        embed.add_field(
+            name="/즐겨찾기 · /비교 · /오늘의팁 · /패치노트",
+            value=(
+                "`/도움`에서 주제나 항목을 선택하고 저장하면 `/즐겨찾기`에서 다시 열거나 삭제할 수 있어요.\n"
+                "같은 게임의 몬스터 두 종류를 비교하고, 입문 팁과 공략에 반영된 업데이트를 확인하세요."
+            ),
+            inline=False,
+        )
+        embed.add_field(
+            name="/모집 · /랜덤 · /봇상태",
+            value=(
+                "`/모집`은 현재 채널에 참가 버튼과 명단이 있는 공개 글을 올려요.\n"
+                "`/랜덤`으로 숫자·게임·미션을 뽑거나 `/봇상태`에서 가동 시간과 응답 지연을 확인하세요."
             ),
             inline=False,
         )

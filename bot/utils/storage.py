@@ -13,6 +13,7 @@ DEFAULT_GUILD_CONFIG = {
     "welcome_channel_id": None,
 }
 GUILD_CONFIG_KEYS = frozenset(DEFAULT_GUILD_CONFIG)
+BOOKMARK_LIMIT = 25
 _LOCK = threading.RLock()
 _INITIALIZED = False
 
@@ -106,6 +107,12 @@ def init_storage() -> None:
                     state_key TEXT PRIMARY KEY,
                     state_value TEXT NOT NULL,
                     updated_at TEXT NOT NULL
+                );
+
+                CREATE TABLE IF NOT EXISTS guide_bookmarks (
+                    user_id TEXT NOT NULL,
+                    route TEXT NOT NULL,
+                    PRIMARY KEY (user_id, route)
                 );
                 """
             )
@@ -413,6 +420,44 @@ def remove_free_game_alert(guild_id) -> bool:
             (str(guild_id),),
         )
     return cursor.rowcount > 0
+
+
+def list_bookmarks(user_id: int) -> list[str]:
+    init_storage()
+    with _LOCK, _connect() as connection:
+        rows = connection.execute(
+            "SELECT route FROM guide_bookmarks WHERE user_id = ? ORDER BY rowid DESC",
+            (str(user_id),),
+        ).fetchall()
+    return [row["route"] for row in rows]
+
+
+def save_bookmark(user_id: int, route: str) -> bool:
+    """개인 즐겨찾기 한도 안에서 새 경로만 저장합니다."""
+    init_storage()
+    with _LOCK, _connect() as connection:
+        result = connection.execute(
+            """
+            INSERT OR IGNORE INTO guide_bookmarks (user_id, route)
+            SELECT ?, ? WHERE (SELECT COUNT(*) FROM guide_bookmarks WHERE user_id = ?) < ?
+            """,
+            (str(user_id), route, str(user_id), BOOKMARK_LIMIT),
+        )
+        return result.rowcount == 1
+
+
+def remove_bookmarks(user_id: int, *, route: str | None) -> int:
+    """route=None으로 명시한 경우에만 해당 사용자의 전체 즐겨찾기를 지웁니다."""
+    init_storage()
+    with _LOCK, _connect() as connection:
+        if route is None:
+            result = connection.execute("DELETE FROM guide_bookmarks WHERE user_id = ?", (str(user_id),))
+        else:
+            result = connection.execute(
+                "DELETE FROM guide_bookmarks WHERE user_id = ? AND route = ?",
+                (str(user_id), route),
+            )
+        return result.rowcount
 
 
 def get_runtime_state(state_key: str) -> str | None:
