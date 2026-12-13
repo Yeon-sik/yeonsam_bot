@@ -8,6 +8,8 @@ on:
       - "docs/**"
       - "scripts/build-site-config.py"
       - "scripts/sync_game_fallbacks.py"
+      - "scripts/guide_previews.py"
+      - "scripts/guide-previews.json"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -32,6 +34,12 @@ jobs:
 
       - name: Verify shared game fallback data
         run: python scripts/sync_game_fallbacks.py --check
+
+      - name: Verify guide assets, routes and display logic
+        run: |
+          python scripts/guide_previews.py --check
+          python -m unittest discover -s tests -p "test_static_site.py"
+          node --test tests/*.test.cjs
 
       - name: Build public configuration
         env:

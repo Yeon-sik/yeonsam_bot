@@ -1,8 +1,12 @@
 import json
 import re
+import sys
 from pathlib import Path
 
-DATA_ROOT = Path(__file__).resolve().parents[2] / "docs" / "games"
+# 패키지에서는 utils/와 docs/가 같은 임시 디렉터리 아래에 풀립니다.
+PROJECT_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[2]))
+DATA_ROOT = PROJECT_ROOT / "docs" / "games"
+COOP_GAMES = ("LethalCompany", "REPO")
 
 
 def _normalize_slug(value: str) -> str:

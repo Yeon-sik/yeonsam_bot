@@ -24,25 +24,36 @@ async function loadGamePage() {
         const tabs = [{ id: "guides", label: "공략 탭" }];
         const state = {
             tabId: "guides",
-            subtabId: getPreferredCategoryId(data.guides)
+            subtabId: getPreferredCategoryId(data.guides),
+            completedSteps: new Set(),
+            visuals: buildGuideVisuals(data.guides ?? [])
         };
         const hashRoutes = buildHashRoutes(data);
+        if (data.release && typeof createGuideTools === "function") {
+            state.tools = createGuideTools(data, panel, state.visuals);
+        }
 
-        panelLabel.textContent = String(data.slug ?? "").toUpperCase();
+        panelLabel.hidden = true;
         title.textContent = data.name ?? "";
         genre.textContent = data.description?.genre ?? "";
         summary.textContent = data.description?.summary ?? "";
         detailList.innerHTML = (data.description?.details ?? [])
             .map((item) => `<li>${escapeHtml(item)}</li>`)
             .join("");
+        if (data.release) {
+            summary.insertAdjacentHTML("afterend", renderRelease(data.release));
+        }
         heroImage.src = data.profileImage ?? "";
         heroImage.alt = `${data.name ?? "게임"} 대표 이미지`;
 
         applyHashState(window.location.hash, state, hashRoutes);
+        state.subtabId = state.tools?.comparisonTopic(location.hash) || state.subtabId;
         renderPage(tabs, state, data, tabList, subtabList, panel);
         panel.setAttribute("aria-busy", "false");
         scrollToHashTarget(window.location.hash);
         bindHashNavigation(tabs, state, data, hashRoutes, tabList, subtabList, panel);
+        state.tools?.visit(location.hash);
+        if (state.tools) enableOfflineGuide(data, panel);
     } catch (error) {
         panel.setAttribute("aria-busy", "false");
         panel.innerHTML = `
@@ -82,6 +93,7 @@ function renderPage(tabs, state, data, tabList, subtabList, panel) {
     // 상단 탭과 실제 콘텐츠를 같은 상태 객체로 다시 그려 UI와 데이터 선택을 동기화합니다.
     renderTabButtons(tabs, state, data, tabList, subtabList, panel);
     renderContent(state, data, subtabList, panel);
+    state.tools?.decorate(state.subtabId);
 }
 
 function renderTabButtons(tabs, state, data, tabList, subtabList, panel) {
@@ -105,11 +117,75 @@ function renderContent(state, data, subtabList, panel) {
     const categories = data[state.tabId] ?? [];
     const activeCategory = resolveActiveCategory(categories, state);
 
-    renderSubtabButtons(categories, activeCategory, state, subtabList, panel);
-    renderCategory(activeCategory, panel, state.tabId);
+    renderSubtabButtons(categories, activeCategory, subtabList);
+    if (activeCategory?.id === "starter") {
+        renderStarter(activeCategory, categories, panel, state.completedSteps);
+        announceCategory(activeCategory, panel);
+        return;
+    }
+    renderCategory(activeCategory, panel, state.tabId, state.visuals);
 }
 
-function renderSubtabButtons(categories, activeCategory, state, subtabList, panel) {
+function renderStarter(category, categories, panel, completed) {
+    // 관련 공략의 제목과 이미지는 해당 게임의 원본 항목에서 가져옵니다.
+    const records = new Map();
+    for (const topic of categories) {
+        for (const group of topic.groups ?? []) {
+            for (const entry of group.entries ?? []) records.set(`${topic.id}-${entry.id}`, entry);
+        }
+    }
+    function relatedLink(id) {
+        const entry = records.get(id);
+        if (!entry) return "";
+        const image = entry.image
+            ? `<img src="${escapeHtml(guidePreview(entry.image))}" alt="" width="36" height="36">`
+            : '<svg class="starter-map" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16"/></svg>';
+        const label = id.startsWith("maps-") ? `${entry.nameKr} 맵` : entry.nameKr || entry.name;
+        return `<a href="#${escapeHtml(id)}">${image}${escapeHtml(label)}
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>`;
+    }
+    const steps = category.groups.map((group, index) => `
+        <li>
+            <div>
+                <h3><label><input type="checkbox" value="${index}" ${completed.has(index) ? "checked" : ""}>
+                    ${index + 1}. ${escapeHtml(group.title)}</label></h3>
+                ${group.items.map(item => `<p>${escapeHtml(item)}</p>`).join("")}
+            </div>
+            <div class="starter-links">${(group.related ?? []).map(relatedLink).join("")}</div>
+        </li>`).join("");
+    panel.innerHTML = `
+        <h2 class="game-section-title">${escapeHtml(category.title)}</h2>
+        <div class="starter-tools">
+            <output aria-live="polite"></output>
+            <span>다른 주제를 봐도 체크는 유지됩니다. 새로고침하면 초기화됩니다.</span>
+            <button type="button">다시 시작</button>
+        </div>
+        <ol class="starter-list">${steps}</ol>`;
+    const result = panel.querySelector("output");
+    const reset = panel.querySelector(".starter-tools button");
+    const boxes = panel.querySelectorAll('.starter-list input');
+    function updateProgress() {
+        result.textContent = completed.size === boxes.length ? `전체 ${boxes.length}단계 완료` : `${completed.size} / ${boxes.length}단계 완료`;
+        reset.disabled = completed.size === 0;
+    }
+    for (const box of boxes) {
+        box.addEventListener("change", () => {
+            const index = Number(box.value);
+            if (box.checked) completed.add(index);
+            else completed.delete(index);
+            updateProgress();
+        });
+    }
+    reset.addEventListener("click", () => {
+        completed.clear();
+        for (const box of boxes) box.checked = false;
+        boxes[0]?.focus({ preventScroll: true });
+        updateProgress();
+    });
+    updateProgress();
+}
+
+function renderSubtabButtons(categories, activeCategory, subtabList) {
     subtabList.innerHTML = "";
     subtabList.hidden = categories.length === 0;
 
@@ -119,9 +195,7 @@ function renderSubtabButtons(categories, activeCategory, state, subtabList, pane
         button.setAttribute("aria-controls", "game-panel");
         button.addEventListener("click", () => {
             if (normalizeHash(window.location.hash) === category.id) {
-                state.subtabId = category.id;
-                syncActiveButton(subtabList, button);
-                renderCategory(category, panel, state.tabId);
+                scrollToHashTarget(window.location.hash);
                 return;
             }
             window.location.hash = category.id;
@@ -130,7 +204,7 @@ function renderSubtabButtons(categories, activeCategory, state, subtabList, pane
     });
 }
 
-function renderCategory(category, panel, tabId) {
+function renderCategory(category, panel, tabId, visuals) {
     // JSON 카테고리의 형태에 따라 몬스터, 레코드, 섹션형, 텍스트형 렌더러로 분기합니다.
     if (!category) {
         panel.innerHTML = '<p class="game-error" role="status">표시할 세부 항목이 없습니다.</p>';
@@ -139,13 +213,13 @@ function renderCategory(category, panel, tabId) {
     }
 
     if (Array.isArray(category.monsters) && category.monsters.length > 0) {
-        renderMonsterCategory(category, panel);
+        renderMonsterCategory(category, panel, visuals);
         announceCategory(category, panel);
         return;
     }
 
     if (category.groups?.some((group) => Array.isArray(group.entries) && group.entries.length > 0)) {
-        renderRecordCategory(category, panel);
+        renderRecordCategory(category, panel, visuals);
         announceCategory(category, panel);
         return;
     }
@@ -296,14 +370,35 @@ function renderWideMediaCard(card, category) {
     `;
 }
 
-function renderRecordCategory(category, panel) {
+function renderGuideSearch(kind, label, placeholder, total) {
+    const id = `${kind}-search`;
+    return `
+        <div class="guide-search pixel-box">
+            <label class="sr-only" for="${id}">${escapeHtml(label)} 검색</label>
+            <div class="guide-search-row">
+                <input id="${id}" type="search" placeholder="${escapeHtml(placeholder)}" autocomplete="off" aria-describedby="${id}-count">
+                <output id="${id}-count" for="${id}" aria-live="polite">전체 ${total}개</output>
+            </div>
+        </div>
+        <p class="monster-search-empty" id="${id}-empty" role="status" hidden>검색 결과가 없습니다. 다른 이름이나 조건으로 다시 검색해 보세요.</p>
+    `;
+}
+
+function renderRecordCategory(category, panel, visuals) {
     // maps/items/mods처럼 entries 배열을 가진 데이터는 그룹별 레코드 카드 목록으로 보여줍니다.
     const totalCount = (category.groups ?? [])
         .reduce((count, group) => count + (group.entries ?? []).length, 0);
+    const placeholder = {
+        maps: "달 이름, 이동 비용, 몬스터 검색",
+        items: "아이템 이름, 가격, 수치 검색",
+        mods: "모드 이름, 별칭, 버전 검색"
+    }[category.id] ?? `${category.label} 이름, 별칭, 수치 검색`;
     const sections = (category.groups ?? [])
         .map((group) => {
             const cards = (group.entries ?? [])
-                .map((entry) => renderRecordCard(category, group, entry))
+                .map((entry) => category.id === "maps" && entry.spawnMonsters?.length
+                    ? renderMoonCard(entry, visuals.byName)
+                    : renderRecordCard(category, group, entry))
                 .join("");
 
             return `
@@ -322,31 +417,24 @@ function renderRecordCategory(category, panel) {
         .join("");
 
     panel.innerHTML = `
+        ${renderGuideSearch("record", category.label, placeholder, totalCount)}
         <div class="panel-heading">
             <p class="panel-label">DETAIL</p>
             <h2 class="game-section-title">${escapeHtml(category.title)}</h2>
             ${category.description ? `<p class="section-lead">${escapeHtml(category.description)}</p>` : ""}
+            ${category.id === "maps" ? '<p class="spawn-note">한 판에서 만날 확률은 시각과 날씨에 따라 달라집니다. 몬스터를 선택하면 상세 공략이 열립니다.</p>' : ""}
         </div>
         ${renderResearchSummary(category.research)}
-        <div class="guide-search pixel-box">
-            <label for="record-search">${escapeHtml(category.label)} 항목 검색</label>
-            <div class="guide-search-row">
-                <input id="record-search" type="search" placeholder="이름, 별칭, 수치 또는 출현 지역" autocomplete="off" aria-describedby="record-search-count">
-                <output id="record-search-count" for="record-search" aria-live="polite">전체 ${escapeHtml(totalCount)}개</output>
-            </div>
-        </div>
-        <p class="monster-search-empty" id="record-search-empty" role="status" hidden>검색 결과가 없습니다. 다른 이름이나 조건으로 다시 검색해 보세요.</p>
         ${sections}
     `;
     bindRecordSearch(panel, totalCount);
 }
 
-function renderMonsterCategory(category, panel) {
+function renderMonsterCategory(category, panel, visuals) {
     // 몬스터 데이터는 section 또는 tier 메타데이터를 기준으로 요약 칩, 인덱스, 카드 섹션을 구성합니다.
     const monsters = category.monsters ?? [];
     const hasSections = monsters.some((monster) => typeof monster.section === "string" && monster.section.length > 0);
     const hasTiers = monsters.some((monster) => monster.tier !== undefined && monster.tier !== null && monster.tier !== "");
-    let summaryChips = [];
     let indexGroups = [];
     let sections = [];
     let lead = category.description ?? "";
@@ -358,14 +446,6 @@ function renderMonsterCategory(category, panel) {
         const companyMonsters = monsters.filter((monster) => monster.section === "company");
         const dummyMonsters = monsters.filter((monster) => monster.section === "dummy");
 
-        summaryChips = [
-            { label: "전체 몬스터", value: monsters.length },
-            { label: "내부 위협", value: insideMonsters.length },
-            { label: "외부 위협", value: outsideMonsters.length },
-            { label: "주간 생물", value: daytimeMonsters.length },
-            { label: "회사 건물", value: companyMonsters.length },
-            { label: "더미 데이터", value: dummyMonsters.length }
-        ];
         indexGroups = [
             { label: "내부", monsters: insideMonsters },
             { label: "외부", monsters: outsideMonsters },
@@ -407,7 +487,7 @@ function renderMonsterCategory(category, panel) {
         ];
 
         if (!lead) {
-            lead = "내부, 외부, 더미 기준으로 나눠서 필요한 카드로 바로 이동할 수 있게 정리했습니다.";
+            lead = "출현 구역별로 몬스터를 모았습니다. 사진을 선택하면 상세 정보와 주요 출현 달을 확인할 수 있습니다.";
         }
     } else if (hasTiers) {
         const tier1Monsters = monsters.filter((monster) => Number(monster.tier) === 1);
@@ -415,12 +495,6 @@ function renderMonsterCategory(category, panel) {
         const tier3Monsters = monsters.filter((monster) => Number(monster.tier) === 3);
         const unrankedMonsters = monsters.filter((monster) => ![1, 2, 3].includes(Number(monster.tier)));
 
-        summaryChips = [
-            { label: "전체 몬스터", value: monsters.length },
-            { label: "Tier 1", value: tier1Monsters.length },
-            { label: "Tier 2", value: tier2Monsters.length },
-            { label: "Tier 3", value: tier3Monsters.length }
-        ];
         indexGroups = [
             { label: "Tier 1", monsters: tier1Monsters },
             { label: "Tier 2", monsters: tier2Monsters },
@@ -458,7 +532,6 @@ function renderMonsterCategory(category, panel) {
             lead = "위험 등급 기준으로 묶어서 바로 탐색할 수 있게 정리했습니다.";
         }
     } else {
-        summaryChips = [{ label: "전체 몬스터", value: monsters.length }];
         indexGroups = [{ label: "목록", monsters }];
         sections = [
             {
@@ -474,37 +547,30 @@ function renderMonsterCategory(category, panel) {
         }
     }
 
+    const placeholder = hasTiers ? "몬스터 이름, 위험도, HP 검색" : "몬스터 이름, 출현 지역 검색";
     panel.innerHTML = `
+        ${renderGuideSearch("monster", "몬스터", placeholder, monsters.length)}
         <div class="panel-heading">
             <p class="panel-label">DETAIL</p>
             <h2 class="game-section-title">${escapeHtml(category.title)}</h2>
             ${lead ? `<p class="section-lead">${escapeHtml(lead)}</p>` : ""}
-            <div class="monster-summary-strip">
-                ${summaryChips.map((chip) => renderSummaryChip(chip.label, chip.value)).join("")}
-            </div>
+            ${renderGroupChart(indexGroups, monsters.length)}
         </div>
         ${renderResearchSummary(category.research)}
-        <div class="guide-search pixel-box">
-            <label for="monster-search">몬스터 이름 검색</label>
-            <div class="guide-search-row">
-                <input id="monster-search" type="search" placeholder="영문 또는 한글 이름" autocomplete="off" aria-describedby="monster-search-count">
-                <output id="monster-search-count" for="monster-search" aria-live="polite">전체 ${escapeHtml(monsters.length)}개</output>
-            </div>
-        </div>
-        <p class="monster-search-empty" id="monster-search-empty" role="status" hidden>검색 결과가 없습니다. 다른 이름으로 다시 검색해 보세요.</p>
         <div id="monster-search-results">
-            ${renderMonsterIndex(indexGroups)}
+            ${renderMonsterIndex(indexGroups, visuals.hpScale)}
             ${sections
                 .filter((section) => section.monsters.length > 0)
-                .map((section) => renderMonsterSection(section.label, section.title, section.copy, section.monsters))
+                .map((section) => renderMonsterSection(section.label, section.title, section.copy, section.monsters, visuals))
                 .join("")}
         </div>
     `;
     bindMonsterSearch(panel, monsters.length);
+    bindHpOrder(panel);
 }
 
-function renderMonsterSection(label, title, copy, monsters) {
-    const cards = monsters.map((monster) => renderMonsterCard(monster)).join("");
+function renderMonsterSection(label, title, copy, monsters, visuals) {
+    const cards = monsters.map((monster) => renderMonsterCard(monster, visuals)).join("");
 
     return `
         <section class="monster-section" data-monster-section>
@@ -520,19 +586,22 @@ function renderMonsterSection(label, title, copy, monsters) {
     `;
 }
 
-function renderIndexLinks(monsters) {
+function renderIndexLinks(monsters, hpScale) {
     return monsters
         .map((monster) => `
             <a class="tab-button monster-index-link" href="#monster-${escapeHtml(monster.id)}" data-monster-link data-monster-search="${escapeHtml(getMonsterSearchText(monster))}">
-                <span class="monster-index-name">${escapeHtml(monster.name)}</span>
+                <span class="index-portrait">${monster.image
+                    ? `<img src="${escapeHtml(guidePreview(monster.image))}" alt="" width="140" height="116" loading="lazy" decoding="async">`
+                    : '<span class="portrait-missing">이미지 없음</span>'}</span>
                 <span class="monster-index-subname">${escapeHtml(monster.nameKr ?? "-")}</span>
-                ${renderMonsterIndexFlag(monster)}
+                <span class="monster-index-name" lang="en">${escapeHtml(monster.name)}</span>
+                ${renderHpChart(monster, hpScale, true)}
             </a>
         `)
         .join("");
 }
 
-function renderMonsterCard(monster) {
+function renderMonsterCard(monster, visuals) {
     // 한 몬스터의 태그와 상세 메타데이터를 모아 이미지 카드 한 장으로 렌더링합니다.
     const sectionTag = monster.section ? getMonsterSectionLabel(monster.section) : null;
     const tags = [];
@@ -543,7 +612,6 @@ function renderMonsterCard(monster) {
     }
     if (monster.tier !== undefined && monster.tier !== null && monster.tier !== "") {
         tags.push(`<span class="monster-tag">${escapeHtml(`TIER ${monster.tier}`)}</span>`);
-        metaBlocks.push(renderMetaBlock("Tier", `Tier ${monster.tier}`));
     }
     if (monster.threatLevel) {
         tags.push(`<span class="monster-tag monster-tag-accent">${escapeHtml(`THREAT ${monster.threatLevel}`)}</span>`);
@@ -552,7 +620,8 @@ function renderMonsterCard(monster) {
     if (isDummyMonster(monster)) {
         tags.push('<span class="monster-tag monster-tag-dummy">DUMMY</span>');
     }
-    if (monster.health) {
+    const hp = renderHpChart(monster, visuals.hpScale);
+    if (monster.health && !hp) {
         metaBlocks.unshift(renderMetaBlock("체력·처치", monster.health));
     }
     if (monster.spawn) {
@@ -585,24 +654,22 @@ function renderMonsterCard(monster) {
     if (monster.versionNote) {
         metaBlocks.push(renderMetaBlock("버전 주의", monster.versionNote, true));
     }
-
-    const kicker = monster.section
-        ? `${sectionTag} 몬스터`
-        : (monster.tier !== undefined && monster.tier !== null && monster.tier !== "")
-            ? `Tier ${monster.tier} 몬스터`
-            : "MONSTER";
+    if (isHttpUrl(monster.imagePage)) {
+        metaBlocks.push(renderMetaBlock("사진", renderSourceList([{ label: "원본 이미지 보기", url: monster.imagePage }]), false, true));
+    }
 
     return `
-        <article class="monster-card pixel-box" id="monster-${escapeHtml(monster.id)}" data-monster-card data-monster-search="${escapeHtml(getMonsterSearchText(monster))}">
-            <div class="monster-card-media">
-                ${renderCardMedia(monster.image, monster.name)}
+        <article class="monster-card pixel-box" id="monster-${escapeHtml(monster.id)}" tabindex="-1" aria-label="${escapeHtml(monster.nameKr || monster.name)}" data-monster-card data-monster-search="${escapeHtml(getMonsterSearchText(monster))}">
+            <div class="monster-portrait">
+                <div class="monster-card-media">${renderCardMedia(monster.image, monster.nameKr || monster.name, 320)}</div>
+                ${hp}
+                ${renderMonsterMoons(visuals.byMonster.get(monster.id))}
             </div>
             <div class="monster-card-copy">
                 <div class="monster-card-header">
                     <div>
-                        <p class="monster-card-kicker">${escapeHtml(kicker)}</p>
-                        <h3>${escapeHtml(monster.name)}</h3>
-                        <p class="monster-card-subtitle">${escapeHtml(monster.nameKr ?? "-")}</p>
+                        <h3>${escapeHtml(monster.nameKr || monster.name)}</h3>
+                        ${monster.nameKr ? `<p class="monster-card-subtitle" lang="en">${escapeHtml(monster.name)}</p>` : ""}
                     </div>
                     <div class="monster-card-tags">
                         ${tags.join("")}
@@ -611,6 +678,27 @@ function renderMonsterCard(monster) {
                 <dl class="monster-meta-list">${metaBlocks.join("")}</dl>
             </div>
         </article>
+    `;
+}
+
+function renderRelease(release) {
+    return `
+        <section class="game-release" aria-label="공개 버전과 업데이트 내역">
+            <div class="release-meta">
+                <strong>${escapeHtml(release.version)}</strong>
+                <span>${escapeHtml(release.releasedAt)} 배포</span>
+                <span>${escapeHtml(release.verifiedAt)} 기준</span>
+            </div>
+            <details class="release-details">
+                <summary>업데이트 내역과 공식 출처</summary>
+                ${release.history?.length ? `<ol class="patch-history">${release.history.map(event => `
+                    <li><strong>${escapeHtml(event.version)}</strong>
+                    <time>${escapeHtml(event.releasedAt)}</time>
+                    <p>${escapeHtml(event.summary)} ${isHttpUrl(event.url) ? `<a href="${escapeHtml(event.url)}" target="_blank" rel="noopener noreferrer">출처</a>` : ""}</p></li>
+                `).join("")}</ol>` : `<ul>${release.highlights.map((text) => `<li>${escapeHtml(text)}</li>`).join("")}</ul>`}
+                <div class="release-sources">${renderSourceList(release.sources)}</div>
+            </details>
+        </section>
     `;
 }
 
@@ -655,15 +743,10 @@ function renderResearchSummary(research) {
     }
 
     return `
-        <section class="monster-index pixel-box" aria-label="공략 검증 정보">
-            <div class="monster-index-header">
-                <div>
-                    <p class="panel-label">RESEARCH NOTE</p>
-                    <p class="monster-index-copy">공식 패치와 커뮤니티 실전 자료를 구분해 교차검증한 기준입니다.</p>
-                </div>
-            </div>
+        <details class="research-note">
+            <summary>이 주제의 조사 기준과 출처${research.verifiedAt ? ` · ${escapeHtml(research.verifiedAt)}` : ""}${research.baselineAt ? ` · 기존 수치 ${escapeHtml(research.baselineAt)}` : ""}</summary>
             <dl class="monster-meta-list">${metaBlocks.join("")}</dl>
-        </section>
+        </details>
     `;
 }
 
@@ -694,18 +777,14 @@ function renderRecordCard(category, group, entry) {
     if (entry.usage) {
         metaBlocks.push(renderMetaBlock("활용", entry.usage, true));
     }
+    if (entry.caution) metaBlocks.push(renderMetaBlock("주의사항", entry.caution, true));
+    if (entry.versionNote) metaBlocks.push(renderMetaBlock("버전 변경", entry.versionNote, true));
     stats.forEach((stat) => {
         if (!stat?.label || stat.value === undefined || stat.value === null || stat.value === "") {
             return;
         }
         metaBlocks.push(renderMetaBlock(stat.label, stat.value));
     });
-    if (entry.spawnMonsters?.length) {
-        const spawnMarkup = entry.spawnMonsters
-            .map((monster) => `<li>${escapeHtml(monster.nameKr ?? monster.name ?? "-")}: ${escapeHtml(monster.chance ?? "-")}</li>`)
-            .join("");
-        metaBlocks.push(renderMetaBlock("주요 몬스터", `<ul>${spawnMarkup}</ul>`, true, true));
-    }
     if (entry.installLink) {
         const installMarkup = /^https?:\/\//.test(entry.installLink)
             ? `<a href="${escapeHtml(entry.installLink)}" target="_blank" rel="noreferrer">설치 링크 열기</a>`
@@ -726,9 +805,9 @@ function renderRecordCard(category, group, entry) {
     );
 
     return `
-        <article class="monster-card record-card pixel-box" id="${escapeHtml(category.id)}-${escapeHtml(entry.id)}" data-record-card data-record-search="${escapeHtml(getRecordSearchText(entry))}">
+        <article class="monster-card record-card pixel-box" id="${escapeHtml(category.id)}-${escapeHtml(entry.id)}" tabindex="-1" aria-label="${escapeHtml(name)}" data-record-card data-record-search="${escapeHtml(getRecordSearchText(entry))}">
             <div class="monster-card-media">
-                ${renderCardMedia(entry.image, name)}
+                ${renderCardMedia(entry.image, name, 320)}
             </div>
             <div class="monster-card-copy">
                 <div class="monster-card-header">
@@ -792,24 +871,17 @@ function formatStructuredText(value) {
     return rendered.replace(/(\s)(\d+\s:)/g, "<br>$2");
 }
 
-function renderCardMedia(image, alt) {
+function renderCardMedia(image, alt, size) {
     if (image) {
-        return `<img src="${escapeHtml(image)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async">`;
+        // 상세 카드의 이미지 영역을 미리 확보해 지연 로딩 중에도 링크 위치를 유지합니다.
+        const dimensions = size ? ` width="${size}" height="${size}"` : "";
+        return `<img src="${escapeHtml(guidePreview(image))}" alt="${escapeHtml(alt)}"${dimensions} loading="lazy" decoding="async">`;
     }
 
     return `<div class="monster-image-placeholder" aria-label="${escapeHtml(alt)} image unavailable">NO IMAGE</div>`;
 }
 
-function renderSummaryChip(label, value) {
-    return `
-        <article class="summary-chip pixel-box">
-            <span class="summary-chip-label">${escapeHtml(label)}</span>
-            <strong>${escapeHtml(value)}</strong>
-        </article>
-    `;
-}
-
-function renderMonsterIndex(groups) {
+function renderMonsterIndex(groups, hpScale) {
     const visibleGroups = groups.filter((group) => group.monsters.length > 0);
     if (visibleGroups.length === 0) {
         return "";
@@ -818,31 +890,20 @@ function renderMonsterIndex(groups) {
     return `
         <div class="monster-index pixel-box">
             <div class="monster-index-header">
-                <div>
-                    <p class="panel-label">MONSTER INDEX</p>
-                    <p class="monster-index-copy">이름을 누르면 해당 몬스터 카드로 바로 이동합니다.</p>
-                </div>
+                <h3>몬스터 도감</h3>
+                ${hpScale ? `<p class="monster-index-copy">전체 최고 체력 ${hpScale} HP 기준입니다. 빗금은 늘어날 수 있는 체력을 나타냅니다.</p>
+                    <button type="button" class="hp-order" aria-pressed="false">티어별 기본 체력 높은 순</button>` : ""}
             </div>
             ${visibleGroups
                 .map((group) => `
                     <div class="monster-index-group" data-monster-index-group>
                         <p class="panel-label">${escapeHtml(group.label)}</p>
-                        <div class="monster-index-list">${renderIndexLinks(group.monsters)}</div>
+                        <div class="monster-index-list">${renderIndexLinks(group.monsters, hpScale)}</div>
                     </div>
                 `)
                 .join("")}
         </div>
     `;
-}
-
-function renderMonsterIndexFlag(monster) {
-    if (isDummyMonster(monster)) {
-        return '<span class="monster-index-flag">DUMMY</span>';
-    }
-    if (monster.tier !== undefined && monster.tier !== null && monster.tier !== "") {
-        return `<span class="monster-index-flag">${escapeHtml(`TIER ${monster.tier}`)}</span>`;
-    }
-    return "";
 }
 
 function isDummyMonster(monster) {
@@ -926,26 +987,36 @@ function applyHashState(hash, state, hashRoutes) {
 }
 
 function bindHashNavigation(tabs, state, data, hashRoutes, tabList, subtabList, panel) {
-    // 주소 해시가 바뀌면 알맞은 카테고리를 열고, 대상 카드 위치로 부드럽게 이동합니다.
+    // 같은 주제 안에서는 필터가 대상을 가린 경우에만 검색을 초기화합니다.
     const restoreLocation = () => {
         const targetId = normalizeHash(window.location.hash);
-        const routeMatched = applyHashState(window.location.hash, state, hashRoutes);
-        if (routeMatched) {
-            renderPage(tabs, state, data, tabList, subtabList, panel);
+        const previous = state.subtabId;
+        const compare = state.tools?.comparisonTopic(window.location.hash);
+        if (compare) {
+            state.subtabId = compare;
         } else if (!targetId) {
             state.tabId = "guides";
             state.subtabId = getPreferredCategoryId(data.guides);
+        } else if (!applyHashState(window.location.hash, state, hashRoutes)) {
+            return;
+        }
+        if (previous !== state.subtabId || document.getElementById(targetId)?.hidden) {
             renderPage(tabs, state, data, tabList, subtabList, panel);
         }
-        scrollToHashTarget(window.location.hash);
-        if (routeMatched && targetId === state.subtabId) {
-            requestAnimationFrame(() => {
-                subtabList.querySelector(`[data-category-id="${escapeSelector(state.subtabId)}"]`)?.focus();
-            });
-        }
+        state.tools?.visit(window.location.hash);
+        if (!compare) scrollToHashTarget(window.location.hash);
     };
 
     window.addEventListener("hashchange", restoreLocation);
+    // 같은 주소의 검색 결과를 다시 선택하면 hashchange가 발생하지 않습니다.
+    document.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest("a[href]");
+        if (!link || link.target || link.hasAttribute("download") || link.href !== window.location.href) return;
+        if (!hashRoutes.has(normalizeHash(link.hash))) return;
+        event.preventDefault();
+        restoreLocation();
+    });
 }
 
 function scrollToHashTarget(hash) {
@@ -955,15 +1026,23 @@ function scrollToHashTarget(hash) {
     }
 
     requestAnimationFrame(() => {
-        const target = document.getElementById(targetId);
-        if (!target) {
+        if (hash !== window.location.hash) return;
+        const activeButton = document.querySelector(".subtab-button.is-active");
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        if (activeButton?.dataset.categoryId === targetId) {
+            // 고정된 탭의 현재 위치 대신 본문 시작점에서 탭 높이와 여백을 뺍니다.
+            const tabs = activeButton.closest(".game-tabs");
+            const panel = document.getElementById("game-panel");
+            const gap = parseFloat(getComputedStyle(panel).marginTop) || 0;
+            activeButton.focus({ preventScroll: true });
+            window.scrollTo({ top: window.scrollY + panel.getBoundingClientRect().top - tabs.offsetHeight - gap, behavior });
             return;
         }
 
-        target.scrollIntoView({
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-            block: "start"
-        });
+        const target = document.getElementById(targetId);
+        if (!target) return;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ behavior, block: "start" });
     });
 }
 
@@ -1005,10 +1084,11 @@ function bindMonsterSearch(panel, totalCount) {
     const input = panel.querySelector("#monster-search");
     const output = panel.querySelector("#monster-search-count");
     const empty = panel.querySelector("#monster-search-empty");
+    const results = panel.querySelector("#monster-search-results");
     const cards = Array.from(panel.querySelectorAll("[data-monster-card]"));
     const links = Array.from(panel.querySelectorAll("[data-monster-link]"));
 
-    if (!input || !output || !empty) {
+    if (!input || !output || !empty || !results) {
         return;
     }
 
@@ -1033,32 +1113,42 @@ function bindMonsterSearch(panel, totalCount) {
 
         output.textContent = query ? `${visibleCount}개 결과` : `전체 ${totalCount}개`;
         empty.hidden = visibleCount !== 0;
+        results.hidden = visibleCount === 0;
     });
 }
 
 function getMonsterSearchText(monster) {
-    return normalizeSearchText([
+    const hp = parseMonsterHp(monster.health);
+    return [
         monster.name,
         monster.nameKr,
+        hp ? `HP ${hp.base} 체력 ${hp.base} ${hp.base}HP` : "",
         monster.section,
-        monster.tier !== undefined ? `tier ${monster.tier}` : ""
-    ].filter(Boolean).join(" "));
+        monster.section ? getMonsterSectionLabel(monster.section) : "",
+        monster.tier ? `tier ${monster.tier} 위험도 ${monster.tier} ${monster.tier}티어` : monster.spawn
+    ].map(normalizeSearchText).join(" ");
 }
 
 function normalizeSearchText(value) {
-    return String(value ?? "").trim().toLocaleLowerCase("ko");
+    return String(value ?? "").toLocaleLowerCase("ko").replace(/\s+|,(?=\d{3}\b)/g, "");
 }
 
 function getRecordSearchText(entry) {
-    return normalizeSearchText([
+    return [
         entry.id,
         entry.name,
         entry.nameKr,
+        entry.price ?? entry.priceRange,
+        entry.terminalCommand,
+        entry.caution,
+        entry.versionNote,
+        entry.version,
+        ...(entry.spawnMonsters ?? []).flatMap((monster) => [monster.name, monster.nameKr, monster.chance]),
         ...(Array.isArray(entry.aliases) ? entry.aliases : []),
         ...(Array.isArray(entry.stats)
             ? entry.stats.flatMap((stat) => [stat?.label, stat?.value])
             : []),
-    ].filter(Boolean).join(" "));
+    ].map(normalizeSearchText).join(" ");
 }
 
 function bindRecordSearch(panel, totalCount) {
@@ -1091,13 +1181,6 @@ function bindRecordSearch(panel, totalCount) {
 
 function isHttpUrl(value) {
     return /^https?:\/\//.test(String(value ?? ""));
-}
-
-function escapeSelector(value) {
-    if (window.CSS?.escape) {
-        return window.CSS.escape(String(value ?? ""));
-    }
-    return String(value ?? "").replaceAll('"', '\\"');
 }
 
 function escapeHtml(value) {

@@ -4,7 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>R.E.P.O.</title>
+    <link rel="icon" href="../assets/yeonsam.ico">
     <link rel="stylesheet" href="../assets/styles.css">
+    <link rel="stylesheet" href="../assets/guide.css">
+    <link rel="stylesheet" href="../assets/guide-tools.css">
+    <script src="../assets/guide-index.js" defer></script>
+    <script src="../assets/navigation.js" defer></script>
+    <script src="../assets/scroll-motion.js" defer></script>
+    <script src="../assets/guide-visuals.js" defer></script>
+    <script src="../assets/guide-calculators.js" defer></script>
+    <script src="../assets/guide-compare.js" defer></script>
+    <script src="../assets/guide-tools.js" defer></script>
+    <script src="../assets/guide-offline.js" defer></script>
     <script src="../assets/game-page.js" defer></script>
 </head>
 <body data-game-json="./REPO/REPO.json">
@@ -12,34 +23,141 @@
     <script id="game-data-fallback" type="application/json">
 {
     "slug": "REPO",
+    "aliases": [
+        "레포"
+    ],
     "pagePath": "REPO.html",
     "name": "R.E.P.O.",
+    "release": {
+        "version": "v0.5.4",
+        "releasedAt": "2026-11-25",
+        "verifiedAt": "2026-12-13",
+        "history": [
+            {
+                "version": "v0.5.4",
+                "releasedAt": "2026-11-25",
+                "summary": "인류 예술 박물관에 방을 하나 추가하고 포켓 카트가 관전 화면을 가리던 문제를 고쳤습니다.",
+                "url": "https://steamcommunity.com/games/3241660/announcements/detail/672886805331181607"
+            },
+            {
+                "version": "v0.5.3",
+                "releasedAt": "2026-11-23",
+                "summary": "물건을 돌리는 힘이 화면 프레임 수에 따라 달라지던 문제를 고치고 등반 업그레이드를 쓰기 편하게 바꿨습니다.",
+                "url": "https://steamcommunity.com/games/3241660/announcements/detail/672886171588625405"
+            },
+            {
+                "version": "v0.5.2",
+                "releasedAt": "2026-11-18",
+                "summary": "사물 그림자 품질 옵션을 추가하고 선스톤 밸리 리조트의 성능과 귀중품 3종의 가격을 조정했습니다.",
+                "url": "https://steamcommunity.com/games/3241660/announcements/detail/705536726029829000"
+            },
+            {
+                "version": "v0.5.1",
+                "releasedAt": "2026-11-05",
+                "summary": "포니에 탔을 때 캐릭터가 포니와 충돌하던 문제를 고치고 게임패드의 최대 조준 감도를 높였습니다.",
+                "url": "https://steamcommunity.com/games/3241660/announcements/detail/672884902358680136"
+            },
+            {
+                "version": "v0.5.0",
+                "releasedAt": "2026-10-29",
+                "summary": "선스톤 밸리 리조트와 포니, 새 아이템 3종을 추가했습니다. 한국어와 게임패드를 지원합니다.",
+                "url": "https://steamcommunity.com/games/3241660/announcements/detail/672883630592236354"
+            }
+        ],
+        "highlights": [
+            "v0.5.4에서 인류 예술 박물관에 방 하나를 추가하고 포켓 카트가 관전 화면을 가리던 문제를 고쳤습니다.",
+            "선스톤 업데이트로 선스톤 밸리 리조트, 포니, 아이템 3종이 추가됐습니다. 한국어와 게임패드도 지원합니다."
+        ],
+        "sources": [
+            {
+                "label": "v0.5.4 공식 패치 노트",
+                "url": "https://store.steampowered.com/news/app/3241660/view/672886805331181606"
+            },
+            {
+                "label": "선스톤 업데이트와 후속 패치",
+                "url": "https://steamcommunity.com/app/3241660/announcements/"
+            }
+        ]
+    },
     "description": {
         "genre": "협동 공포 생존",
-        "summary": "세미봇(로봇)으로 폐건물을 탐사하며 귀중품을 회수해 할당량을 채우는 협동 생존형 공포 게임입니다.",
+        "summary": "최대 6명이 세미봇이 되어 귀중품을 옮기는 협동 공포 게임입니다. 물건이 깨지면 값이 떨어지니, 추출 지점까지 안전하게 운반해 할당량을 채우세요.",
         "details": [
-            "팀원과 협력해 귀중품을 C.A.R.T.에 싣고 추출 지점으로 운반하는 것이 핵심 목표입니다.",
-            "다양한 몬스터가 맵 곳곳을 배회하며 탐사를 방해합니다.",
-            "레벨 사이 서비스 스테이션(상점)에서 업그레이드와 아이템을 구매해 생존력을 높일 수 있습니다.",
-            "2026년 8월 11일 확인 기준 공개 최신 gameplay build는 v0.4.4입니다."
+            "선스톤 밸리 리조트에서는 광차와 부서지는 바닥에 주의하세요. 말 울음이 들리면 천장에도 포니가 있는지 확인하세요.",
+            "상점에서 지도를 열면 추출 지점에 올려 둔 구매 목록이 보입니다. 상점 주인에게 물건을 내밀면 할인을 받거나 물건을 잃을 수 있습니다.",
+            "기본 게임에서 한국어 화면과 자막, 게임패드를 지원합니다. 한국어로 플레이할 때 번역 모드를 설치할 필요가 없습니다."
         ]
     },
     "guides": [
         {
+            "id": "starter",
+            "label": "입문",
+            "title": "첫 추출, 귀중품을 깨뜨리지 않고 옮기기",
+            "aliases": [
+                "초보",
+                "뉴비",
+                "첫 판",
+                "첫 추출",
+                "게임 설치",
+                "친구 합류",
+                "음성 설정",
+                "레포 입문"
+            ],
+            "entrySelectable": false,
+            "groups": [
+                {
+                    "title": "친구와 합류하고 카트 놓을 곳 정하기",
+                    "items": [
+                        "Steam에서 설치한 뒤 한국어와 음성 채팅을 설정하세요. 방장을 정하고 모두 같은 게임 버전인지 확인한 다음, 튜토리얼에서 물건을 집고 돌리는 연습부터 해 보세요.",
+                        "처음 받은 카트를 넓은 통로에 두고 추출 지점으로 가는 길을 먼저 살펴보세요. 좁은 문이나 턱이 있는 곳은 큰 물건을 들기 전에 확인하세요.",
+                        "여럿이면 한 명은 카트가 있는 곳에서 짐을 받고, 다른 사람은 방을 돌며 물건을 모아 보세요."
+                    ],
+                    "related": [
+                        "items-cart",
+                        "items-extraction-tracker"
+                    ]
+                },
+                {
+                    "title": "작은 짐부터 모으고 부족한 금액 확인하기",
+                    "items": [
+                        "포켓 카트가 있다면 좁은 방의 작은 귀중품부터 큰 카트로 옮기세요. 큰 물건을 문으로 통과시킬 때는 한 사람이 이동 방향을 알려 주세요.",
+                        "할당량이 조금 모자라면 지나온 방부터 다시 살펴보세요. 남은 물건을 전부 팔아도 목표에 못 미치면 주변에 작은 귀중품이 새로 생깁니다. 귀중품 추적기로 가까운 물건을 찾으세요."
+                    ],
+                    "related": [
+                        "items-pocket-cart",
+                        "items-valuable-tracker",
+                        "valuables-music-box"
+                    ]
+                },
+                {
+                    "title": "추출을 마치고 다음 판 준비하기",
+                    "items": [
+                        "추출 지점으로 짐을 옮길 때는 문턱 앞에서 속도를 줄이세요. 물건이 부딪혔다면 값이 줄었는지 확인하고 부족한 금액을 다시 계산하세요.",
+                        "레벨이 끝나면 서비스 스테이션에서 이번에 가장 힘들었던 일을 떠올려 보세요. 무거운 짐을 들기 어려웠다면 근력, 자주 지쳤다면 스태미나 업그레이드를 먼저 살펴보세요."
+                    ],
+                    "related": [
+                        "items-strength-upgrade",
+                        "items-stamina-upgrade"
+                    ]
+                }
+            ]
+        },
+        {
             "id": "monsters",
             "label": "몬스터",
             "title": "몬스터 공략",
-            "description": "v0.4.4 공개 빌드 기준 29종 몬스터를 Danger Level 1~3으로 정리했습니다. 대부분 처치 시 Enemy Valuable(통칭 orb/soul)을 떨어뜨리지만 Gnome, Banger, 덜 자란 Tick은 예외입니다.",
+            "description": "포니를 포함한 몬스터 30종을 위험도 1~3으로 나눴습니다. 체력과 피해량은 커뮤니티가 측정한 참고값입니다.",
             "research": {
-                "gameVersion": "v0.4.4",
-                "verifiedAt": "2026-08-11",
-                "method": "semiwork 공식 Steam 공지로 버전별 변경점을 확인하고, 현재 유지되는 Repo Wiki의 몬스터 표와 개별 문서로 HP·피해·감지·Strength breakpoint·스폰·드롭을 교차검증했습니다. 2026년 실전 가이드는 회피 동선과 팀 전술에만 참고했습니다.",
+                "gameVersion": "v0.5.4",
+                "verifiedAt": "2026-12-13",
+                "baselineAt": "2026-08-11",
+                "method": "semiwork의 v0.5.0~v0.5.4 공지에서 신규 몬스터와 변경 사항을 확인했습니다. 포니의 수치는 공략 자료를 대조했고, 기존 29종의 세부 수치는 2026-08-11 조사 자료를 바탕으로 합니다.",
                 "notes": [
-                    "공개 기본 depot에서 확인되는 최신 gameplay patch는 2026-05-25의 v0.4.4입니다. 2026-06-05 공식 공지는 다음 업데이트의 새 레벨만 예고했으며 새 몬스터나 후속 공개 build는 확인되지 않았습니다.",
-                    "HP, 피해, 감지, Strength breakpoint, 스폰 확률과 시간은 개발사가 공개한 공식 표가 아니라 maintained community wiki의 현재 값입니다. 정밀 수치처럼 보이더라도 커뮤니티 역공학 자료로 표기해야 합니다.",
+                    "선스톤 업데이트에서 포니가 추가됐습니다. 스팀 상점의 얼리 액세스 소개에는 29종으로 남아 있지만, 이 목록에는 포니를 포함했습니다.",
+                    "체력, 피해량, 잡기에 필요한 힘, 출현 조건과 시간은 커뮤니티 측정값입니다. 패치나 물리 충돌에 따라 실전 결과가 달라질 수 있습니다.",
                     "strength는 솔로 플레이어에게 필요한 Strength Upgrade 수입니다. 여러 플레이어가 함께 잡을 때의 정확한 합산 공식은 확인되지 않았습니다.",
                     "물리 피해는 벽·바닥 등 표면에 충돌할 때만 추가됩니다. Cleanup Crew 방사능 간격처럼 위키 내부에서 충돌하는 값은 피해 간격을 확정하지 않았습니다.",
-                    "Steam의 현재 공식 지원 언어는 영어뿐이므로 nameKr은 공식 번역이 아니라 한국어 음역과 통용 별칭입니다.",
+                    "게임에서 공식 한국어를 지원합니다. 검색을 돕기 위해 몬스터 한글명에는 음역과 별칭도 넣었습니다.",
                     "실전 가이드의 Peeper 10 피해/초, Shadow Child 30 피해, Bella 20초 reset, Chef Strength 3, Loom 5회 회피 후 despawn 같은 구버전·추정 수치는 현재 수치에 반영하지 않았습니다.",
                     "Tie와 sprig의 Steam 실전 가이드는 수백 시간 플레이에서 나온 동선·협동 팁에만 참고했습니다. 작성 당시 버전이 오래돼 HP·tier·Strength·드롭 수치는 현재 표로 다시 검증했습니다."
                 ],
@@ -48,7 +166,37 @@
                         "type": "official",
                         "label": "R.E.P.O. Official Announcements",
                         "url": "https://steamcommunity.com/app/3241660/announcements/",
-                        "usage": "v0.4.0~v0.4.4 변경점과 다음 업데이트 공지"
+                        "usage": "v0.5.0 포니 추가, v0.5.1 탑승 충돌 및 v0.5.2 러그랫 수정, v0.5.4까지 변경 내역 대조"
+                    },
+                    {
+                        "type": "official-build",
+                        "label": "semiwork — v0.5.4 (2026-11-25)",
+                        "url": "https://store.steampowered.com/news/app/3241660/view/672886805331181606",
+                        "usage": "공개 패치 기준 확인"
+                    },
+                    {
+                        "type": "official",
+                        "label": "Steam — R.E.P.O. 지원 언어",
+                        "url": "https://store.steampowered.com/app/3241660/REPO/",
+                        "usage": "한국어 화면과 자막 지원 확인"
+                    },
+                    {
+                        "type": "current-community-data",
+                        "label": "Gamerch — 포니의 위험도·피해·드롭 및 이미지",
+                        "url": "https://gamerch.com/repo/914943",
+                        "usage": "위험도와 체력, 혀·충돌 피해, 드롭 범위 및 이미지"
+                    },
+                    {
+                        "type": "practical-guide",
+                        "label": "redfreshet — 포니 회피법",
+                        "url": "https://redfreshet.com/repo-pony/",
+                        "usage": "천장 이동과 혀 공격 대응"
+                    },
+                    {
+                        "type": "current-community-data",
+                        "label": "Game Matsuri — 선스톤 몬스터 도감",
+                        "url": "https://gamematsuri.com/repo-enemies/",
+                        "usage": "포니 힘 요구치와 드롭 대조"
                     },
                     {
                         "type": "official",
@@ -72,7 +220,7 @@
                         "type": "current-community-data",
                         "label": "Repo Wiki - Monsters",
                         "url": "https://repo-2025horror.fandom.com/wiki/Monsters",
-                        "usage": "29종 현재 HP·피해·감지·Strength·스폰·orb 표와 개별 문서 연결"
+                        "usage": "기존 29종의 체력·피해·감지·출현 자료 (2026-08-11 조사)"
                     },
                     {
                         "type": "current-community-mechanics",
@@ -114,7 +262,7 @@
                     "cashDrop": "Small Enemy Valuable ($2,000~$3,000)",
                     "description": "고무오리 상태에서는 직접 공격하지 않지만 집거나 피해를 주면 이빨을 드러내고 비행 추격합니다. 격노 중 pit에 떨어져도 날아오를 수 있습니다.",
                     "strategy": "평상시에는 건드리지 않는 것이 최선입니다. 실수로 격노시켰다면 숨기에 의존하지 말고 코너와 문을 연속으로 돌아 거리를 벌리거나 stun한 뒤 이탈하세요. Extraction piston이나 fireplace 같은 환경 처치가 안전합니다.",
-                    "versionNote": "v0.4.4 기준 별도 수치 변경은 없습니다. 같은 커뮤니티 문서 안에서도 격노 중 숨기 가능 여부가 충돌하므로 보수적으로 추격 시간 동안 계속 이동하는 전략을 채택했습니다.",
+                    "versionNote": "격노한 뒤 숨는 방법이 통하는지는 공략마다 다릅니다. 추격이 끝날 때까지 거리를 유지하세요.",
                     "image": "./REPO/entities/Apex Predator.png"
                 },
                 {
@@ -251,9 +399,9 @@
                     "damage": "접촉 5 + 표면 충돌 25/회. 좁은 벽에서 반복 충돌하면 stunlock 위험이 큽니다.",
                     "strength": "잡기 불가",
                     "cashDrop": "Small Enemy Valuable ($2,000~$3,000)",
-                    "description": "평상시는 흰 강아지이며 grab으로 pet 5회를 받으면 만족하고 떠납니다. 변신 후에는 타깃 위치를 계속 알고 jump와 crouch로 고지대·hiding spot까지 추격합니다.",
-                    "strategy": "공격하지 말고 pet 5회를 채우는 것이 최우선입니다. 변신하면 좁은 복도를 피하고 열린 공간에서 거리를 벌리세요. stun하면 원래 모습으로 돌아오므로 즉시 멀어집니다. HP 600에 small orb뿐이라 의도적 처치는 효율이 매우 낮습니다.",
-                    "versionNote": "v0.3.1에서 변신 상태의 계단 이동과 pet 관련 버그, v0.4.0에서 pet 후 떠나지 않는 버그가 수정됐습니다.",
+                    "description": "작은 강아지 모습일 때 다섯 번 쓰다듬으면 떠납니다. 변신하면 목표의 위치를 계속 추적하며 높은 곳이나 가구 아래까지 쫓아옵니다.",
+                    "strategy": "작을 때 피해를 주지 말고 먼저 쓰다듬으세요. 변신하면 복도에서 벗어나 넓은 공간으로 피하세요. 기절하면 작은 모습으로 돌아갑니다.",
+                    "versionNote": "v0.5.0에서 작은 모습으로 기절하지 않은 동안의 과충전이 줄었습니다. 플레이어를 발견한 직후 빠르게 쓰다듬어도 추가 횟수를 요구하지 않습니다.",
                     "image": "./REPO/entities/Elsa.png"
                 },
                 {
@@ -315,7 +463,8 @@
                     "cashDrop": "Large Enemy Valuable ($5,500~$7,500)",
                     "description": "턱을 달칵거리며 떠다니고 aggro 뒤에는 빠르게 접근해 물어뜯습니다. 비행·상승이 가능하고 플레이어가 들어간 hiding spot 아래도 공격합니다.",
                     "strategy": "높은 곳이나 단순 가구 아래를 안전지대로 믿지 마세요. 여러 방과 코너로 시야를 먼저 끊은 뒤 숨고, 큰 hitbox를 이용해 ranged weapon으로 처리하세요. C.A.R.T. doorway block은 일부 지형에서만 통하는 보조 전술입니다.",
-                    "image": "./REPO/entities/Headsman.png"
+                    "image": "./REPO/entities/Headsman.png",
+                    "versionNote": "v0.5.0에서 가구 아래를 공격하던 중 쓰러지면 옆으로 끼이던 현상을 고쳤습니다."
                 },
                 {
                     "id": "heart-hugger",
@@ -426,6 +575,23 @@
                     "image": "./REPO/entities/Peeper.png"
                 },
                 {
+                    "id": "pony",
+                    "tier": 3,
+                    "name": "Pony",
+                    "nameKr": "포니 (조랑말)",
+                    "health": "400",
+                    "spawn": "위험도 3 슬롯. 맵별 출현 확률은 확인되지 않았습니다.",
+                    "detection": "시야에 플레이어가 들어오면 접근합니다. 말 울음이 들리면 바닥과 천장을 함께 확인하세요.",
+                    "damage": "혀로 잡기 55. 뒷발차기 10에 지형 충돌 시 60이 더해질 수 있습니다.",
+                    "strength": "9 (기절 상태, 커뮤니티 기준)",
+                    "cashDrop": "Large Enemy Valuable ($5,500~$7,500)",
+                    "description": "천장을 따라 이동하다 긴 혀로 플레이어나 들고 있는 물건을 낚아챕니다. 가까이 붙으면 발로 차서 밀어냅니다.",
+                    "strategy": "혀를 내밀 때 옆으로 피하거나 기둥 뒤로 이동하세요. 벽과 낭떠러지를 등지면 발차기로 밀려나기 쉽습니다. 카트는 통로 밖에 잠시 두고 빠져나갈 길부터 확보하세요.",
+                    "versionNote": "v0.5.0에 추가됐습니다. v0.5.1에서 올라탔을 때의 위치를 조정하고 탑승자와 포니가 서로 충돌하던 문제를 고쳤습니다.",
+                    "image": "./REPO/entities/Pony.png",
+                    "imageSource": "https://cdn.gamerch.com/contents/wiki/5355/entry/i1jLtUvc.png"
+                },
+                {
                     "id": "reaper",
                     "tier": 3,
                     "name": "Reaper",
@@ -467,8 +633,9 @@
                     "strength": "4",
                     "cashDrop": "Medium Enemy Valuable ($3,500~$4,500)",
                     "description": "valuable을 집은 뒤 약 3초 준비하고 던져 플레이어와 loot를 동시에 손상시킵니다. 투척 또는 실패 뒤 약 15초 동안 공격 상태가 식는 것으로 현재 위키가 기재합니다.",
-                    "strategy": "Rugrat이 든 valuable을 다시 grab하고 위를 보면 투척을 막을 수 있습니다. 싸울 때는 값싸고 단단한 valuable로 stun하고, Level 5 이후에는 medium 이상을 사용하세요. 고가품을 빈 방이나 C.A.R.T.으로 먼저 옮기는 예방이 가장 안전합니다.",
-                    "image": "./REPO/entities/Rugrat.png"
+                    "strategy": "물건을 던지기 전에 다시 잡아 위로 당기세요. 고가품은 러그랫이 집기 전에 빈방이나 카트로 옮기는 편이 안전합니다.",
+                    "image": "./REPO/entities/Rugrat.png",
+                    "versionNote": "v0.5.2에서 높은 프레임 속도로 플레이할 때 러그랫에게서 물건을 빼앗지 못하던 문제가 해결됐습니다."
                 },
                 {
                     "id": "shadow-child",
@@ -499,7 +666,8 @@
                     "cashDrop": "Small Enemy Valuable ($2,000~$3,000)",
                     "description": "얼굴에 약 10~60초 붙어 음성을 변조하고 무작위 구토를 일으킵니다. 구토는 다른 몬스터도 공격하지만 소음으로 Huntsman 등 추가 위협을 부를 수 있습니다.",
                     "strategy": "접근하기 전에 먼저 grab해 밀어내세요. 붙었다면 팀원, C.A.R.T., 고가품, Huntsman 반대쪽을 보고 이동하고 tumble로 구토를 짧게 끊을 수 있습니다. HP가 낮아 값싼 durable valuable로 처치하기 좋은 small-orb 대상입니다.",
-                    "image": "./REPO/entities/Spewer.png"
+                    "image": "./REPO/entities/Spewer.png",
+                    "versionNote": "v0.5.0에서 스퓨어가 얼굴에 붙는 도중 죽어도 화면 효과가 남던 현상을 고쳤습니다."
                 },
                 {
                     "id": "tick",
@@ -687,7 +855,7 @@
                             "nameKr": "텀블 발사 업그레이드",
                             "priceRange": "$4,000~$5,000",
                             "description": "텀블 발사의 거리와 속도를 강화합니다.",
-                            "usage": "점프·텀블 연계로 긴급 이탈할 때 씁니다. 벽 잡기는 별도 Tumble Climb 업그레이드입니다.",
+                            "usage": "점프와 텀블을 이어서 빠르게 이탈할 때 사용합니다. 벽을 잡고 오르는 텀블 클라임은 별도 업그레이드로, v0.5.3에서 등반과 매달려 이동하기가 더 쉬워졌습니다.",
                             "image": "./REPO/items/tumble-launch-upgrade.webp",
                             "imageSource": "https://static.wikia.nocookie.net/repo-2025horror/images/0/09/Tumble_Launch_Upgrade.png/revision/latest?cb=20250601225348",
                             "stats": [
@@ -727,7 +895,7 @@
                     "id": "weapons",
                     "label": "무기",
                     "title": "무기 및 전투 아이템",
-                    "description": "사용 횟수를 소진하면 Energy Crystal이 충전된 트럭 스테이션에서 재충전합니다. 피해와 스턴 가능 무게 등급은 유지 관리 위키 기준입니다.",
+                    "description": "충전식 장비는 트럭의 충전소나 충전 구슬로 보충할 수 있습니다. 선스톤 업데이트부터 스태프는 한 번 사용한 뒤 내려야 다시 쓸 수 있습니다.",
                     "entries": [
                         {
                             "id": "gun",
@@ -750,6 +918,88 @@
                                 {
                                     "label": "스턴",
                                     "value": "중형 이하"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "human-gun",
+                            "name": "Human Gun",
+                            "nameKr": "인간 총",
+                            "aliases": [
+                                "휴먼 건",
+                                "리볼버"
+                            ],
+                            "priceRange": "$22,000~$30,000",
+                            "description": "선스톤 업데이트에 추가된 장비입니다. 기존 Gun과 가격, 충전당 사용 횟수가 다릅니다.",
+                            "usage": "상점에서 일반 Gun과 구분하세요. v0.5.2에서 충전을 모두 소진한 뒤 장비가 기울지 않던 표시 오류를 고쳤습니다.",
+                            "image": "./REPO/items/human-gun.png",
+                            "imageSource": "https://cdn.gamerch.com/contents/wiki/5355/entry/qJk3AqkZ.png",
+                            "stats": [
+                                {
+                                    "label": "추가 버전",
+                                    "value": "v0.5.0"
+                                },
+                                {
+                                    "label": "충전당",
+                                    "value": "6회"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "semiwork — 선스톤 업데이트",
+                                    "url": "https://steamcommunity.com/app/3241660/announcements/",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "Gamerch — 효과와 이미지",
+                                    "url": "https://gamerch.com/repo/915313",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "Game Matsuri — 가격과 성능",
+                                    "url": "https://gamematsuri.com/repo-items/",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "human-adventure-cable",
+                            "name": "Human Adventure Cable",
+                            "nameKr": "인간 모험 케이블",
+                            "aliases": [
+                                "휴먼 어드벤처 케이블",
+                                "올가미"
+                            ],
+                            "priceRange": "$18,000~$20,000",
+                            "description": "물건이나 몬스터에 연결해 끌어올 수 있는 케이블입니다.",
+                            "usage": "귀중품을 옮길 때는 물건이 흔들릴 공간을 비워 두고 카트와 부딪치지 않게 하세요.",
+                            "image": "./REPO/items/human-adventure-cable.png",
+                            "imageSource": "https://cdn.gamerch.com/contents/wiki/5355/entry/Duus54yF.png",
+                            "stats": [
+                                {
+                                    "label": "추가 버전",
+                                    "value": "v0.5.0"
+                                },
+                                {
+                                    "label": "대상",
+                                    "value": "물건·몬스터"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "semiwork — 선스톤 업데이트",
+                                    "url": "https://steamcommunity.com/app/3241660/announcements/",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "Gamerch — 효과와 이미지",
+                                    "url": "https://gamerch.com/repo/915313",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "Game Matsuri — 가격과 성능",
+                                    "url": "https://gamematsuri.com/repo-items/",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         },
@@ -855,7 +1105,7 @@
                             "nameKr": "구르기 스태프",
                             "priceRange": "$22,000~$30,000",
                             "description": "6회 사용하며 적·플레이어를 멀리 굴리고 물체는 사용자 쪽으로 당깁니다.",
-                            "usage": "위험한 적을 밀어내거나 멀리 있는 귀중품을 회수하는 통제 도구로 쓰세요.",
+                            "usage": "위험한 적을 밀어내거나 멀리 있는 귀중품을 회수하는 통제 도구로 쓰세요. 다음 시전 전에 스태프를 한 번 내리세요.",
                             "image": "./REPO/items/roll-staff.webp",
                             "imageSource": "https://static.wikia.nocookie.net/repo-2025horror/images/9/94/RollStaff.png/revision/latest?cb=20260508141957",
                             "stats": [
@@ -876,7 +1126,7 @@
                             "nameKr": "무중력 스태프",
                             "priceRange": "$14,000~$18,000",
                             "description": "6회 사용해 대상 플레이어·적·물체를 무중력 상태로 만듭니다.",
-                            "usage": "무거운 귀중품 이동, 적 무력화, 자신의 수직 이동에 쓸 수 있습니다.",
+                            "usage": "무거운 귀중품 이동, 적 무력화, 자신의 수직 이동에 쓸 수 있습니다. 다음 시전 전에 스태프를 한 번 내리세요.",
                             "image": "./REPO/items/zero-gravity-staff.webp",
                             "imageSource": "https://static.wikia.nocookie.net/repo-2025horror/images/8/8d/ZeroGravityStaff.png/revision/latest?cb=20260508142240",
                             "stats": [
@@ -897,7 +1147,7 @@
                             "nameKr": "보이드 스태프",
                             "priceRange": "$22,000~$30,000",
                             "description": "6회 사용해 강한 공허 흡인장을 만들며 중심부에서 간헐적으로 바깥 방향 힘도 발생합니다.",
-                            "usage": "적과 물체가 한곳에 엉키므로 깨질 귀중품과 팀원을 먼저 치우세요.",
+                            "usage": "적과 물체가 한곳에 엉키므로 깨질 귀중품과 팀원을 먼저 치우세요. 다음 시전 전에 스태프를 한 번 내리세요.",
                             "image": "./REPO/items/void-staff.webp",
                             "imageSource": "https://static.wikia.nocookie.net/repo-2025horror/images/a/a3/VoidStaff.png/revision/latest?cb=20260508142040",
                             "stats": [
@@ -1070,7 +1320,7 @@
                     "id": "drones",
                     "label": "드론",
                     "title": "드론 아이템",
-                    "description": "에너지 크리스탈로 충전해 사용하는 드론 계열 아이템입니다.",
+                    "description": "에너지 크리스탈로 충전하는 드론입니다. v0.5.2부터 부서지는 바닥이나 벽에는 부착되지 않습니다.",
                     "entries": [
                         {
                             "id": "recharge-drone",
@@ -1162,7 +1412,7 @@
                     "id": "vehicles",
                     "label": "차량",
                     "title": "탑승형 차량",
-                    "description": "Scout와 Hauler는 드론이 아니라 직접 탑승·운전하며 서비스 스테이션에서 수리하는 차량입니다.",
+                    "description": "스카우트와 홀러는 직접 운전하며 서비스 스테이션에서 수리합니다. v0.5.0부터 차량 잡기의 기본 입력은 토글 방식입니다.",
                     "entries": [
                         {
                             "id": "scout",
@@ -1170,7 +1420,7 @@
                             "nameKr": "스카우트",
                             "priceRange": "$19,000~$20,000",
                             "description": "빠르게 운전하고 드리프트할 수 있는 소형 정찰 차량입니다. 속도를 낸 충돌은 대상에 피해를 줄 수 있습니다.",
-                            "usage": "먼 동선 정찰과 이탈에 유리합니다. 충돌 피해의 정확한 공식 수치는 확인되지 않았습니다.",
+                            "usage": "먼 동선 정찰과 이탈에 유리합니다. 충돌 피해의 정확한 공식 수치는 확인되지 않았습니다. 기본 설정에서는 차량을 한 번 눌러 잡고 다시 눌러 놓습니다.",
                             "image": "./REPO/items/scout.webp",
                             "imageSource": "https://static.wikia.nocookie.net/repo-2025horror/images/6/69/Scout.png/revision/latest?cb=20260521094947",
                             "stats": [
@@ -1194,7 +1444,7 @@
                             "nameKr": "홀러 (운반 차량)",
                             "priceRange": "$38,000~$48,000",
                             "description": "Scout보다 느리고 크지만 튼튼한 운반 차량입니다. 합계 $20,000 이하의 소형 귀중품을 내부에 잠가 추출까지 보호합니다.",
-                            "usage": "여러 소형품을 묶어 운반하세요. 파괴되면 내용물을 잃을 수 있습니다.",
+                            "usage": "여러 소형품을 묶어 운반하세요. 파괴되면 내용물을 잃을 수 있습니다. 기본 설정에서는 차량을 한 번 눌러 잡고 다시 눌러 놓습니다.",
                             "image": "./REPO/items/hauler.webp",
                             "imageSource": "https://static.wikia.nocookie.net/repo-2025horror/images/8/83/Hauler.png/revision/latest?cb=20260521094910",
                             "stats": [
@@ -1245,6 +1495,48 @@
                                 {
                                     "label": "기본 지급",
                                     "value": "런 시작 시 1개"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "recharge-orb",
+                            "name": "Recharge Orb",
+                            "nameKr": "충전 구슬",
+                            "aliases": [
+                                "Charging Orb",
+                                "리차지 오브",
+                                "충전 오브"
+                            ],
+                            "priceRange": "$22,000~$30,000",
+                            "description": "주변의 충전식 아이템 여러 개에 에너지를 공급합니다. 한 대상에 붙이는 충전 드론과 달리 범위 안의 장비를 함께 충전합니다.",
+                            "usage": "팀원과 충전할 장비를 한곳에 모은 뒤 작동시키세요. 탐사 중 트럭까지 돌아가는 시간을 줄일 수 있습니다.",
+                            "image": "./REPO/items/recharge-orb.png",
+                            "imageSource": "https://cdn.gamerch.com/contents/wiki/5355/entry/Ip80Vqf5.png",
+                            "stats": [
+                                {
+                                    "label": "추가 버전",
+                                    "value": "v0.5.0"
+                                },
+                                {
+                                    "label": "효과",
+                                    "value": "범위 충전"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "semiwork — 선스톤 업데이트",
+                                    "url": "https://steamcommunity.com/app/3241660/announcements/",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "Gamerch — 효과와 이미지",
+                                    "url": "https://gamerch.com/repo/915313",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "Game Matsuri — 가격과 성능",
+                                    "url": "https://gamematsuri.com/repo-items/",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         },
@@ -1354,7 +1646,7 @@
                             "nameKr": "제세동기",
                             "priceRange": "$38,000~$48,000",
                             "description": "인벤토리에 든 채 가까운 시체에 사용하면 해당 플레이어를 50 HP로 부활시키고 사라집니다. 싱글플레이에서도 작동합니다.",
-                            "usage": "자동 부활품이 아닙니다. 시체 가까이에서 직접 사용해야 합니다.",
+                            "usage": "쓰러진 동료 가까이에서 직접 사용하세요. 부활할 때 충격파가 주변 적을 잠시 기절시킵니다.",
                             "image": "./REPO/items/defibro.webp",
                             "imageSource": "https://static.wikia.nocookie.net/repo-2025horror/images/d/dd/Defibroo.png/revision/latest?cb=20260521164818",
                             "stats": [
@@ -1407,7 +1699,7 @@
                             "nameKr": "포켓 카트",
                             "priceRange": "$14,000~$18,000",
                             "description": "인벤토리에 넣어 휴대할 수 있는 소형 카트이며 최대 2대까지 보유합니다.",
-                            "usage": "좁은 방이나 긴 우회 동선에서 소형 귀중품을 모은 뒤 본 카트로 합치세요.",
+                            "usage": "좁은 방에서 소형 귀중품을 모은 뒤 큰 카트로 옮기세요. 구덩이에 빠지면 파괴됩니다. v0.5.4부터는 포켓 카트가 관전 카메라를 가리지 않습니다.",
                             "image": "./REPO/items/pocket-cart.webp",
                             "imageSource": "https://static.wikia.nocookie.net/repo-2025horror/images/c/cc/CartSmall.png/revision/latest?cb=20250407223743",
                             "stats": [
@@ -1492,21 +1784,47 @@
                     ]
                 }
             ],
-            "description": "v0.4.4 기준 서비스 스테이션 구매품 40종입니다. 가격은 플레이어 수·구매 횟수·개별 생성값에 따라 달라질 수 있습니다.",
+            "description": "선스톤 업데이트로 추가된 3종을 포함해 상점 아이템 43종을 정리했습니다. 가격은 인원과 구매 횟수에 따라 달라질 수 있습니다.",
             "research": {
-                "gameVersion": "v0.4.4",
-                "verifiedAt": "2026-08-11",
-                "method": "semiwork 공식 Steam 패치 노트로 버전 변경점을 확인하고, 2026-07-27 유지 관리 위키의 Purchased Items 고정 리비전과 개별 문서를 대조했습니다. 게임사가 전체 상점 수치표를 공개하지 않아 가격·피해·사용 횟수는 유지 관리 위키 데이터로 표기합니다.",
+                "gameVersion": "v0.5.4",
+                "verifiedAt": "2026-12-13",
+                "baselineAt": "2026-07-27",
+                "method": "공식 v0.5.0~v0.5.4 공지에서 변경 사항을 확인했습니다. 새 아이템의 효과와 가격은 Gamerch와 Game Matsuri를 참고했고 기존 수치는 2026-07-27 위키 자료를 바탕으로 합니다.",
                 "notes": [
-                    "가격 범위와 피해·충전량은 공식 개발자 수치표가 아니라 유지 관리 커뮤니티 위키의 현재 데이터입니다.",
-                    "업그레이드 가격은 기본값·플레이어 수·해당 업그레이드 구매 횟수에 따라 계산되며 비업그레이드 장비도 중복품 가격이 다를 수 있습니다.",
+                    "가격과 피해량, 충전량은 커뮤니티 참고값입니다. 실제 구매 전에는 상점에서 지도를 열어 추출 지점의 품목과 가격을 확인하세요.",
+                    "업그레이드는 1인 기본가에서 동료 한 명당 10%씩, 6명까지 할인됩니다. 같은 업그레이드를 이전에 산 횟수마다 할인된 기본가의 50%가 더해지며 최종 가격은 $1,000 단위로 올립니다. 상점의 실제 표시액을 우선하세요.",
                     "구매 장비는 파손·분실해도 다음 레벨에 복귀하지만 트럭에 투입해 소모되는 Energy Crystal은 복귀하지 않습니다.",
                     "Gun은 종합 표가 $18,000~$20,000, 개별 문서가 $19,000~$20,000으로 충돌해 더 넓은 종합 표 범위를 사용했습니다.",
                     "Inflatable Hammer의 폭발 확률 약 5%는 커뮤니티 추정치이며 공식 확률이 아닙니다.",
                     "Tumble Launch와 벽을 잡는 Tumble Climb은 별도 업그레이드입니다.",
-                    "이미지 원본 URL은 PNG 이름이지만 실제 응답은 WEBP 바이트여서 로컬 확장자도 .webp로 맞췄습니다."
+                    "신규 3종 이미지는 Gamerch의 R.E.P.O. 상점 도감에서 가져왔습니다. 항목별 원본 주소는 imageSource에 기록했습니다."
                 ],
                 "sources": [
+                    {
+                        "label": "semiwork — v0.5.4 포켓 카트 및 박물관 변경",
+                        "url": "https://store.steampowered.com/news/app/3241660/view/672886805331181606",
+                        "type": "official"
+                    },
+                    {
+                        "label": "semiwork — 선스톤 업데이트 및 후속 패치",
+                        "url": "https://steamcommunity.com/app/3241660/announcements/",
+                        "type": "official"
+                    },
+                    {
+                        "label": "JustGameGuides · 인원과 구매 횟수별 업그레이드 비용",
+                        "url": "https://justgameguides.com/game/repo/price-calculator",
+                        "type": "community"
+                    },
+                    {
+                        "label": "Gamerch — 상점 아이템 효과 및 이미지",
+                        "url": "https://gamerch.com/repo/915313",
+                        "type": "community-wiki"
+                    },
+                    {
+                        "label": "Game Matsuri — 선스톤 아이템 가격·성능",
+                        "url": "https://gamematsuri.com/repo-items/",
+                        "type": "community-data"
+                    },
                     {
                         "label": "semiwork — v0.4.4 패치 노트 (2026-05-25)",
                         "url": "https://steamcommunity.com/games/3241660/announcements/detail/1833334318576798",
@@ -1543,20 +1861,18 @@
         {
             "id": "mods",
             "label": "모드",
-            "title": "현행 추천 모드",
-            "description": "2026-08-11 Thunderstore 최신 패키지를 기준으로 유지 상태와 v0.4.4 근거를 확인한 12종입니다. r2modman/Thunderstore App의 새 프로필에서 모드팩 전체 버전을 맞추는 방식을 권장합니다.",
+            "title": "모드와 호환성",
+            "description": "Thunderstore 패키지 12종의 게시 정보와 지원 버전을 확인했습니다. v0.5.4에서 직접 실행하지는 않았습니다. 새 프로필에 필요한 모드부터 하나씩 추가하세요.",
             "research": {
-                "gameVersion": "v0.4.4",
-                "verifiedAt": "2026-08-11",
-                "method": "Thunderstore 공개 패키지 API와 패키지 페이지에서 최신 버전·갱신일·deprecated 상태·manifest 의존성·changelog를 확인했습니다. 호환성은 v0.4.4 명시와 v0.4 계열/게시 시점 추정을 분리했고 Reddit·PC Gamer는 인기·사용 사례의 보조 신호로만 사용했습니다.",
+                "gameVersion": "v0.5.4",
+                "verifiedAt": "2026-12-13",
+                "method": "Thunderstore 공개 API로 최신 패키지와 의존성, 지원 중단 여부를 조회하고 배포자의 설명과 변경 기록에서 명시한 게임 버전을 구분했습니다. 다운로드 수는 확인 당시의 표시값입니다.",
                 "notes": [
-                    "모드는 semiwork 공식 지원 콘텐츠가 아닌 제3자 패키지입니다. 업데이트 직후에는 새 프로필에서 최소 구성부터 켜고 로그를 확인하세요.",
-                    "다운로드 수는 설치·재설치·자동 의존성 다운로드를 포함할 수 있는 인기 신호이며 활성 사용자·안정성·품질 증명이 아닙니다.",
-                    "명시적 v0.4.4 근거가 확인된 핵심 패키지는 REPOLib, RPKP, EnemyReport입니다. 나머지는 제한적 호환 판단입니다.",
-                    "로비 인원 확장, 업그레이드 공유, 번역 패치는 같은 역할의 패키지를 둘 이상 동시에 사용하지 마세요.",
-                    "MoreUpgrades 1.7.3은 REPOLib 3.0.0을 요구하지만 현행 REPOLib은 4.2.0이라 실제 로드 검증이 필요합니다.",
-                    "MorePlayersSimple 1.2.2는 설명에 v0.4.4, changelog에 v0.4.3이 적혀 있어 출처 내부 충돌을 경고합니다.",
-                    "zelofi-MorePlayers, Traktool-SharedUpgrades, Rebateman-LateJoin, x753_REPO-CustomColors, GalaxyMods-MoreShopItems는 deprecated라 제외했습니다. 오래된 REPO_HD는 REPOFidelity와 함께 쓰지 않습니다."
+                    "업데이트 후에는 기본 게임을 먼저 실행해 보세요. 모드가 필요한 경우 새 프로필에서 로더, 필수 라이브러리, 기능 모드 순으로 실행을 확인하세요.",
+                    "한국어 화면과 자막은 기본 게임에서 지원합니다. RPKP는 다른 번역을 원하는 플레이어를 위한 선택 사항입니다.",
+                    "기존 nickklmao의 REPOConfig 패키지는 지원이 중단됐습니다. 후속 배포처 REPOModding의 REPOConfig를 사용하세요.",
+                    "MoreUpgrades와 MapVote는 예전 라이브러리를 의존성으로 지정합니다. 설치 전에 모드 매니저가 선택한 버전을 확인하세요.",
+                    "다운로드 수는 재설치나 자동 설치도 포함할 수 있습니다. 호환성과 안정성은 별도로 확인해야 합니다."
                 ],
                 "sources": [
                     {
@@ -1570,29 +1886,19 @@
                         "type": "primary-platform"
                     },
                     {
-                        "label": "semiwork v0.4.4 패치 노트",
-                        "url": "https://steamcommunity.com/games/3241660/announcements/detail/1833334318576798",
+                        "label": "semiwork — v0.5.4",
+                        "url": "https://store.steampowered.com/news/app/3241660/view/672886805331181606",
                         "type": "official-version"
                     },
                     {
-                        "label": "Reddit 모드 추천 (2026-01-10)",
-                        "url": "https://www.reddit.com/r/REPOgame/comments/1q9d9rg/mod_recomendations/",
-                        "type": "community-popularity"
+                        "label": "Steam — 한국어 지원 범위",
+                        "url": "https://store.steampowered.com/app/3241660/REPO/",
+                        "type": "official"
                     },
                     {
-                        "label": "Reddit Best mods 토론 (2026-01-07)",
-                        "url": "https://www.reddit.com/r/REPOgame/comments/1q6gssa/what_are_the_best_mods_for_repo/",
-                        "type": "community-popularity"
-                    },
-                    {
-                        "label": "Reddit Shared Upgrades 구버전 파손 사례",
-                        "url": "https://www.reddit.com/r/REPOgame/comments/1p7sgm5/shared_upgrades_mod/",
-                        "type": "community-warning"
-                    },
-                    {
-                        "label": "PC Gamer 모드 가이드 (역사적 참고)",
-                        "url": "https://www.pcgamer.com/games/horror/best-repo-mods/",
-                        "type": "historical-guide"
+                        "label": "Thunderstore — 구 REPOConfig 지원 중단",
+                        "url": "https://thunderstore.io/c/repo/p/nickklmao/REPOConfig/",
+                        "type": "primary-platform"
                     }
                 ]
             },
@@ -1608,7 +1914,7 @@
                             "name": "BepInExPack",
                             "nameKr": "BepInEx 기반 팩",
                             "image": "./REPO/mods/bepinex-pack.png",
-                            "imageSource": "https://gcdn.thunderstore.io/live/repository/icons/BepInEx-BepInExPack-5.4.2305.png",
+                            "imageSource": "https://ccdn.thunderstore.io/live/repository/icons/BepInEx-BepInExPack-5.4.2305.png",
                             "packageName": "BepInEx-BepInExPack",
                             "aliases": [
                                 "BepInEx-BepInExPack",
@@ -1621,11 +1927,11 @@
                             ],
                             "scope": "모드 사용 전원",
                             "dependencies": [],
-                            "compatibility": "현행 기반 버전; 개별 기능의 호환 표시는 아님",
+                            "compatibility": "여러 모드가 요구하는 공통 로더입니다. 각 모드의 의존성을 확인하세요.",
                             "downloadStats": {
-                                "latestVersion": 4191285,
-                                "totalDisplay": "약 3,200만",
-                                "checkedAt": "2026-08-11 14:45 KST",
+                                "latestVersion": 6244572,
+                                "totalDisplay": "약 3,470만",
+                                "checkedAt": "2026-12-13",
                                 "meaning": "인기 신호이며 활성 사용자 수가 아닙니다."
                             },
                             "description": "R.E.P.O. 모드가 공통으로 사용하는 BepInEx 로더 번들입니다.",
@@ -1656,16 +1962,16 @@
                                     "value": "없음"
                                 },
                                 {
-                                    "label": "v0.4.4 근거",
-                                    "value": "현행 기반 버전; 개별 기능의 호환 표시는 아님"
+                                    "label": "호환성",
+                                    "value": "여러 모드가 요구하는 공통 로더입니다. 각 모드의 의존성을 확인하세요."
                                 },
                                 {
                                     "label": "최신 버전 다운로드",
-                                    "value": "4,191,285"
+                                    "value": "6,244,572"
                                 },
                                 {
-                                    "label": "누적 신호",
-                                    "value": "약 3,200만"
+                                    "label": "누적 다운로드",
+                                    "value": "약 3,470만"
                                 },
                                 {
                                     "label": "저작자",
@@ -1676,17 +1982,17 @@
                                 {
                                     "label": "Thunderstore — BepInExPack",
                                     "url": "https://thunderstore.io/c/repo/p/BepInEx/BepInExPack/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "수동 설치 ZIP 5.4.2305",
                                     "url": "https://thunderstore.io/package/download/BepInEx/BepInExPack/5.4.2305/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "Thunderstore 원본 아이콘",
-                                    "url": "https://gcdn.thunderstore.io/live/repository/icons/BepInEx-BepInExPack-5.4.2305.png",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://ccdn.thunderstore.io/live/repository/icons/BepInEx-BepInExPack-5.4.2305.png",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         },
@@ -1695,32 +2001,44 @@
                             "name": "REPOLib",
                             "nameKr": "R.E.P.O. 공용 라이브러리",
                             "image": "./REPO/mods/repolib.png",
-                            "imageSource": "https://gcdn.thunderstore.io/live/repository/icons/Zehs-REPOLib-4.2.0.png",
+                            "imageSource": "https://ccdn.thunderstore.io/live/repository/icons/Zehs-REPOLib-4.5.1.png",
                             "packageName": "Zehs-REPOLib",
                             "aliases": [
                                 "Zehs-REPOLib",
                                 "Zehs REPOLib"
                             ],
-                            "version": "4.2.0",
-                            "updatedAt": "2026-06-02",
+                            "version": "4.5.1",
+                            "updatedAt": "2026-11-18",
                             "categories": [
-                                "Libraries"
+                                "Mods",
+                                "Tools",
+                                "Libraries",
+                                "Misc",
+                                "Audio",
+                                "Valuables",
+                                "Items",
+                                "Upgrades",
+                                "Weapons",
+                                "Drones",
+                                "Monsters",
+                                "Levels",
+                                "Cosmetics"
                             ],
                             "scope": "의존 모드 사용 전원",
                             "dependencies": [
                                 "BepInEx-BepInExPack-5.4.2305"
                             ],
-                            "compatibility": "changelog에 v0.4.4 지원 명시",
+                            "compatibility": "v4.5.1에서 게임 v0.5.2 대응 수정을 명시했습니다.",
                             "downloadStats": {
-                                "latestVersion": 724090,
-                                "totalDisplay": "약 1,200만",
-                                "checkedAt": "2026-08-11 14:45 KST",
+                                "latestVersion": 237389,
+                                "totalDisplay": "약 1,270만",
+                                "checkedAt": "2026-12-13",
                                 "meaning": "인기 신호이며 활성 사용자 수가 아닙니다."
                             },
                             "description": "적·아이템·네트워크 콘텐츠 등록을 공통화하는 핵심 라이브러리입니다.",
                             "usage": "의존 모드와 함께 자동 설치하고 호스트·클라이언트 버전을 맞추세요.",
                             "installLink": "https://thunderstore.io/c/repo/p/Zehs/REPOLib/",
-                            "manualDownloadLink": "https://thunderstore.io/package/download/Zehs/REPOLib/4.2.0/",
+                            "manualDownloadLink": "https://thunderstore.io/package/download/Zehs/REPOLib/4.5.1/",
                             "attribution": "Thunderstore package/icon: Zehs/REPOLib.",
                             "caution": "REPOLib 3.x를 고정한 구형 모드는 매니저의 버전 선택과 로그를 확인하세요.",
                             "stats": [
@@ -1730,11 +2048,11 @@
                                 },
                                 {
                                     "label": "버전 / 갱신",
-                                    "value": "4.2.0 / 2026-06-02"
+                                    "value": "4.5.1 / 2026-11-18"
                                 },
                                 {
                                     "label": "분류",
-                                    "value": "Libraries"
+                                    "value": "Mods · Tools · Libraries · Misc · Audio · Valuables · Items · Upgrades · Weapons · Drones · Monsters · Levels · Cosmetics"
                                 },
                                 {
                                     "label": "설치 범위",
@@ -1745,16 +2063,16 @@
                                     "value": "BepInEx-BepInExPack-5.4.2305"
                                 },
                                 {
-                                    "label": "v0.4.4 근거",
-                                    "value": "changelog에 v0.4.4 지원 명시"
+                                    "label": "호환성",
+                                    "value": "v4.5.1에서 게임 v0.5.2 대응 수정을 명시했습니다."
                                 },
                                 {
                                     "label": "최신 버전 다운로드",
-                                    "value": "724,090"
+                                    "value": "237,389"
                                 },
                                 {
-                                    "label": "누적 신호",
-                                    "value": "약 1,200만"
+                                    "label": "누적 다운로드",
+                                    "value": "약 1,270만"
                                 },
                                 {
                                     "label": "저작자",
@@ -1765,17 +2083,22 @@
                                 {
                                     "label": "Thunderstore — REPOLib",
                                     "url": "https://thunderstore.io/c/repo/p/Zehs/REPOLib/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
-                                    "label": "수동 설치 ZIP 4.2.0",
-                                    "url": "https://thunderstore.io/package/download/Zehs/REPOLib/4.2.0/",
-                                    "checkedAt": "2026-08-11"
+                                    "label": "수동 설치 ZIP 4.5.1",
+                                    "url": "https://thunderstore.io/package/download/Zehs/REPOLib/4.5.1/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "Thunderstore 원본 아이콘",
-                                    "url": "https://gcdn.thunderstore.io/live/repository/icons/Zehs-REPOLib-4.2.0.png",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://ccdn.thunderstore.io/live/repository/icons/Zehs-REPOLib-4.5.1.png",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "버전별 변경 기록",
+                                    "url": "https://thunderstore.io/c/repo/p/Zehs/REPOLib/changelog/",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         },
@@ -1784,48 +2107,51 @@
                             "name": "REPOConfig",
                             "nameKr": "인게임 모드 설정",
                             "image": "./REPO/mods/repo-config.png",
-                            "imageSource": "https://gcdn.thunderstore.io/live/repository/icons/nickklmao-REPOConfig-1.2.6.png",
-                            "packageName": "nickklmao-REPOConfig",
+                            "imageSource": "https://ccdn.thunderstore.io/live/repository/icons/REPOModding-REPOConfig-1.3.0.png",
+                            "packageName": "REPOModding-REPOConfig",
                             "aliases": [
+                                "REPOModding-REPOConfig",
+                                "REPOModding REPOConfig",
                                 "nickklmao-REPOConfig",
                                 "nickklmao REPOConfig"
                             ],
-                            "version": "1.2.6",
-                            "updatedAt": "2026-05-09",
+                            "version": "1.3.0",
+                            "updatedAt": "2026-11-18",
                             "categories": [
+                                "Mods",
                                 "Tools",
-                                "Libraries"
+                                "Client-side"
                             ],
                             "scope": "설정 UI가 필요한 클라이언트",
                             "dependencies": [
-                                "BepInEx-BepInExPack-5.4.2100",
-                                "nickklmao-MenuLib-2.5.2"
+                                "BepInEx-BepInExPack-5.4.2305",
+                                "REPOModding-MenuLib-2.6.3"
                             ],
-                            "compatibility": "v1.2.4에 v0.4.0 대응; v0.4.4 직접 명시 없음",
+                            "compatibility": "v1.2.7부터 게임 v0.5.0 대응을 명시했습니다.",
                             "downloadStats": {
-                                "latestVersion": 890797,
-                                "totalDisplay": "약 790만",
-                                "checkedAt": "2026-08-11 14:45 KST",
+                                "latestVersion": 202322,
+                                "totalDisplay": "약 49.44만",
+                                "checkedAt": "2026-12-13",
                                 "meaning": "인기 신호이며 활성 사용자 수가 아닙니다."
                             },
                             "description": "지원 모드의 설정을 게임 안에서 편집하게 해 주는 설정 UI입니다.",
-                            "usage": "재접속·재시작 요구 여부는 각 기능 모드 지침을 따르세요.",
-                            "installLink": "https://thunderstore.io/c/repo/p/nickklmao/REPOConfig/",
-                            "manualDownloadLink": "https://thunderstore.io/package/download/nickklmao/REPOConfig/1.2.6/",
-                            "attribution": "Thunderstore package/icon: nickklmao/REPOConfig.",
+                            "usage": "REPOModding에서 배포하는 후속 패키지입니다. 이전 nickklmao 패키지는 지원이 중단됐습니다.",
+                            "installLink": "https://thunderstore.io/c/repo/p/REPOModding/REPOConfig/",
+                            "manualDownloadLink": "https://thunderstore.io/package/download/REPOModding/REPOConfig/1.3.0/",
+                            "attribution": "Thunderstore package/icon: REPOModding/REPOConfig.",
                             "caution": "설정 UI가 네트워크 동기화를 보장하지 않습니다. 파티 설정은 별도로 맞춰야 할 수 있습니다.",
                             "stats": [
                                 {
                                     "label": "패키지",
-                                    "value": "nickklmao-REPOConfig"
+                                    "value": "REPOModding-REPOConfig"
                                 },
                                 {
                                     "label": "버전 / 갱신",
-                                    "value": "1.2.6 / 2026-05-09"
+                                    "value": "1.3.0 / 2026-11-18"
                                 },
                                 {
                                     "label": "분류",
-                                    "value": "Tools · Libraries"
+                                    "value": "Mods · Tools · Client-side"
                                 },
                                 {
                                     "label": "설치 범위",
@@ -1833,40 +2159,45 @@
                                 },
                                 {
                                     "label": "의존성",
-                                    "value": "BepInEx-BepInExPack-5.4.2100, nickklmao-MenuLib-2.5.2"
+                                    "value": "BepInEx-BepInExPack-5.4.2305, REPOModding-MenuLib-2.6.3"
                                 },
                                 {
-                                    "label": "v0.4.4 근거",
-                                    "value": "v1.2.4에 v0.4.0 대응; v0.4.4 직접 명시 없음"
+                                    "label": "호환성",
+                                    "value": "v1.2.7부터 게임 v0.5.0 대응을 명시했습니다."
                                 },
                                 {
                                     "label": "최신 버전 다운로드",
-                                    "value": "890,797"
+                                    "value": "202,322"
                                 },
                                 {
-                                    "label": "누적 신호",
-                                    "value": "약 790만"
+                                    "label": "누적 다운로드",
+                                    "value": "약 49.44만"
                                 },
                                 {
                                     "label": "저작자",
-                                    "value": "nickklmao"
+                                    "value": "REPOModding"
                                 }
                             ],
                             "sources": [
                                 {
                                     "label": "Thunderstore — REPOConfig",
-                                    "url": "https://thunderstore.io/c/repo/p/nickklmao/REPOConfig/",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://thunderstore.io/c/repo/p/REPOModding/REPOConfig/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
-                                    "label": "수동 설치 ZIP 1.2.6",
-                                    "url": "https://thunderstore.io/package/download/nickklmao/REPOConfig/1.2.6/",
-                                    "checkedAt": "2026-08-11"
+                                    "label": "수동 설치 ZIP 1.3.0",
+                                    "url": "https://thunderstore.io/package/download/REPOModding/REPOConfig/1.3.0/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "Thunderstore 원본 아이콘",
-                                    "url": "https://gcdn.thunderstore.io/live/repository/icons/nickklmao-REPOConfig-1.2.6.png",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://ccdn.thunderstore.io/live/repository/icons/REPOModding-REPOConfig-1.3.0.png",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "버전별 변경 기록",
+                                    "url": "https://thunderstore.io/c/repo/p/REPOModding/REPOConfig/changelog/",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         }
@@ -1876,39 +2207,42 @@
                     "id": "mod-multiplayer",
                     "label": "한국어·멀티플레이",
                     "title": "한국어화와 파티 운영",
-                    "description": "언어·로비 규칙을 바꾸므로 같은 역할의 모드를 중복 설치하지 마세요.",
+                    "description": "기본 게임에서 한국어를 사용할 수 있습니다. 번역이나 로비 인원 제한을 바꾸는 모드를 여러 개 겹쳐 쓰지 마세요.",
                     "entries": [
                         {
                             "id": "rpkp",
                             "name": "RPKP",
                             "nameKr": "R.E.P.O. 한국어 패치",
                             "image": "./REPO/mods/rpkp.png",
-                            "imageSource": "https://gcdn.thunderstore.io/live/repository/icons/whiteline7-RPKP-6.2.1.png",
+                            "imageSource": "https://ccdn.thunderstore.io/live/repository/icons/whiteline7-RPKP-8.0.5.png",
                             "packageName": "whiteline7-RPKP",
                             "aliases": [
                                 "whiteline7-RPKP",
                                 "whiteline7 RPKP"
                             ],
-                            "version": "6.2.1",
-                            "updatedAt": "2026-07-26",
+                            "version": "8.0.5",
+                            "updatedAt": "2026-12-04",
                             "categories": [
-                                "Translations"
+                                "Mods",
+                                "Tools",
+                                "Misc",
+                                "Client-side"
                             ],
-                            "scope": "한국어가 필요한 각 클라이언트",
+                            "scope": "대체 번역을 원하는 클라이언트",
                             "dependencies": [
                                 "BepInEx-BepInExPack-5.4.2305"
                             ],
-                            "compatibility": "v6.0.1 changelog에 v0.4.4 지원 명시",
+                            "compatibility": "게임 v0.5.0 및 v0.5.1 번역 추가 기록을 확인했습니다.",
                             "downloadStats": {
-                                "latestVersion": 7765,
-                                "totalDisplay": "약 28.3만",
-                                "checkedAt": "2026-08-11 14:45 KST",
+                                "latestVersion": 1488,
+                                "totalDisplay": "약 34.09만",
+                                "checkedAt": "2026-12-13",
                                 "meaning": "인기 신호이며 활성 사용자 수가 아닙니다."
                             },
-                            "description": "게임 UI와 텍스트를 한국어로 바꾸는 유지 중인 번역 패치입니다.",
-                            "usage": "각 플레이어가 자신의 클라이언트 프로필에 설치합니다.",
+                            "description": "기본 한국어와 번역 방식이 다른 선택형 패치입니다.",
+                            "usage": "공식 한국어를 먼저 확인하고 표현을 바꾸고 싶을 때만 개인 프로필에 설치하세요. 다른 번역 패치와 함께 사용하지 마세요.",
                             "installLink": "https://thunderstore.io/c/repo/p/whiteline7/RPKP/",
-                            "manualDownloadLink": "https://thunderstore.io/package/download/whiteline7/RPKP/6.2.1/",
+                            "manualDownloadLink": "https://thunderstore.io/package/download/whiteline7/RPKP/8.0.5/",
                             "attribution": "Thunderstore package/icon: whiteline7/RPKP.",
                             "caution": "다른 한국어·번역 패치와 함께 쓰면 문자열이 중복되거나 덮어쓸 수 있습니다.",
                             "stats": [
@@ -1918,31 +2252,31 @@
                                 },
                                 {
                                     "label": "버전 / 갱신",
-                                    "value": "6.2.1 / 2026-07-26"
+                                    "value": "8.0.5 / 2026-12-04"
                                 },
                                 {
                                     "label": "분류",
-                                    "value": "Translations"
+                                    "value": "Mods · Tools · Misc · Client-side"
                                 },
                                 {
                                     "label": "설치 범위",
-                                    "value": "한국어가 필요한 각 클라이언트"
+                                    "value": "대체 번역을 원하는 클라이언트"
                                 },
                                 {
                                     "label": "의존성",
                                     "value": "BepInEx-BepInExPack-5.4.2305"
                                 },
                                 {
-                                    "label": "v0.4.4 근거",
-                                    "value": "v6.0.1 changelog에 v0.4.4 지원 명시"
+                                    "label": "호환성",
+                                    "value": "게임 v0.5.0 및 v0.5.1 번역 추가 기록을 확인했습니다."
                                 },
                                 {
                                     "label": "최신 버전 다운로드",
-                                    "value": "7,765"
+                                    "value": "1,488"
                                 },
                                 {
-                                    "label": "누적 신호",
-                                    "value": "약 28.3만"
+                                    "label": "누적 다운로드",
+                                    "value": "약 34.09만"
                                 },
                                 {
                                     "label": "저작자",
@@ -1953,17 +2287,22 @@
                                 {
                                     "label": "Thunderstore — RPKP",
                                     "url": "https://thunderstore.io/c/repo/p/whiteline7/RPKP/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
-                                    "label": "수동 설치 ZIP 6.2.1",
-                                    "url": "https://thunderstore.io/package/download/whiteline7/RPKP/6.2.1/",
-                                    "checkedAt": "2026-08-11"
+                                    "label": "수동 설치 ZIP 8.0.5",
+                                    "url": "https://thunderstore.io/package/download/whiteline7/RPKP/8.0.5/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "Thunderstore 원본 아이콘",
-                                    "url": "https://gcdn.thunderstore.io/live/repository/icons/whiteline7-RPKP-6.2.1.png",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://ccdn.thunderstore.io/live/repository/icons/whiteline7-RPKP-8.0.5.png",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "버전별 변경 기록",
+                                    "url": "https://thunderstore.io/c/repo/p/whiteline7/RPKP/changelog/",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         },
@@ -1972,34 +2311,38 @@
                             "name": "MorePlayersSimple",
                             "nameKr": "간단한 인원 확장",
                             "image": "./REPO/mods/more-players-simple.png",
-                            "imageSource": "https://gcdn.thunderstore.io/live/repository/icons/cn_xc-MorePlayersSimple-1.2.2.png",
+                            "imageSource": "https://ccdn.thunderstore.io/live/repository/icons/cn_xc-MorePlayersSimple-1.2.9.png",
                             "packageName": "cn_xc-MorePlayersSimple",
                             "aliases": [
                                 "cn_xc-MorePlayersSimple",
                                 "cn_xc MorePlayersSimple"
                             ],
-                            "version": "1.2.2",
-                            "updatedAt": "2026-08-06",
+                            "version": "1.2.9",
+                            "updatedAt": "2026-11-27",
                             "categories": [
-                                "Multiplayer"
+                                "Mods",
+                                "Tools",
+                                "Server-side",
+                                "AI Generated",
+                                "Quality Of Life"
                             ],
-                            "scope": "호스트 중심; 동일 모드팩 권장",
+                            "scope": "호스트 중심",
                             "dependencies": [
                                 "BepInEx-BepInExPack-5.4.2100"
                             ],
-                            "compatibility": "설명은 v0.4.4, changelog는 v0.4.3으로 충돌 — 스모크 테스트 권장",
+                            "compatibility": "배포자가 게임 v0.5.x 지원을 명시했습니다.",
                             "downloadStats": {
-                                "latestVersion": 5457,
-                                "totalDisplay": "약 19.1만",
-                                "checkedAt": "2026-08-11 14:45 KST",
+                                "latestVersion": 15604,
+                                "totalDisplay": "약 30.66만",
+                                "checkedAt": "2026-12-13",
                                 "meaning": "인기 신호이며 활성 사용자 수가 아닙니다."
                             },
-                            "description": "기본 로비보다 많은 플레이어가 참가하도록 최대 인원을 확장합니다.",
-                            "usage": "호스트 설정을 확정하고 참가자 모두 같은 프로필과 버전으로 접속하세요.",
+                            "description": "공개·비공개 로비의 인원 제한을 각각 1~20명 사이로 설정합니다. 기본값은 공개 20명, 비공개 6명입니다.",
+                            "usage": "방을 열기 전에 공개 여부와 인원 제한을 확인하세요. v1.2.9에서 첫 로비의 최대 인원이 6명으로 남던 문제가 수정됐습니다.",
                             "installLink": "https://thunderstore.io/c/repo/p/cn_xc/MorePlayersSimple/",
-                            "manualDownloadLink": "https://thunderstore.io/package/download/cn_xc/MorePlayersSimple/1.2.2/",
+                            "manualDownloadLink": "https://thunderstore.io/package/download/cn_xc/MorePlayersSimple/1.2.9/",
                             "attribution": "Thunderstore package/icon: cn_xc/MorePlayersSimple.",
-                            "caution": "다른 MorePlayers 계열과 함께 쓰지 마세요. 패키지 내부의 버전 표기가 충돌합니다.",
+                            "caution": "인원을 바꾸는 다른 모드와 중복 사용하지 마세요.",
                             "stats": [
                                 {
                                     "label": "패키지",
@@ -2007,31 +2350,31 @@
                                 },
                                 {
                                     "label": "버전 / 갱신",
-                                    "value": "1.2.2 / 2026-08-06"
+                                    "value": "1.2.9 / 2026-11-27"
                                 },
                                 {
                                     "label": "분류",
-                                    "value": "Multiplayer"
+                                    "value": "Mods · Tools · Server-side · AI Generated · Quality Of Life"
                                 },
                                 {
                                     "label": "설치 범위",
-                                    "value": "호스트 중심; 동일 모드팩 권장"
+                                    "value": "호스트 중심"
                                 },
                                 {
                                     "label": "의존성",
                                     "value": "BepInEx-BepInExPack-5.4.2100"
                                 },
                                 {
-                                    "label": "v0.4.4 근거",
-                                    "value": "설명은 v0.4.4, changelog는 v0.4.3으로 충돌 — 스모크 테스트 권장"
+                                    "label": "호환성",
+                                    "value": "배포자가 게임 v0.5.x 지원을 명시했습니다."
                                 },
                                 {
                                     "label": "최신 버전 다운로드",
-                                    "value": "5,457"
+                                    "value": "15,604"
                                 },
                                 {
-                                    "label": "누적 신호",
-                                    "value": "약 19.1만"
+                                    "label": "누적 다운로드",
+                                    "value": "약 30.66만"
                                 },
                                 {
                                     "label": "저작자",
@@ -2042,17 +2385,22 @@
                                 {
                                     "label": "Thunderstore — MorePlayersSimple",
                                     "url": "https://thunderstore.io/c/repo/p/cn_xc/MorePlayersSimple/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
-                                    "label": "수동 설치 ZIP 1.2.2",
-                                    "url": "https://thunderstore.io/package/download/cn_xc/MorePlayersSimple/1.2.2/",
-                                    "checkedAt": "2026-08-11"
+                                    "label": "수동 설치 ZIP 1.2.9",
+                                    "url": "https://thunderstore.io/package/download/cn_xc/MorePlayersSimple/1.2.9/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "Thunderstore 원본 아이콘",
-                                    "url": "https://gcdn.thunderstore.io/live/repository/icons/cn_xc-MorePlayersSimple-1.2.2.png",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://ccdn.thunderstore.io/live/repository/icons/cn_xc-MorePlayersSimple-1.2.9.png",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "버전별 변경 기록",
+                                    "url": "https://thunderstore.io/c/repo/p/cn_xc/MorePlayersSimple/changelog/",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         },
@@ -2067,27 +2415,29 @@
                                 "Vippy-SharedUpgradesPlus",
                                 "Vippy SharedUpgradesPlus"
                             ],
-                            "version": "1.5.1",
-                            "updatedAt": "2026-06-12",
+                            "version": "1.7.0",
+                            "updatedAt": "2026-12-08",
                             "categories": [
-                                "QoL",
+                                "Mods",
+                                "Misc",
+                                "Upgrades",
                                 "Server-side"
                             ],
                             "scope": "호스트 전용",
                             "dependencies": [
                                 "BepInEx-BepInExPack-5.4.2305"
                             ],
-                            "compatibility": "v0.4·REPOLib 4·MoreUpgrades 호환 수정 명시",
+                            "compatibility": "호스트 전용입니다. 게임 v0.5.4 지원 여부는 미확인입니다.",
                             "downloadStats": {
-                                "latestVersion": 253962,
-                                "totalDisplay": "약 92.3만",
-                                "checkedAt": "2026-08-11 14:45 KST",
+                                "latestVersion": 26721,
+                                "totalDisplay": "약 140만",
+                                "checkedAt": "2026-12-13",
                                 "meaning": "인기 신호이며 활성 사용자 수가 아닙니다."
                             },
-                            "description": "플레이어 업그레이드 구매 효과를 팀에 공유하는 호스트 중심 모드입니다.",
+                            "description": "구매한 업그레이드를 팀에 공유합니다. 공유 확률과 뒤늦게 합류한 팀원의 동기화를 설정할 수 있습니다.",
                             "usage": "호스트만 설치하고 공유 규칙을 파티에 미리 알리세요.",
                             "installLink": "https://thunderstore.io/c/repo/p/Vippy/SharedUpgradesPlus/",
-                            "manualDownloadLink": "https://thunderstore.io/package/download/Vippy/SharedUpgradesPlus/1.5.1/",
+                            "manualDownloadLink": "https://thunderstore.io/package/download/Vippy/SharedUpgradesPlus/1.7.0/",
                             "attribution": "Thunderstore package/icon: Vippy/SharedUpgradesPlus.",
                             "caution": "deprecated인 Traktool-SharedUpgrades 등 다른 공유 모드와 중복 사용하지 마세요.",
                             "stats": [
@@ -2097,11 +2447,11 @@
                                 },
                                 {
                                     "label": "버전 / 갱신",
-                                    "value": "1.5.1 / 2026-06-12"
+                                    "value": "1.7.0 / 2026-12-08"
                                 },
                                 {
                                     "label": "분류",
-                                    "value": "QoL · Server-side"
+                                    "value": "Mods · Misc · Upgrades · Server-side"
                                 },
                                 {
                                     "label": "설치 범위",
@@ -2112,16 +2462,16 @@
                                     "value": "BepInEx-BepInExPack-5.4.2305"
                                 },
                                 {
-                                    "label": "v0.4.4 근거",
-                                    "value": "v0.4·REPOLib 4·MoreUpgrades 호환 수정 명시"
+                                    "label": "호환성",
+                                    "value": "호스트 전용입니다. 게임 v0.5.4 지원 여부는 미확인입니다."
                                 },
                                 {
                                     "label": "최신 버전 다운로드",
-                                    "value": "253,962"
+                                    "value": "26,721"
                                 },
                                 {
-                                    "label": "누적 신호",
-                                    "value": "약 92.3만"
+                                    "label": "누적 다운로드",
+                                    "value": "약 140만"
                                 },
                                 {
                                     "label": "저작자",
@@ -2132,17 +2482,22 @@
                                 {
                                     "label": "Thunderstore — SharedUpgradesPlus",
                                     "url": "https://thunderstore.io/c/repo/p/Vippy/SharedUpgradesPlus/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
-                                    "label": "수동 설치 ZIP 1.5.1",
-                                    "url": "https://thunderstore.io/package/download/Vippy/SharedUpgradesPlus/1.5.1/",
-                                    "checkedAt": "2026-08-11"
+                                    "label": "수동 설치 ZIP 1.7.0",
+                                    "url": "https://thunderstore.io/package/download/Vippy/SharedUpgradesPlus/1.7.0/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "Thunderstore 원본 아이콘",
                                     "url": "https://gcdn.thunderstore.io/live/repository/icons/Vippy-SharedUpgradesPlus-1.5.1.png",
                                     "checkedAt": "2026-08-11"
+                                },
+                                {
+                                    "label": "버전별 변경 기록",
+                                    "url": "https://thunderstore.io/c/repo/p/Vippy/SharedUpgradesPlus/changelog/",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         }
@@ -2159,7 +2514,7 @@
                             "name": "BetterTruckHeals",
                             "nameKr": "트럭 회복 개선",
                             "image": "./REPO/mods/better-truck-heals.png",
-                            "imageSource": "https://gcdn.thunderstore.io/live/repository/icons/Lazarus-BetterTruckHeals-2.3.2.png",
+                            "imageSource": "https://ccdn.thunderstore.io/live/repository/icons/Lazarus-BetterTruckHeals-2.3.2.png",
                             "packageName": "Lazarus-BetterTruckHeals",
                             "aliases": [
                                 "Lazarus-BetterTruckHeals",
@@ -2168,26 +2523,27 @@
                             "version": "2.3.2",
                             "updatedAt": "2026-05-08",
                             "categories": [
-                                "Client-side",
-                                "QoL"
+                                "Mods",
+                                "Misc",
+                                "Client-side"
                             ],
                             "scope": "클라이언트",
                             "dependencies": [
                                 "BepInEx-BepInExPack-5.4.2305"
                             ],
-                            "compatibility": "v0.4.0에 맞춰 재작업; v0.4.4 직접 명시 없음",
+                            "compatibility": "선스톤 업데이트 이전 배포본입니다. 게임 v0.5.x 호환은 미확인입니다.",
                             "downloadStats": {
-                                "latestVersion": 148927,
+                                "latestVersion": 235423,
                                 "totalDisplay": "약 190만",
-                                "checkedAt": "2026-08-11 14:45 KST",
+                                "checkedAt": "2026-12-13",
                                 "meaning": "인기 신호이며 활성 사용자 수가 아닙니다."
                             },
-                            "description": "트럭의 회복 표시와 동작을 더 명확하고 편리하게 조정합니다.",
+                            "description": "트럭의 기본 회복량을 25에서 50으로 변경하며 사용자가 직접 조정할 수도 있습니다.",
                             "usage": "개인 편의 개선으로 사용하되 호스트 규칙과 난이도 의도를 확인하세요.",
                             "installLink": "https://thunderstore.io/c/repo/p/Lazarus/BetterTruckHeals/",
                             "manualDownloadLink": "https://thunderstore.io/package/download/Lazarus/BetterTruckHeals/2.3.2/",
                             "attribution": "Thunderstore package/icon: Lazarus/BetterTruckHeals.",
-                            "caution": "v0.4.4 직접 확인 문구가 없어 새 프로필에서 회복 동작을 시험하세요.",
+                            "caution": "새 프로필에서 실제 회복량부터 확인하세요.",
                             "stats": [
                                 {
                                     "label": "패키지",
@@ -2199,7 +2555,7 @@
                                 },
                                 {
                                     "label": "분류",
-                                    "value": "Client-side · QoL"
+                                    "value": "Mods · Misc · Client-side"
                                 },
                                 {
                                     "label": "설치 범위",
@@ -2210,15 +2566,15 @@
                                     "value": "BepInEx-BepInExPack-5.4.2305"
                                 },
                                 {
-                                    "label": "v0.4.4 근거",
-                                    "value": "v0.4.0에 맞춰 재작업; v0.4.4 직접 명시 없음"
+                                    "label": "호환성",
+                                    "value": "선스톤 업데이트 이전 배포본입니다. 게임 v0.5.x 호환은 미확인입니다."
                                 },
                                 {
                                     "label": "최신 버전 다운로드",
-                                    "value": "148,927"
+                                    "value": "235,423"
                                 },
                                 {
-                                    "label": "누적 신호",
+                                    "label": "누적 다운로드",
                                     "value": "약 190만"
                                 },
                                 {
@@ -2230,17 +2586,22 @@
                                 {
                                     "label": "Thunderstore — BetterTruckHeals",
                                     "url": "https://thunderstore.io/c/repo/p/Lazarus/BetterTruckHeals/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "수동 설치 ZIP 2.3.2",
                                     "url": "https://thunderstore.io/package/download/Lazarus/BetterTruckHeals/2.3.2/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "Thunderstore 원본 아이콘",
-                                    "url": "https://gcdn.thunderstore.io/live/repository/icons/Lazarus-BetterTruckHeals-2.3.2.png",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://ccdn.thunderstore.io/live/repository/icons/Lazarus-BetterTruckHeals-2.3.2.png",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "버전별 변경 기록",
+                                    "url": "https://thunderstore.io/c/repo/p/Lazarus/BetterTruckHeals/changelog/",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         },
@@ -2249,7 +2610,7 @@
                             "name": "MoreUpgrades",
                             "nameKr": "추가 업그레이드",
                             "image": "./REPO/mods/more-upgrades.png",
-                            "imageSource": "https://gcdn.thunderstore.io/live/repository/icons/BULLETBOT-MoreUpgrades-1.7.3.png",
+                            "imageSource": "https://ccdn.thunderstore.io/live/repository/icons/BULLETBOT-MoreUpgrades-1.7.3.png",
                             "packageName": "BULLETBOT-MoreUpgrades",
                             "aliases": [
                                 "BULLETBOT-MoreUpgrades",
@@ -2258,8 +2619,12 @@
                             "version": "1.7.3",
                             "updatedAt": "2026-05-18",
                             "categories": [
-                                "Content",
-                                "Upgrades"
+                                "Mods",
+                                "Libraries",
+                                "Items",
+                                "Upgrades",
+                                "Client-side",
+                                "Server-side"
                             ],
                             "scope": "모든 플레이어·동일 설정",
                             "dependencies": [
@@ -2267,11 +2632,11 @@
                                 "BULLETBOT-KeybindLib-1.0.1",
                                 "DarkSpider-TextUpgradesUIScale-1.0.0"
                             ],
-                            "compatibility": "v0.4 이후 갱신; v0.4.4 직접 명시 없음",
+                            "compatibility": "REPOLib 3.0.0을 의존성으로 지정합니다. 게임 v0.5.x 호환은 미확인입니다.",
                             "downloadStats": {
-                                "latestVersion": 261828,
-                                "totalDisplay": "약 470만",
-                                "checkedAt": "2026-08-11 14:45 KST",
+                                "latestVersion": 423043,
+                                "totalDisplay": "약 490만",
+                                "checkedAt": "2026-12-13",
                                 "meaning": "인기 신호이며 활성 사용자 수가 아닙니다."
                             },
                             "description": "기본 게임에 여러 구매형 능력 업그레이드를 추가합니다.",
@@ -2279,7 +2644,7 @@
                             "installLink": "https://thunderstore.io/c/repo/p/BULLETBOT/MoreUpgrades/",
                             "manualDownloadLink": "https://thunderstore.io/package/download/BULLETBOT/MoreUpgrades/1.7.3/",
                             "attribution": "Thunderstore package/icon: BULLETBOT/MoreUpgrades.",
-                            "caution": "manifest의 REPOLib 3.0.0 요구와 현재 4.2.0이 다릅니다. 로드 실패 시 먼저 끄세요.",
+                            "caution": "패키지에 지정된 REPOLib 3.0.0과 최신 4.5.1의 차이가 커서 별도 테스트가 필요합니다.",
                             "stats": [
                                 {
                                     "label": "패키지",
@@ -2291,7 +2656,7 @@
                                 },
                                 {
                                     "label": "분류",
-                                    "value": "Content · Upgrades"
+                                    "value": "Mods · Libraries · Items · Upgrades · Client-side · Server-side"
                                 },
                                 {
                                     "label": "설치 범위",
@@ -2302,16 +2667,16 @@
                                     "value": "Zehs-REPOLib-3.0.0, BULLETBOT-KeybindLib-1.0.1, DarkSpider-TextUpgradesUIScale-1.0.0"
                                 },
                                 {
-                                    "label": "v0.4.4 근거",
-                                    "value": "v0.4 이후 갱신; v0.4.4 직접 명시 없음"
+                                    "label": "호환성",
+                                    "value": "REPOLib 3.0.0을 의존성으로 지정합니다. 게임 v0.5.x 호환은 미확인입니다."
                                 },
                                 {
                                     "label": "최신 버전 다운로드",
-                                    "value": "261,828"
+                                    "value": "423,043"
                                 },
                                 {
-                                    "label": "누적 신호",
-                                    "value": "약 470만"
+                                    "label": "누적 다운로드",
+                                    "value": "약 490만"
                                 },
                                 {
                                     "label": "저작자",
@@ -2322,17 +2687,22 @@
                                 {
                                     "label": "Thunderstore — MoreUpgrades",
                                     "url": "https://thunderstore.io/c/repo/p/BULLETBOT/MoreUpgrades/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "수동 설치 ZIP 1.7.3",
                                     "url": "https://thunderstore.io/package/download/BULLETBOT/MoreUpgrades/1.7.3/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "Thunderstore 원본 아이콘",
-                                    "url": "https://gcdn.thunderstore.io/live/repository/icons/BULLETBOT-MoreUpgrades-1.7.3.png",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://ccdn.thunderstore.io/live/repository/icons/BULLETBOT-MoreUpgrades-1.7.3.png",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "버전별 변경 기록",
+                                    "url": "https://thunderstore.io/c/repo/p/BULLETBOT/MoreUpgrades/changelog/",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         },
@@ -2341,35 +2711,41 @@
                             "name": "EnemyReport",
                             "nameKr": "적 보고서",
                             "image": "./REPO/mods/enemy-report.png",
-                            "imageSource": "https://gcdn.thunderstore.io/live/repository/icons/miru_y-EnemyReport-1.4.2.png",
+                            "imageSource": "https://ccdn.thunderstore.io/live/repository/icons/miru_y-EnemyReport-1.6.1.png",
                             "packageName": "miru_y-EnemyReport",
                             "aliases": [
                                 "miru_y-EnemyReport",
                                 "miru_y EnemyReport"
                             ],
-                            "version": "1.4.2",
-                            "updatedAt": "2026-05-31",
+                            "version": "1.6.1",
+                            "updatedAt": "2026-11-21",
                             "categories": [
-                                "QoL",
-                                "Information"
+                                "Mods",
+                                "Tools",
+                                "Misc",
+                                "Monsters",
+                                "Levels",
+                                "Client-side",
+                                "Server-side",
+                                "Quality Of Life"
                             ],
                             "scope": "정보 UI를 사용할 각 클라이언트",
                             "dependencies": [
                                 "BepInEx-BepInExPack-5.4.2305",
-                                "nickklmao-MenuLib-2.5.4",
-                                "Zehs-REPOLib-4.1.0"
+                                "REPOModding-MenuLib-2.6.2",
+                                "Zehs-REPOLib-4.3.0"
                             ],
-                            "compatibility": "v1.4.0 changelog에 v0.4.4 지원 명시",
+                            "compatibility": "게임 v0.5.0 지원을 명시했습니다.",
                             "downloadStats": {
-                                "latestVersion": 4966,
-                                "totalDisplay": "약 3.4만",
-                                "checkedAt": "2026-08-11 14:45 KST",
+                                "latestVersion": 2060,
+                                "totalDisplay": "약 4.24만",
+                                "checkedAt": "2026-12-13",
                                 "meaning": "인기 신호이며 활성 사용자 수가 아닙니다."
                             },
-                            "description": "조우한 적 정보를 게임 안에서 확인하는 보고서 UI를 제공합니다.",
-                            "usage": "학습용으로 쓰되 새 적·패치 수치는 모드 업데이트 전까지 지연될 수 있습니다.",
+                            "description": "발견한 적을 자동으로 보고하고 힘 요구치와 레벨별 출현 수를 보여줍니다. 혼자서도 사용할 수 있습니다.",
+                            "usage": "자동 보고는 기본으로 켜져 있습니다. 방장은 Report 탭에서 방 전체의 자동 보고를 끌 수 있습니다.",
                             "installLink": "https://thunderstore.io/c/repo/p/miru_y/EnemyReport/",
-                            "manualDownloadLink": "https://thunderstore.io/package/download/miru_y/EnemyReport/1.4.2/",
+                            "manualDownloadLink": "https://thunderstore.io/package/download/miru_y/EnemyReport/1.6.1/",
                             "attribution": "Thunderstore package/icon: miru_y/EnemyReport.",
                             "caution": "다운로드 수가 대형 모드보다 작습니다. 인기와 안정성을 동일시하지 말고 직접 확인하세요.",
                             "stats": [
@@ -2379,11 +2755,11 @@
                                 },
                                 {
                                     "label": "버전 / 갱신",
-                                    "value": "1.4.2 / 2026-05-31"
+                                    "value": "1.6.1 / 2026-11-21"
                                 },
                                 {
                                     "label": "분류",
-                                    "value": "QoL · Information"
+                                    "value": "Mods · Tools · Misc · Monsters · Levels · Client-side · Server-side · Quality Of Life"
                                 },
                                 {
                                     "label": "설치 범위",
@@ -2391,19 +2767,19 @@
                                 },
                                 {
                                     "label": "의존성",
-                                    "value": "BepInEx-BepInExPack-5.4.2305, nickklmao-MenuLib-2.5.4, Zehs-REPOLib-4.1.0"
+                                    "value": "BepInEx-BepInExPack-5.4.2305, REPOModding-MenuLib-2.6.2, Zehs-REPOLib-4.3.0"
                                 },
                                 {
-                                    "label": "v0.4.4 근거",
-                                    "value": "v1.4.0 changelog에 v0.4.4 지원 명시"
+                                    "label": "호환성",
+                                    "value": "게임 v0.5.0 지원을 명시했습니다."
                                 },
                                 {
                                     "label": "최신 버전 다운로드",
-                                    "value": "4,966"
+                                    "value": "2,060"
                                 },
                                 {
-                                    "label": "누적 신호",
-                                    "value": "약 3.4만"
+                                    "label": "누적 다운로드",
+                                    "value": "약 4.24만"
                                 },
                                 {
                                     "label": "저작자",
@@ -2414,17 +2790,22 @@
                                 {
                                     "label": "Thunderstore — EnemyReport",
                                     "url": "https://thunderstore.io/c/repo/p/miru_y/EnemyReport/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
-                                    "label": "수동 설치 ZIP 1.4.2",
-                                    "url": "https://thunderstore.io/package/download/miru_y/EnemyReport/1.4.2/",
-                                    "checkedAt": "2026-08-11"
+                                    "label": "수동 설치 ZIP 1.6.1",
+                                    "url": "https://thunderstore.io/package/download/miru_y/EnemyReport/1.6.1/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "Thunderstore 원본 아이콘",
-                                    "url": "https://gcdn.thunderstore.io/live/repository/icons/miru_y-EnemyReport-1.4.2.png",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://ccdn.thunderstore.io/live/repository/icons/miru_y-EnemyReport-1.6.1.png",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "버전별 변경 기록",
+                                    "url": "https://thunderstore.io/c/repo/p/miru_y/EnemyReport/changelog/",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         },
@@ -2433,7 +2814,7 @@
                             "name": "MapVote",
                             "nameKr": "맵 투표",
                             "image": "./REPO/mods/map-vote.png",
-                            "imageSource": "https://gcdn.thunderstore.io/live/repository/icons/Patrick-MapVote-1.1.2.png",
+                            "imageSource": "https://ccdn.thunderstore.io/live/repository/icons/Patrick-MapVote-1.1.2.png",
                             "packageName": "Patrick-MapVote",
                             "aliases": [
                                 "Patrick-MapVote",
@@ -2442,8 +2823,8 @@
                             "version": "1.1.2",
                             "updatedAt": "2026-05-10",
                             "categories": [
-                                "Multiplayer",
-                                "QoL"
+                                "Misc",
+                                "Levels"
                             ],
                             "scope": "파티 전체 권장",
                             "dependencies": [
@@ -2451,11 +2832,11 @@
                                 "nickklmao-MenuLib-2.5.3",
                                 "Zehs-REPOLib-4.0.1"
                             ],
-                            "compatibility": "v0.4.0 이후 게시; v0.4.4 직접 명시 없음",
+                            "compatibility": "선스톤 업데이트 이전 배포본입니다. 새 맵의 투표 지원은 미확인입니다.",
                             "downloadStats": {
-                                "latestVersion": 142143,
+                                "latestVersion": 216703,
                                 "totalDisplay": "약 140만",
-                                "checkedAt": "2026-08-11 14:45 KST",
+                                "checkedAt": "2026-12-13",
                                 "meaning": "인기 신호이며 활성 사용자 수가 아닙니다."
                             },
                             "description": "다음 레벨의 맵을 파티 투표로 선택하게 합니다.",
@@ -2475,7 +2856,7 @@
                                 },
                                 {
                                     "label": "분류",
-                                    "value": "Multiplayer · QoL"
+                                    "value": "Misc · Levels"
                                 },
                                 {
                                     "label": "설치 범위",
@@ -2486,15 +2867,15 @@
                                     "value": "BepInEx-BepInExPack-5.4.2305, nickklmao-MenuLib-2.5.3, Zehs-REPOLib-4.0.1"
                                 },
                                 {
-                                    "label": "v0.4.4 근거",
-                                    "value": "v0.4.0 이후 게시; v0.4.4 직접 명시 없음"
+                                    "label": "호환성",
+                                    "value": "선스톤 업데이트 이전 배포본입니다. 새 맵의 투표 지원은 미확인입니다."
                                 },
                                 {
                                     "label": "최신 버전 다운로드",
-                                    "value": "142,143"
+                                    "value": "216,703"
                                 },
                                 {
-                                    "label": "누적 신호",
+                                    "label": "누적 다운로드",
                                     "value": "약 140만"
                                 },
                                 {
@@ -2506,17 +2887,22 @@
                                 {
                                     "label": "Thunderstore — MapVote",
                                     "url": "https://thunderstore.io/c/repo/p/Patrick/MapVote/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "수동 설치 ZIP 1.1.2",
                                     "url": "https://thunderstore.io/package/download/Patrick/MapVote/1.1.2/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "Thunderstore 원본 아이콘",
-                                    "url": "https://gcdn.thunderstore.io/live/repository/icons/Patrick-MapVote-1.1.2.png",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://ccdn.thunderstore.io/live/repository/icons/Patrick-MapVote-1.1.2.png",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "버전별 변경 기록",
+                                    "url": "https://thunderstore.io/c/repo/p/Patrick/MapVote/changelog/",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         }
@@ -2533,32 +2919,39 @@
                             "name": "MoreHead",
                             "nameKr": "추가 머리 꾸미기",
                             "image": "./REPO/mods/more-head.png",
-                            "imageSource": "https://gcdn.thunderstore.io/live/repository/icons/YMC_MHZ-MoreHead-1.4.5.png",
+                            "imageSource": "https://ccdn.thunderstore.io/live/repository/icons/YMC_MHZ-MoreHead-1.4.6.png",
                             "packageName": "YMC_MHZ-MoreHead",
                             "aliases": [
                                 "YMC_MHZ-MoreHead",
                                 "YMC_MHZ MoreHead"
                             ],
-                            "version": "1.4.5",
-                            "updatedAt": "2026-05-08",
+                            "version": "1.4.6",
+                            "updatedAt": "2026-11-03",
                             "categories": [
-                                "Cosmetics"
+                                "Mods",
+                                "Tools",
+                                "Libraries",
+                                "Misc",
+                                "Client-side",
+                                "Server-side",
+                                "Cosmetics",
+                                "AI Generated"
                             ],
                             "scope": "외형 공유 시 파티 전체 권장",
                             "dependencies": [
-                                "nickklmao-MenuLib-2.5.2"
+                                "REPOModding-MenuLib-2.6.0"
                             ],
-                            "compatibility": "v0.4 캐릭터 리그 수정 명시; v0.4.4 직접 명시 없음",
+                            "compatibility": "v1.4.6에서 게임 업데이트 후 메뉴 스크롤과 슬라이더 오류를 수정했습니다.",
                             "downloadStats": {
-                                "latestVersion": 450440,
-                                "totalDisplay": "약 1,100만",
-                                "checkedAt": "2026-08-11 14:45 KST",
+                                "latestVersion": 115196,
+                                "totalDisplay": "약 1,090만",
+                                "checkedAt": "2026-12-13",
                                 "meaning": "인기 신호이며 활성 사용자 수가 아닙니다."
                             },
                             "description": "세미봇 머리·장식 선택지를 크게 늘리는 인기 외형 모드입니다.",
                             "usage": "다른 플레이어에게 동일하게 보이길 원하면 파티의 모드팩 버전을 맞추세요.",
                             "installLink": "https://thunderstore.io/c/repo/p/YMC_MHZ/MoreHead/",
-                            "manualDownloadLink": "https://thunderstore.io/package/download/YMC_MHZ/MoreHead/1.4.5/",
+                            "manualDownloadLink": "https://thunderstore.io/package/download/YMC_MHZ/MoreHead/1.4.6/",
                             "attribution": "Thunderstore package/icon: YMC_MHZ/MoreHead.",
                             "caution": "deprecated인 CustomColors와 리그를 바꾸는 다른 모드가 겹치면 표시 오류를 확인하세요.",
                             "stats": [
@@ -2568,11 +2961,11 @@
                                 },
                                 {
                                     "label": "버전 / 갱신",
-                                    "value": "1.4.5 / 2026-05-08"
+                                    "value": "1.4.6 / 2026-11-03"
                                 },
                                 {
                                     "label": "분류",
-                                    "value": "Cosmetics"
+                                    "value": "Mods · Tools · Libraries · Misc · Client-side · Server-side · Cosmetics · AI Generated"
                                 },
                                 {
                                     "label": "설치 범위",
@@ -2580,19 +2973,19 @@
                                 },
                                 {
                                     "label": "의존성",
-                                    "value": "nickklmao-MenuLib-2.5.2"
+                                    "value": "REPOModding-MenuLib-2.6.0"
                                 },
                                 {
-                                    "label": "v0.4.4 근거",
-                                    "value": "v0.4 캐릭터 리그 수정 명시; v0.4.4 직접 명시 없음"
+                                    "label": "호환성",
+                                    "value": "v1.4.6에서 게임 업데이트 후 메뉴 스크롤과 슬라이더 오류를 수정했습니다."
                                 },
                                 {
                                     "label": "최신 버전 다운로드",
-                                    "value": "450,440"
+                                    "value": "115,196"
                                 },
                                 {
-                                    "label": "누적 신호",
-                                    "value": "약 1,100만"
+                                    "label": "누적 다운로드",
+                                    "value": "약 1,090만"
                                 },
                                 {
                                     "label": "저작자",
@@ -2603,17 +2996,22 @@
                                 {
                                     "label": "Thunderstore — MoreHead",
                                     "url": "https://thunderstore.io/c/repo/p/YMC_MHZ/MoreHead/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
-                                    "label": "수동 설치 ZIP 1.4.5",
-                                    "url": "https://thunderstore.io/package/download/YMC_MHZ/MoreHead/1.4.5/",
-                                    "checkedAt": "2026-08-11"
+                                    "label": "수동 설치 ZIP 1.4.6",
+                                    "url": "https://thunderstore.io/package/download/YMC_MHZ/MoreHead/1.4.6/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "Thunderstore 원본 아이콘",
-                                    "url": "https://gcdn.thunderstore.io/live/repository/icons/YMC_MHZ-MoreHead-1.4.5.png",
-                                    "checkedAt": "2026-08-11"
+                                    "url": "https://ccdn.thunderstore.io/live/repository/icons/YMC_MHZ-MoreHead-1.4.6.png",
+                                    "checkedAt": "2026-12-13"
+                                },
+                                {
+                                    "label": "버전별 변경 기록",
+                                    "url": "https://thunderstore.io/c/repo/p/YMC_MHZ/MoreHead/changelog/",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         },
@@ -2628,28 +3026,30 @@
                                 "Vippy-REPOFidelity",
                                 "Vippy REPOFidelity"
                             ],
-                            "version": "1.7.7",
-                            "updatedAt": "2026-06-15",
+                            "version": "1.8.2",
+                            "updatedAt": "2026-10-31",
                             "categories": [
-                                "Client-side",
-                                "Graphics"
+                                "Mods",
+                                "Tools",
+                                "Misc",
+                                "Client-side"
                             ],
                             "scope": "클라이언트",
                             "dependencies": [
                                 "BepInEx-BepInExPack-5.4.2305",
-                                "nickklmao-MenuLib-2.5.4"
+                                "REPOModding-MenuLib-2.6.0"
                             ],
-                            "compatibility": "v0.4 대상 재설계; v0.4.4 직접 명시 없음",
+                            "compatibility": "v1.8.2에서 그래픽 메뉴와 화면 설정 오류를 수정했습니다. 게임 v0.5.4 지원은 미확인입니다.",
                             "downloadStats": {
-                                "latestVersion": 29666,
-                                "totalDisplay": "약 9.5만",
-                                "checkedAt": "2026-08-11 14:45 KST",
+                                "latestVersion": 26874,
+                                "totalDisplay": "약 16.69만",
+                                "checkedAt": "2026-12-13",
                                 "meaning": "인기 신호이며 활성 사용자 수가 아닙니다."
                             },
                             "description": "해상도·렌더링·후처리 등 기본 메뉴보다 세밀한 그래픽 옵션을 제공합니다.",
-                            "usage": "옵션을 한 번에 하나씩 바꾸며 프레임과 가독성을 비교하세요.",
+                            "usage": "선스톤 밸리 리조트에서 프레임이 떨어지면 게임 기본 설정의 사물 그림자 품질을 먼저 낮춰 보세요. 추가 조정이 필요할 때 모드를 사용하세요.",
                             "installLink": "https://thunderstore.io/c/repo/p/Vippy/REPOFidelity/",
-                            "manualDownloadLink": "https://thunderstore.io/package/download/Vippy/REPOFidelity/1.7.7/",
+                            "manualDownloadLink": "https://thunderstore.io/package/download/Vippy/REPOFidelity/1.8.2/",
                             "attribution": "Thunderstore package/icon: Vippy/REPOFidelity.",
                             "caution": "REPO_HD 제거를 안내하며 BetterView 등과 겹칠 수 있습니다. RepoXR 조합은 패키지 지침을 확인하세요.",
                             "stats": [
@@ -2659,11 +3059,11 @@
                                 },
                                 {
                                     "label": "버전 / 갱신",
-                                    "value": "1.7.7 / 2026-06-15"
+                                    "value": "1.8.2 / 2026-10-31"
                                 },
                                 {
                                     "label": "분류",
-                                    "value": "Client-side · Graphics"
+                                    "value": "Mods · Tools · Misc · Client-side"
                                 },
                                 {
                                     "label": "설치 범위",
@@ -2671,19 +3071,19 @@
                                 },
                                 {
                                     "label": "의존성",
-                                    "value": "BepInEx-BepInExPack-5.4.2305, nickklmao-MenuLib-2.5.4"
+                                    "value": "BepInEx-BepInExPack-5.4.2305, REPOModding-MenuLib-2.6.0"
                                 },
                                 {
-                                    "label": "v0.4.4 근거",
-                                    "value": "v0.4 대상 재설계; v0.4.4 직접 명시 없음"
+                                    "label": "호환성",
+                                    "value": "v1.8.2에서 그래픽 메뉴와 화면 설정 오류를 수정했습니다. 게임 v0.5.4 지원은 미확인입니다."
                                 },
                                 {
                                     "label": "최신 버전 다운로드",
-                                    "value": "29,666"
+                                    "value": "26,874"
                                 },
                                 {
-                                    "label": "누적 신호",
-                                    "value": "약 9.5만"
+                                    "label": "누적 다운로드",
+                                    "value": "약 16.69만"
                                 },
                                 {
                                     "label": "저작자",
@@ -2694,17 +3094,519 @@
                                 {
                                     "label": "Thunderstore — REPOFidelity",
                                     "url": "https://thunderstore.io/c/repo/p/Vippy/REPOFidelity/",
-                                    "checkedAt": "2026-08-11"
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
-                                    "label": "수동 설치 ZIP 1.7.7",
-                                    "url": "https://thunderstore.io/package/download/Vippy/REPOFidelity/1.7.7/",
-                                    "checkedAt": "2026-08-11"
+                                    "label": "수동 설치 ZIP 1.8.2",
+                                    "url": "https://thunderstore.io/package/download/Vippy/REPOFidelity/1.8.2/",
+                                    "checkedAt": "2026-12-13"
                                 },
                                 {
                                     "label": "Thunderstore 원본 아이콘",
                                     "url": "https://gcdn.thunderstore.io/live/repository/icons/Vippy-REPOFidelity-1.7.7.png",
                                     "checkedAt": "2026-08-11"
+                                },
+                                {
+                                    "label": "버전별 변경 기록",
+                                    "url": "https://thunderstore.io/c/repo/p/Vippy/REPOFidelity/changelog/",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "valuables",
+            "label": "귀중품",
+            "title": "맵별 귀중품 도감",
+            "display": "media",
+            "aliases": [
+                "레벨",
+                "맵",
+                "운반",
+                "귀중품 도감"
+            ],
+            "description": "탐사 지역 5곳에서 만나는 대표 귀중품 15종입니다. 가격은 손상 전 기준이며 추출할 때는 게임에 표시되는 현재 금액을 확인하세요.",
+            "research": {
+                "gameVersion": "v0.5.4",
+                "verifiedAt": "2026-12-13",
+                "method": "지역과 변경 내역은 공식 공지를 확인했습니다. 기존 4개 지역의 가격과 질량은 선스톤 업데이트 전 커뮤니티 표에서 발췌한 참고값입니다. 한글 이름은 검색을 위한 설명용 번역입니다.",
+                "notes": [
+                    "질량은 게임 내 상대 수치입니다. 실제 무게 단위나 필요 인원수가 아닙니다.",
+                    "선스톤 밸리 리조트 3종은 공식 공지에서 확인한 가격 변동 방향만 표시합니다.",
+                    "방 구성과 운반 거리는 판마다 달라집니다."
+                ],
+                "sources": [
+                    {
+                        "label": "semiwork · 선스톤 업데이트",
+                        "url": "https://steamcommunity.com/games/3241660/announcements/detail/672883630592236354",
+                        "type": "official"
+                    },
+                    {
+                        "label": "semiwork · 선스톤 귀중품 가격 조정",
+                        "url": "https://steamcommunity.com/games/3241660/announcements/detail/705536726029829000",
+                        "type": "official"
+                    },
+                    {
+                        "label": "semiwork · 인류 예술 박물관과 그리핀 수정",
+                        "url": "https://steamcommunity.com/games/3241660/announcements/detail/672886805331181607",
+                        "type": "official"
+                    },
+                    {
+                        "label": "Repo Wiki · 물건별 가격, 크기 및 질량",
+                        "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                        "type": "maintained-wiki"
+                    },
+                    {
+                        "label": "JustGameGuides · 기존 4개 지역의 특징",
+                        "url": "https://justgameguides.com/game/repo/levels",
+                        "type": "community"
+                    }
+                ]
+            },
+            "groups": [
+                {
+                    "id": "sunstone-valley-resort",
+                    "label": "Sunstone Valley Resort",
+                    "title": "선스톤 밸리 리조트",
+                    "description": "광차가 지나가는 선로와 부서지는 바닥을 먼저 확인하세요. v0.5.2에서 조정된 세 물건은 이전 가격표와 다릅니다.",
+                    "entries": [
+                        {
+                            "id": "rocking-chair",
+                            "name": "Rocking Chair",
+                            "nameKr": "흔들의자",
+                            "aliases": [
+                                "선스톤 밸리 리조트",
+                                "Sunstone Valley Resort"
+                            ],
+                            "description": "의자 등받이가 문틀에 걸리지 않도록 좁은 길에 들어서기 전에 방향을 맞추세요.",
+                            "stats": [
+                                {
+                                    "label": "v0.5.2",
+                                    "value": "가격 상향"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "semiwork · 가격 조정",
+                                    "url": "https://steamcommunity.com/games/3241660/announcements/detail/705536726029829000",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "lunch-box",
+                            "name": "Lunch Box",
+                            "nameKr": "도시락",
+                            "aliases": [
+                                "선스톤 밸리 리조트",
+                                "Sunstone Valley Resort"
+                            ],
+                            "description": "예전에 기억한 가격으로 합계를 계산하면 목표에 못 미칠 수 있습니다. 추출 지점에서 남은 금액을 다시 보세요.",
+                            "stats": [
+                                {
+                                    "label": "v0.5.2",
+                                    "value": "가격 하향"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "semiwork · 가격 조정",
+                                    "url": "https://steamcommunity.com/games/3241660/announcements/detail/705536726029829000",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "fluffy-buddy",
+                            "name": "Fluffy Buddy",
+                            "nameKr": "푹신한 친구",
+                            "aliases": [
+                                "선스톤 밸리 리조트",
+                                "Sunstone Valley Resort"
+                            ],
+                            "description": "같은 길목에서 여러 짐을 발견했다면 현재 표시되는 값과 남은 카트 공간을 비교해 보세요.",
+                            "stats": [
+                                {
+                                    "label": "v0.5.2",
+                                    "value": "가격 상향"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "semiwork · 가격 조정",
+                                    "url": "https://steamcommunity.com/games/3241660/announcements/detail/705536726029829000",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "headman-manor",
+                    "label": "Headman Manor",
+                    "title": "헤드맨 저택",
+                    "description": "좁은 복도와 층 사이를 드나드는 구간이 많습니다. 계단을 지나야 하는 큰 짐은 먼저 돌아올 길부터 확인하세요.",
+                    "entries": [
+                        {
+                            "id": "music-box",
+                            "name": "Music Box",
+                            "nameKr": "오르골",
+                            "aliases": [
+                                "헤드맨 저택",
+                                "Headman Manor"
+                            ],
+                            "description": "작고 값이 높은 편입니다. 카트 모서리에 걸쳐 두지 말고 다른 짐이 밀려와도 떨어지지 않는 곳에 놓으세요.",
+                            "priceRange": "$3,500~$4,500",
+                            "stats": [
+                                {
+                                    "label": "질량",
+                                    "value": "1"
+                                },
+                                {
+                                    "label": "크기",
+                                    "value": "소형"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "Repo Wiki · 선스톤 이전 참고값",
+                                    "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "radio",
+                            "name": "Radio",
+                            "nameKr": "라디오",
+                            "aliases": [
+                                "헤드맨 저택",
+                                "Headman Manor"
+                            ],
+                            "description": "같은 공간에서 오르골도 찾았다면 더 작고 가벼운 오르골부터 챙겨 보세요.",
+                            "priceRange": "$2,000~$3,000",
+                            "stats": [
+                                {
+                                    "label": "질량",
+                                    "value": "3"
+                                },
+                                {
+                                    "label": "크기",
+                                    "value": "중형"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "Repo Wiki · 선스톤 이전 참고값",
+                                    "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "piano",
+                            "name": "Piano",
+                            "nameKr": "피아노",
+                            "aliases": [
+                                "헤드맨 저택",
+                                "Headman Manor"
+                            ],
+                            "description": "양쪽을 잡기 전에 좁은 복도를 통과할 각도를 정하세요. 추출 지점을 넓게 차지하니 작은 짐과 순서를 나눠 옮기세요.",
+                            "priceRange": "$30,000~$45,000",
+                            "stats": [
+                                {
+                                    "label": "질량",
+                                    "value": "8"
+                                },
+                                {
+                                    "label": "크기",
+                                    "value": "넓은 물건"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "Repo Wiki · 선스톤 이전 참고값",
+                                    "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "mcjannek-station",
+                    "label": "McJannek Station",
+                    "title": "맥재넥 기지",
+                    "description": "극지 연구소의 실험실과 보관실을 탐색하세요. 무거운 짐은 돌아올 문을 미리 열고 함께 옮기세요.",
+                    "entries": [
+                        {
+                            "id": "calculator",
+                            "name": "Calculator",
+                            "nameKr": "계산기",
+                            "aliases": [
+                                "맥재넥 기지",
+                                "McJannek Station"
+                            ],
+                            "description": "할당량이 조금 모자랄 때 가까운 방에서 작은 짐을 찾아보세요. 먼 곳까지 큰 물건을 찾으러 갈 필요가 줄어듭니다.",
+                            "priceRange": "$850~$1,100",
+                            "stats": [
+                                {
+                                    "label": "질량",
+                                    "value": "1"
+                                },
+                                {
+                                    "label": "크기",
+                                    "value": "소형"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "Repo Wiki · 선스톤 이전 참고값",
+                                    "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "3d-printer",
+                            "name": "3D Printer",
+                            "nameKr": "3D 프린터",
+                            "aliases": [
+                                "맥재넥 기지",
+                                "McJannek Station"
+                            ],
+                            "description": "가격과 크기를 함께 보면 한 번에 모을 금액을 가늠하기 좋습니다. 먼저 카트 바닥의 공간을 비워 두세요.",
+                            "priceRange": "$5,500~$7,500",
+                            "stats": [
+                                {
+                                    "label": "질량",
+                                    "value": "3"
+                                },
+                                {
+                                    "label": "크기",
+                                    "value": "중형"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "Repo Wiki · 선스톤 이전 참고값",
+                                    "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "heavy-water",
+                            "name": "Heavy Water",
+                            "nameKr": "중수",
+                            "aliases": [
+                                "맥재넥 기지",
+                                "McJannek Station"
+                            ],
+                            "description": "세운 상태로 문 위에 걸린다면 한쪽부터 천천히 기울이세요. 긴 물건이 바닥에 세게 떨어지지 않도록 반대쪽도 받치세요.",
+                            "priceRange": "$30,000~$45,000",
+                            "stats": [
+                                {
+                                    "label": "질량",
+                                    "value": "8"
+                                },
+                                {
+                                    "label": "크기",
+                                    "value": "긴 물건"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "Repo Wiki · 선스톤 이전 참고값",
+                                    "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "museum-of-human-art",
+                    "label": "Museum of Human Art",
+                    "title": "인류 예술 박물관",
+                    "description": "v0.5.4에 새 방이 추가됐습니다. 큰 전시품 뒤나 옆에 놓인 작은 짐도 확인하세요.",
+                    "entries": [
+                        {
+                            "id": "gumball-machine",
+                            "name": "Gumball Machine",
+                            "nameKr": "껌 자판기",
+                            "aliases": [
+                                "인류 예술 박물관",
+                                "Museum of Human Art"
+                            ],
+                            "description": "카트 공간이 한정돼 있다면 같은 예상 가격대의 큼직한 전시품보다 먼저 실어 보세요.",
+                            "priceRange": "$5,500~$7,500",
+                            "stats": [
+                                {
+                                    "label": "질량",
+                                    "value": "2"
+                                },
+                                {
+                                    "label": "크기",
+                                    "value": "중형"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "Repo Wiki · 선스톤 이전 참고값",
+                                    "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "gem-burger",
+                            "name": "Gem Burger",
+                            "nameKr": "보석 버거",
+                            "aliases": [
+                                "인류 예술 박물관",
+                                "Museum of Human Art"
+                            ],
+                            "description": "다른 짐과 겹쳐 놓지 않도록 자리를 만드세요. 수직으로 쌓아 올리면 출발할 때 위쪽 짐이 밀릴 수 있습니다.",
+                            "priceRange": "$5,500~$7,500",
+                            "stats": [
+                                {
+                                    "label": "질량",
+                                    "value": "3.5"
+                                },
+                                {
+                                    "label": "크기",
+                                    "value": "대형"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "Repo Wiki · 선스톤 이전 참고값",
+                                    "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "horse",
+                            "name": "Horse",
+                            "nameKr": "말 조각상",
+                            "aliases": [
+                                "인류 예술 박물관",
+                                "Museum of Human Art"
+                            ],
+                            "description": "몸통의 긴 방향을 통로와 맞춘 다음 움직이세요. 모퉁이에서 한 사람은 앞쪽의 여유 공간을 확인하세요.",
+                            "priceRange": "$30,000~$45,000",
+                            "stats": [
+                                {
+                                    "label": "질량",
+                                    "value": "8"
+                                },
+                                {
+                                    "label": "크기",
+                                    "value": "넓은 물건"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "Repo Wiki · 선스톤 이전 참고값",
+                                    "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "id": "swiftbroom-academy",
+                    "label": "Swiftbroom Academy",
+                    "title": "스위프트브룸 마법학교",
+                    "description": "강의실과 기숙사 아래로 이어지는 통로에서 방향을 잃기 쉽습니다. 물건을 내려놓는 장소와 카트 위치를 맞춰 두세요.",
+                    "entries": [
+                        {
+                            "id": "crystal",
+                            "name": "Crystal",
+                            "nameKr": "수정",
+                            "aliases": [
+                                "스위프트브룸 마법학교",
+                                "Swiftbroom Academy"
+                            ],
+                            "description": "상점에서 사는 충전용 에너지 수정과 구분하세요. 여기서 찾은 귀중품은 추출 지점으로 옮깁니다.",
+                            "priceRange": "$2,000~$3,000",
+                            "stats": [
+                                {
+                                    "label": "질량",
+                                    "value": "0.5"
+                                },
+                                {
+                                    "label": "크기",
+                                    "value": "중형"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "Repo Wiki · 선스톤 이전 참고값",
+                                    "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "time-glass",
+                            "name": "Time Glass",
+                            "nameKr": "모래시계",
+                            "aliases": [
+                                "스위프트브룸 마법학교",
+                                "Swiftbroom Academy"
+                            ],
+                            "description": "무게 부담이 작아 혼자 운반할 때 먼저 살펴보기 좋습니다. 카트에 자리가 없으면 추출 지점까지의 거리를 확인하세요.",
+                            "priceRange": "$5,500~$7,500",
+                            "stats": [
+                                {
+                                    "label": "질량",
+                                    "value": "1"
+                                },
+                                {
+                                    "label": "크기",
+                                    "value": "중형"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "Repo Wiki · 선스톤 이전 참고값",
+                                    "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                                    "checkedAt": "2026-12-13"
+                                }
+                            ]
+                        },
+                        {
+                            "id": "griffin-statue",
+                            "name": "Griffin Statue",
+                            "nameKr": "그리핀 조각상",
+                            "aliases": [
+                                "스위프트브룸 마법학교",
+                                "Swiftbroom Academy"
+                            ],
+                            "description": "좁은 길로 밀어 넣기 전에 통로 폭을 확인하세요. v0.5.4에서 바닥이 평평하지 않던 문제가 수정됐습니다.",
+                            "priceRange": "$30,000~$45,000",
+                            "stats": [
+                                {
+                                    "label": "질량",
+                                    "value": "8"
+                                },
+                                {
+                                    "label": "크기",
+                                    "value": "넓은 물건"
+                                }
+                            ],
+                            "sources": [
+                                {
+                                    "label": "Repo Wiki · 선스톤 이전 참고값",
+                                    "url": "https://repo-2025horror.fandom.com/wiki/Valuables",
+                                    "checkedAt": "2026-12-13"
                                 }
                             ]
                         }
@@ -2713,7 +3615,7 @@
             ]
         }
     ],
-    "profileImage": "./REPO/repo_profile.jpg",
+    "profileImage": "./REPO/steam-header.jpg",
     "install": [
         {
             "id": "game",
@@ -2724,8 +3626,8 @@
                     "title": "기본 설치 절차",
                     "items": [
                         "Steam에서 REPO를 구매하거나 라이브러리에 추가합니다.",
-                        "설치 뒤 한 번 실행해서 기본 설정과 입력 장치가 정상인지 확인합니다.",
-                        "팀 플레이 전에는 음성 채팅과 키 바인드를 점검해 두면 초반 적응이 훨씬 편합니다."
+                        "기본 게임에서 한국어를 선택한 뒤 키보드나 게임패드, 음성 채팅 설정을 확인합니다.",
+                        "선스톤 밸리 리조트에서 화면이 끊기면 그래픽 설정의 사물 그림자 품질(Object Shadow Quality)을 낮춰 보세요."
                     ]
                 },
                 {
@@ -2754,9 +3656,9 @@
                 {
                     "title": "초반 추천 팁",
                     "items": [
-                        "무리하게 깊이 들어가기보다 살아서 여러 번 왕복하는 편이 총 수익이 안정적입니다.",
+                        "남아 있는 귀중품을 모두 모아도 할당량에 못 미치면 근처에 작은 귀중품이 새로 생깁니다. 동선을 짧게 잡아 주변을 다시 탐색하세요.",
                         "Tier 3 몬스터를 확인했다면 즉시 콜을 공유하고 우회 동선을 우선 확보하세요.",
-                        "비싼 장비보다 팀 전체가 같은 흐름으로 움직이는 것이 초반 성과에 더 큰 영향을 줍니다."
+                        "사망 뒤에도 자신의 머리를 조종하는 동안 귀중품을 발견할 수 있습니다."
                     ]
                 }
             ]
@@ -2766,31 +3668,21 @@
     </script>
     <div class="page-shell">
         <main class="game-page" id="game-main">
-            <header class="game-page-header">
-                <div>
-                    <p class="panel-label">GAME PAGE</p>
-                    <h1 class="game-page-title">R.E.P.O.</h1>
-                </div>
-                <nav class="placeholder-nav" aria-label="가이드 이동">
-                    <a href="../index.html">홈</a>
-                    <a href="../index.html#game">가이드 목록</a>
-                </nav>
-            </header>
-
-            <section class="game-hero pixel-box">
+            <section class="game-hero">
                 <div class="game-hero-media">
-                    <img id="game-hero-image" src="./REPO/repo_profile.jpg" alt="R.E.P.O. 대표 이미지" width="220" height="220" decoding="async">
+                    <img id="game-hero-image" src="./REPO/steam-header.jpg" alt="R.E.P.O. 대표 이미지" width="460" height="215" decoding="async">
                 </div>
                 <div class="game-hero-copy">
+                    <h1 class="game-page-title">R.E.P.O.</h1>
                     <p class="panel-label" id="game-panel-label">REPO</p>
                     <h2 class="game-section-title" id="game-genre">게임 정보를 불러오는 중</h2>
-                    <p class="game-meta" id="game-summary">JSON 데이터를 기반으로 REPO 공략 페이지를 구성합니다.</p>
-                    <div class="game-hero-details pixel-box">
-                        <p class="panel-label">CORE POINTS</p>
+                    <p class="game-meta" id="game-summary"></p>
+                    <details class="game-hero-details">
+                        <summary>선스톤 맵과 상점 이용 팁</summary>
                         <ul class="game-detail-list" id="game-detail-list">
                             <li>핵심 정보를 불러오는 중입니다.</li>
                         </ul>
-                    </div>
+                    </details>
                 </div>
             </section>
 

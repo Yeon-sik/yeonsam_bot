@@ -1,45 +1,52 @@
 @font-face {
-    font-family: "DungGeunMo";
-    src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2107@1.1/DungGeunMo.woff") format("woff");
-    font-weight: normal;
-    font-style: normal;
+    font-family: "Galmuri11";
+    src: url("./fonts/Galmuri11-Bold.woff2") format("woff2");
+    font-weight: 700;
     font-display: swap;
 }
 
 :root {
-    --black: #000000;
-    --pink: #ff00ff;
-    --pink-soft: rgba(255, 0, 255, 0.12);
-    --pink-line: rgba(255, 0, 255, 0.36);
-    --pink-strong: rgba(255, 0, 255, 0.92);
-    --pink-muted: rgba(255, 0, 255, 0.88);
-    --text: #fff8ff;
-    --text-muted: #e7cce7;
-    --max-width: 1440px;
-    --pixel: 4px;
+    --black: #10101c;
+    --surface: #1b1b2e;
+    --line: #35354c;
+    --pink: #ff79be;
+    --pink-line: #49405d;
+    --aqua: #8de9ef;
+    --pink-strong: #f5effb;
+    --pink-muted: #c8c3da;
+    --text: #fbf8ff;
+    --text-muted: #bebed5;
+    --max-width: 1160px;
+    --gutter: clamp(16px, 4vw, 32px);
+    --display: "Galmuri11", "Malgun Gothic", sans-serif;
+    --body: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 84px;
+    scrollbar-color: #756683 var(--black);
 }
 
 body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--black);
-    background-image:
-        linear-gradient(90deg, var(--pink-soft) 1px, transparent 1px),
-        linear-gradient(var(--pink-soft) 1px, transparent 1px);
-    background-size: 40px 40px;
+    background: var(--black);
     color: var(--text);
-    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font: 1rem/1.7 var(--body);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-underline-offset: 0.25em;
+    caret-color: var(--pink);
+    font-variant-numeric: tabular-nums;
 }
+
+::selection { background: #953767; color: white; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.4; }
 
 .skip-link {
     position: fixed;
@@ -47,7 +54,7 @@ body {
     left: 12px;
     z-index: 100;
     padding: 10px 14px;
-    border: 2px solid var(--pink);
+    border: 1px solid var(--pink-line);
     background: var(--black);
     color: var(--text);
     transform: translateY(-160%);
@@ -74,1398 +81,269 @@ a {
     text-decoration: none;
 }
 
-button,
-input {
-    border-radius: 0;
-    font: inherit;
-}
+button, input { font: inherit; }
 
-button,
-a,
-input {
-    outline-color: var(--pink);
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible {
-    outline: 3px solid var(--text);
+:focus-visible {
+    outline: 3px solid #86efff;
     outline-offset: 4px;
 }
 
 code {
     color: var(--pink);
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
+    font-family: var(--body);
+    font-weight: 700;
 }
 
-.site-shell,
-.page-shell {
-    width: min(100%, var(--max-width));
-    min-height: 100vh;
-    margin: 0 auto;
-    background: rgba(0, 0, 0, 0.94);
-    border-left: 2px solid var(--pink);
-    border-right: 2px solid var(--pink);
+
+svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+a, button { transition: color .16s, border-color .16s, background-color .16s; }
+button { color: inherit; cursor: pointer; }
+input::placeholder { color: var(--text-muted); opacity: 1; }
+
+.home-width, .game-page, .site-footer__inner {
+    width: min(var(--max-width), 100% - 2 * var(--gutter));
+    margin-inline: auto;
+}
+
+.site-header {
+    position: relative;
+    z-index: 10;
+    background: var(--black);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header .home-width, .brand, .top-nav, .lookup-input, .command-search {
+    display: flex;
+    align-items: center;
+}
+
+.site-header .home-width { min-height: 72px; gap: clamp(24px, 4vw, 64px); }
+.brand { gap: 12px; color: var(--text); font: 700 1.35rem var(--display); }
+.brand img { border-radius: 50%; }
+.top-nav { gap: clamp(20px, 2.8vw, 40px); }
+.top-nav a { padding-block: 12px; font-size: .94rem; color: var(--text-muted); font-weight: 700; }
+.top-nav a:hover, .top-nav [aria-current], .brand:hover { color: var(--pink); }
+.nav-toggle { display: none; }
+
+#guide-lookup { position: relative; margin-left: auto; width: clamp(200px, 22vw, 280px); }
+.lookup-input, .command-search {
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--pink-line);
+    padding-inline: 14px;
+    border-radius: 8px;
+    color: var(--text-muted);
+}
+
+.lookup-input:hover, .command-search:hover { border-color: #81799d; }
+.lookup-input:focus-within, .command-search:focus-within { outline: 2px solid var(--pink); }
+.lookup-input input, .command-search input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0;
+    outline: 0;
+    border: 0;
+    color: var(--text);
+    background: transparent;
+}
+
+.lookup-input kbd {
+    border: 1px solid #605875;
+    padding: 0 6px;
+    border-radius: 4px;
+    font: 700 .85rem/1.5 var(--body);
+}
+
+.lookup-input:focus-within kbd { display: none; }
+.lookup-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(420px, 90vw);
+    padding: 12px;
+    border: 1px solid var(--pink-line);
+    border-radius: 10px;
+    background: var(--surface);
+    box-shadow: 0 12px 32px #05051366;
+}
+
+.lookup-panel p { margin: 0; padding: 4px 8px 8px; font-size: .9rem; color: var(--text-muted); }
+#lookup-results { max-height: min(50dvh, 396px); overflow-y: auto; overscroll-behavior: contain; }
+#lookup-results a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: center;
+    column-gap: 12px;
+    min-height: 56px;
+    padding: 8px;
+    border-radius: 6px;
+    color: var(--text);
+    line-height: 1.5;
+    outline-offset: -3px;
+}
+
+#lookup-results img, #lookup-results svg { grid-row: 1 / 3; object-fit: contain; align-self: center; border-radius: 4px; }
+#lookup-results svg { margin: 0 12px; color: var(--text-muted); }
+#lookup-results strong, #lookup-results span { grid-column: 2; align-self: center; }
+#lookup-results strong:only-child, #lookup-results strong:last-child { grid-row: 1 / 3; }
+#lookup-results span { font-size: .84rem; color: var(--text-muted); }
+#lookup-results a:hover, #lookup-results a:focus { background: #302a45; color: var(--pink); }
+
+@media (max-width: 980px) {
+    .site-header .home-width { min-height: 62px; gap: 4px; flex-wrap: wrap; }
+    .brand { margin-right: auto; gap: 9px; font-size: 1.12rem; }
+    .brand img { width: 34px; height: 34px; }
+    .nav-toggle {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: none;
+        border: 0;
+        border-radius: 6px;
+    }
+    .nav-toggle svg { width: 23px; height: 23px; }
+    .nav-toggle[aria-expanded="true"] { color: var(--pink); background: var(--surface); }
+    .top-nav { gap: 12px; flex-wrap: wrap; }
+    .enhanced .top-nav, #guide-lookup {
+        display: none;
+        position: absolute;
+        inset: 100% 0 auto;
+        width: 100%;
+        padding: 10px var(--gutter) 16px;
+        background: var(--black);
+        border-bottom: 1px solid var(--line);
+    }
+    [aria-controls="main-menu"][aria-expanded="true"] ~ .top-nav,
+    [aria-controls="guide-lookup"][aria-expanded="true"] ~ #guide-lookup { display: grid; gap: 6px; }
+    .lookup-panel { position: static; width: 100%; box-shadow: none; }
+    .lookup-input kbd { display: none; }
+    #lookup-results { max-height: min(42dvh, 340px); }
 }
 
 .site-footer {
-    padding: 28px 24px 36px;
-    border-top: 4px solid var(--pink);
-    background:
-        linear-gradient(180deg, rgba(255, 0, 255, 0.08), rgba(0, 0, 0, 0.96) 26%),
-        rgba(0, 0, 0, 0.98);
+    border-top: 1px solid var(--line);
+    color: var(--text-muted);
+    padding: 24px 0;
+    font-size: 0.9rem;
 }
 
-.site-footer__inner {
-    width: min(100%, var(--max-width));
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    min-height: 96px;
-    padding: 24px 6px 0;
-}
-
-.site-footer__copy,
-.site-footer__eyebrow,
-.site-footer__copyright {
-    margin: 0;
-}
-
-.site-footer__copy {
-    display: grid;
-    gap: 8px;
-}
-
-.site-footer__eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--pink-muted);
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-}
-
-.site-footer__copyright {
-    font-size: 14px;
-    line-height: 1.6;
-    color: rgba(255, 255, 255, 0.92);
-}
-
-.site-footer__link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 128px;
-    min-height: 44px;
-    padding: 10px 18px;
-    border: 2px solid var(--pink);
-    background: rgba(255, 0, 255, 0.08);
-    box-shadow: var(--pixel) var(--pixel) 0 var(--pink-line);
-    color: var(--pink);
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-    text-transform: uppercase;
-    transition:
-        transform 0.12s ease,
-        box-shadow 0.12s ease,
-        background-color 0.12s ease,
-        color 0.12s ease;
-}
-
-.site-footer__link:hover,
-.site-footer__link:focus-visible {
-    transform: translate(var(--pixel), var(--pixel));
-    box-shadow: 0 0 0 var(--pink);
-}
-
-.site-footer__link:focus-visible {
-    outline: 2px solid var(--pink);
-    outline-offset: 3px;
-}
-
-.site-footer__links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 12px;
-}
-
-.site-footer__links .site-footer__link {
-    min-width: 0;
-}
-
+.site-footer__inner,
+.site-footer__links,
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 24px;
+    align-items: center;
+    gap: 8px 20px;
+}
+
+.site-footer__inner {
+    justify-content: space-between;
+}
+
+.site-footer__copyright { margin: 0; }
+.site-footer__eyebrow { display: none; }
+.site-footer__link {
+    color: inherit;
+    padding: 10px 0;
 }
 
 .action-button {
     display: inline-flex;
-    min-height: 44px;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--pink);
+    gap: 10px;
+    min-height: 44px;
     padding: 10px 16px;
-    background: rgba(255, 0, 255, 0.08);
-    box-shadow: var(--pixel) var(--pixel) 0 var(--pink-line);
-    color: var(--pink);
+    background: var(--surface);
+    border: 1px solid var(--pink-line);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.94rem;
     font-weight: 700;
+    line-height: 1.4;
     cursor: pointer;
-    transition:
-        transform 0.12s ease,
-        box-shadow 0.12s ease,
-        background-color 0.12s ease,
-        color 0.12s ease;
 }
+
+.action-button:hover { border-color: var(--pink); }
 
 .action-button-primary {
     background: var(--pink);
-    color: var(--black);
-}
-
-.action-button:hover,
-.action-button:focus-visible {
-    transform: translate(var(--pixel), var(--pixel));
-    box-shadow: 0 0 0 var(--pink);
-}
-
-.config-notice {
-    margin: 12px 0 0;
-    color: var(--pink-muted);
-    font-size: 0.86rem;
-}
-
-.policy-page {
-    width: min(900px, calc(100% - 32px));
-    margin: 0 auto;
-    padding: 48px 0;
-}
-
-.policy-card {
-    padding: clamp(24px, 5vw, 56px);
-}
-
-.policy-card h1 {
-    margin: 10px 0 24px;
-}
-
-.policy-card h2 {
-    margin: 30px 0 10px;
-    font-size: 1.1rem;
-}
-
-.service-status-box {
-    border: 2px solid var(--pink);
-    margin: 24px 0;
-    padding: 20px;
-}
-
-#service-status[data-state="online"] {
-    color: #57f287;
-}
-
-#service-status[data-state="offline"] {
-    color: #ed4245;
-}
-
-#service-status[data-state="unknown"] {
-    color: #fee75c;
-}
-
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    min-height: 76px;
-    padding: 0 28px;
-    border-bottom: 4px solid var(--pink);
-    background: rgba(0, 0, 0, 0.97);
-}
-
-.brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 22px;
-    font-weight: 400;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-    text-transform: uppercase;
-}
-
-.brand-mark {
-    position: relative;
-    width: 24px;
-    height: 24px;
-    border: 4px solid var(--pink);
-    display: inline-block;
-}
-
-.brand-mark::after {
-    content: "";
-    position: absolute;
-    right: -8px;
-    bottom: -8px;
-    width: 8px;
-    height: 8px;
-    background: var(--pink);
-}
-
-.top-nav,
-.placeholder-nav,
-.tab-list {
-    display: flex;
-    gap: 12px;
-}
-
-.top-nav a,
-.placeholder-nav a,
-.tab-button,
-.subtab-button {
-    min-height: 44px;
-    padding: 10px 14px;
-    border: 2px solid var(--pink);
-    background: rgba(0, 0, 0, 0.92);
-    color: var(--pink);
-    box-shadow: var(--pixel) var(--pixel) 0 var(--pink-line);
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-    cursor: pointer;
-    transition:
-        transform 0.12s ease,
-        box-shadow 0.12s ease,
-        background-color 0.12s ease,
-        color 0.12s ease,
-        border-color 0.12s ease;
-}
-
-.top-nav a:hover,
-.placeholder-nav a:hover,
-.tab-button:hover,
-.subtab-button:hover,
-.tab-button.is-active,
-.subtab-button.is-active,
-.tab-button:active,
-.subtab-button:active {
-    transform: translate(var(--pixel), var(--pixel));
-    box-shadow: 0 0 0 var(--pink);
-}
-
-.tab-button.is-active,
-.subtab-button.is-active,
-.tab-button:active,
-.subtab-button:active {
     border-color: var(--pink);
-    background: var(--pink);
-    color: #000000;
-}
-
-.guide-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 390px;
-    gap: 0;
-    min-height: calc(100vh - 76px);
-}
-
-.main-panel,
-.right-panel {
-    min-width: 0;
-}
-
-.right-panel {
-    padding: 24px;
-    background: rgba(0, 0, 0, 0.9);
-}
-
-.right-panel {
-    border-left: 4px solid var(--pink);
-}
-
-.main-panel {
-    padding: 36px;
-}
-
-.pixel-box {
-    position: relative;
-    border: 4px solid var(--pink);
-    background: rgba(0, 0, 0, 0.94);
-    box-shadow: 8px 8px 0 var(--pink-line);
-}
-
-.pixel-box::before,
-.pixel-box::after {
-    content: "";
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    background: var(--pink);
-}
-
-.pixel-box::before {
-    top: -4px;
-    right: -4px;
-}
-
-.pixel-box::after {
-    left: -4px;
-    bottom: -4px;
-}
-
-.panel-label {
-    margin: 0 0 12px;
-    font-size: 14px;
-    font-weight: 400;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-    text-transform: uppercase;
-    color: var(--pink);
-}
-
-.intro-block {
-    padding: 28px;
-}
-
-.intro-block h1,
-.placeholder-title,
-.game-page-title {
-    margin: 0;
-    font-size: 42px;
-    font-weight: 400;
-    line-height: 1.34;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-    color: var(--text);
-}
-
-.intro-block p,
-.placeholder-copy,
-.info-card p,
-.section-note,
-.notice-box p,
-.game-feature-copy small,
-.game-meta,
-.game-body-copy,
-.detail-card li {
-    font-size: 16px;
-    line-height: 1.9;
-    color: var(--text-muted);
-}
-
-.hero-copy {
-    max-width: 720px;
-}
-
-.content-section {
-    margin-top: 40px;
-    scroll-margin-top: 96px;
-}
-
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.info-card {
-    min-height: 168px;
-    padding: 18px;
-}
-
-.info-card code {
-    display: inline-block;
-    margin-bottom: 18px;
-    padding: 6px 10px;
-    border: 2px solid var(--pink);
-    background: var(--pink);
-    color: var(--black);
-    font-size: 1rem;
-}
-
-.info-card strong {
-    color: var(--text);
-}
-
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.feature-card {
-    display: flex;
-    min-width: 0;
-    padding: 22px;
-    flex-direction: column;
-}
-
-.feature-card--wide {
-    grid-column: 1 / -1;
-}
-
-.feature-card__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
-}
-
-.feature-card__eyebrow {
-    margin: 0;
-    color: var(--pink);
-    font-size: 13px;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-}
-
-.feature-badge {
-    padding: 4px 8px;
-    border: 2px solid var(--pink);
-    color: var(--pink);
-    font-size: 12px;
-    line-height: 1.3;
-}
-
-.feature-card h3 {
-    margin: 0;
-    color: var(--text);
-    font-size: 22px;
-    font-weight: 400;
-    line-height: 1.45;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-}
-
-.feature-card > p {
-    margin: 12px 0 0;
-    color: var(--text-muted);
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.command-steps,
-.command-list {
-    margin: 18px 0 0;
-    padding: 0;
-}
-
-.command-steps {
-    padding-left: 24px;
-    color: var(--text-muted);
-}
-
-.command-steps li {
-    padding: 5px 0;
-    line-height: 1.7;
-}
-
-.command-list {
-    list-style: none;
-}
-
-.command-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 0;
-    border-top: 1px solid var(--pink-line);
-}
-
-.command-list li:last-child {
-    border-bottom: 1px solid var(--pink-line);
-}
-
-.command-list code,
-.command-steps code {
-    color: var(--pink);
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-.command-list span {
-    color: var(--text-muted);
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.feature-card > .feature-note {
-    margin-top: auto;
-    padding-top: 16px;
-    color: var(--pink-muted);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-.command-columns {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.info-card strong,
-.game-feature-copy strong,
-.detail-card h3,
-.quick-stats strong {
-    display: block;
-    font-weight: 400;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-}
-
-.notice-box {
-    margin-top: 24px;
-    padding: 18px;
-}
-
-.section-header {
-    margin-bottom: 16px;
-}
-
-.section-header h2,
-.content-section h2,
-.game-section-title {
-    margin: 0;
-    font-size: 26px;
-    font-weight: 400;
-    line-height: 1.45;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-    color: var(--text);
-}
-
-.game-feature-list {
-    border-top: 4px solid var(--pink);
-}
-
-.section-note {
-    margin: 16px 0 0;
-}
-
-.sidebar-section + .sidebar-section {
-    margin-top: 32px;
-    padding-top: 28px;
-    border-top: 4px solid var(--pink);
-}
-
-.sidebar-section h2 {
-    margin: 0;
-    color: var(--text);
-    font-size: 26px;
-    font-weight: 400;
-    line-height: 1.45;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-}
-
-.game-feature {
-    display: grid;
-    grid-template-columns: 120px minmax(0, 1fr);
-    gap: 18px;
-    align-items: center;
-    padding: 18px 0;
-    border-bottom: 4px solid var(--pink);
-    transition:
-        background-color 0.12s ease,
-        padding 0.12s ease;
-}
-
-.game-feature:hover,
-.game-feature:focus-visible {
-    padding-right: 10px;
-    padding-left: 10px;
-    background: rgba(255, 0, 255, 0.08);
-}
-
-.game-feature img,
-.game-hero-media img {
-    display: block;
-    width: 120px;
-    aspect-ratio: 1 / 1;
-    border: 4px solid var(--pink);
-    object-fit: cover;
-    image-rendering: pixelated;
-}
-
-.guide-kind {
-    color: var(--pink);
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-    letter-spacing: 0.08em;
-}
-
-.game-feature-action {
-    display: inline-block;
-    margin-top: 8px;
-    color: var(--pink);
-    font-size: 0.86rem;
-    font-weight: 700;
-}
-
-.quick-link-list {
-    display: grid;
-    gap: 12px;
-    margin-top: 18px;
-}
-
-.quick-link {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 48px;
-    padding: 10px 14px;
-    border: 2px solid var(--pink);
-    background: rgba(255, 0, 255, 0.06);
-    color: var(--text);
-}
-
-.quick-link:hover,
-.quick-link:focus-visible {
-    background: var(--pink);
     color: var(--black);
 }
 
-.placeholder-layout {
-    display: grid;
-    place-items: center;
-    min-height: 100vh;
-    padding: 24px;
-}
-
-.placeholder-panel {
-    width: min(760px, 100%);
-    padding: 28px;
-}
-
-.placeholder-kicker {
-    margin: 0 0 14px;
-    font-size: 14px;
-    font-weight: 400;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-    text-transform: uppercase;
-}
-
-.game-page {
-    width: min(1200px, calc(100% - 48px));
-    margin: 0 auto;
-    padding: 32px 0 56px;
-}
-
-.game-page-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 28px;
-}
-
-.game-page-header .placeholder-nav {
-    margin-top: 0;
-}
-
-.game-hero {
-    display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
-    gap: 28px;
-    padding: 28px;
-}
-
-.game-hero-media img {
-    width: 220px;
-}
-
-.game-hero-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.game-meta {
-    margin: 0;
-    line-height: 1.8;
-}
-
-.game-hero-details {
-    padding: 18px;
-    background:
-        linear-gradient(180deg, rgba(255, 0, 255, 0.08), rgba(255, 0, 255, 0.02)),
-        rgba(0, 0, 0, 0.94);
-}
-
-.game-detail-list {
-    margin: 10px 0 0;
-    padding-left: 20px;
-}
-
-.game-detail-list li + li {
-    margin-top: 8px;
-}
-
-.game-tabs {
-    margin-top: 28px;
-}
-
-.tab-list {
-    flex-wrap: wrap;
-}
-
-.tab-list[hidden] {
-    display: none;
-}
-
-.subtab-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 16px;
-}
-
-.subtab-list[hidden] {
-    display: none;
-}
-
-.subtab-button {
-    flex: 0 0 auto;
-    min-height: 40px;
-    padding: 8px 14px;
-    white-space: nowrap;
-}
-
-.game-panel {
-    margin-top: 24px;
-    padding: 24px;
-}
-
-.panel-heading {
-    margin-bottom: 20px;
-}
-
-.panel-heading .panel-label {
-    margin-bottom: 8px;
-}
-
-.section-lead {
-    max-width: 860px;
-    margin: 14px 0 0;
-    font-size: 16px;
-    line-height: 1.85;
-    color: var(--pink-strong);
-}
-
-.game-body-copy {
-    margin: 0 0 20px;
-}
-
-.detail-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.detail-card {
-    padding: 18px;
-}
-
-.detail-card h3 {
-    margin: 0 0 12px;
-}
-
-.detail-card ul,
-.detail-card ol {
-    margin: 0;
-    padding-left: 20px;
-}
-
-.detail-card li + li {
-    margin-top: 8px;
-}
-
-.detail-card-media {
-    display: grid;
-    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
-    gap: 24px;
-    padding: 20px;
-    min-width: 0;
-    background:
-        radial-gradient(circle at top right, rgba(255, 0, 255, 0.12), transparent 34%),
-        rgba(0, 0, 0, 0.94);
-}
-
-.detail-card-copy {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-.detail-card-copy h3 {
-    margin: 0;
-}
-
-.detail-card-copy ul,
-.detail-card-copy ol {
-    margin: 0;
-    padding-left: 20px;
-}
-
-.detail-card-media-wide {
-    grid-template-columns: 1fr;
-    gap: 18px;
-}
-
-.detail-card-media-wide .monster-card-media img {
-    width: 50%;
-    max-width: 50%;
-    max-height: none;
-    aspect-ratio: auto;
-    object-fit: contain;
-    margin: 0 auto;
-    display: block;
-}
-
-.sectioned-detail-stack {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-}
-
-.sectioned-detail {
-    min-width: 0;
-    padding: 22px;
-}
-
-.sectioned-detail-heading {
-    display: grid;
-    gap: 10px;
-    margin-bottom: 16px;
-}
-
-.sectioned-detail-list {
-    margin: 0 0 18px;
-    padding-left: 20px;
-}
-
-.sectioned-detail-list,
-.sectioned-detail-list li,
-.sectioned-detail-list a {
-    min-width: 0;
-    overflow-wrap: anywhere;
-}
-
-.wide-media-stack {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 18px;
-}
-
-.monster-index {
-    margin-bottom: 24px;
-    padding: 20px;
-    background:
-        linear-gradient(180deg, rgba(255, 0, 255, 0.08), rgba(255, 0, 255, 0.02)),
-        rgba(0, 0, 0, 0.94);
-}
-
-.guide-search {
-    display: grid;
-    gap: 12px;
-    margin: 24px 0;
-    padding: 18px;
-    background:
-        linear-gradient(180deg, rgba(255, 0, 255, 0.08), rgba(255, 0, 255, 0.02)),
-        rgba(0, 0, 0, 0.94);
-}
-
-.guide-search label {
-    color: var(--text);
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-}
-
-.guide-search-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 12px;
-    align-items: center;
-}
-
-.guide-search input {
-    width: 100%;
-    min-height: 48px;
-    padding: 10px 14px;
-    border: 2px solid var(--pink);
-    background: var(--black);
-    color: var(--text);
-}
-
-.guide-search input::placeholder {
-    color: var(--text-muted);
-    opacity: 0.78;
-}
-
-.guide-search output {
-    min-width: 88px;
+.action-button-primary:hover { background: #ffa2d4; }
+.site-footer__link:hover, .policy-page a:hover, .game-page a:not([class]):hover {
     color: var(--pink);
-    text-align: right;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
+    text-decoration: underline;
 }
 
-.monster-search-empty {
-    margin: 24px 0;
-    padding: 18px;
-    border: 2px solid var(--pink);
-    color: var(--text-muted);
-}
 
-.monster-index-header {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
-}
-
-.monster-index-copy {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.7;
-    color: var(--pink-muted);
-}
-
-.monster-index-group + .monster-index-group {
-    margin-top: 16px;
-}
-
-.monster-index-group .panel-label {
-    margin-bottom: 10px;
-}
-
-.monster-index-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.monster-index-link {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 140px;
-    min-height: 54px;
-    justify-content: center;
-    position: relative;
-}
-
-.monster-index-link:hover {
-    border-color: var(--pink);
-}
-
-.monster-index-name {
-    font-size: 13px;
-    line-height: 1.4;
-}
-
-.monster-index-subname {
-    font-size: 12px;
-    line-height: 1.4;
-    color: var(--pink-muted);
-}
-
-.monster-index-flag {
-    align-self: flex-start;
-    margin-top: 2px;
-    padding: 3px 6px;
-    border: 1px solid currentColor;
-    font-size: 10px;
-    line-height: 1;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-}
-
-.monster-card-list {
-    display: grid;
-    gap: 24px;
-    margin-bottom: 24px;
-}
-
-.monster-summary-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    margin-top: 20px;
-}
-
-.summary-chip {
-    min-height: 92px;
-    padding: 16px 18px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.summary-chip-label {
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--pink-muted);
-}
-
-.summary-chip strong {
-    font-size: 28px;
-    line-height: 1;
-    font-weight: 400;
-}
-
-.monster-section + .monster-section {
-    margin-top: 36px;
-}
-
-.record-section + .record-section {
-    margin-top: 36px;
-}
-
-.monster-section-heading {
-    display: grid;
-    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-    gap: 20px;
-    align-items: end;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
-    border-bottom: 4px solid var(--pink);
-}
-
-.monster-section-copy {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--pink-muted);
-}
-
-.record-section-heading {
-    display: grid;
-    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
-    gap: 20px;
-    align-items: end;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
-    border-bottom: 4px solid var(--pink);
-}
-
-.record-section-copy {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.8;
-    color: var(--pink-muted);
-}
-
-.monster-card {
-    display: grid;
-    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
-    gap: 24px;
-    padding: 20px;
-    scroll-margin-top: 110px;
-    background:
-        radial-gradient(circle at top right, rgba(255, 0, 255, 0.12), transparent 34%),
-        rgba(0, 0, 0, 0.94);
-}
-
-.record-card-list {
-    display: grid;
-    gap: 24px;
-}
-
-.record-card {
-    scroll-margin-top: 110px;
-}
-
-.monster-card-media img {
-    display: block;
-    width: 100%;
-    max-height: 320px;
-    object-fit: contain;
-    border: 4px solid var(--pink);
-    image-rendering: pixelated;
-    background: rgba(0, 0, 0, 0.92);
-}
-
-.monster-image-placeholder {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    min-height: 320px;
-    border: 4px solid var(--pink);
-    background:
-        linear-gradient(135deg, rgba(255, 0, 255, 0.16), rgba(255, 0, 255, 0.04)),
-        rgba(0, 0, 0, 0.92);
-    color: var(--pink);
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-    letter-spacing: 0.08em;
-}
-
-.monster-card-header {
-    display: flex;
-    align-items: start;
-    justify-content: space-between;
-    gap: 18px;
-    margin-bottom: 18px;
-    padding-bottom: 14px;
-    border-bottom: 2px solid var(--pink-line);
-}
-
-.monster-card-kicker {
-    margin: 0 0 8px;
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--pink-muted);
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-}
-
-.monster-card-copy h3 {
-    margin: 0;
-}
-
-.monster-card-subtitle {
-    margin: 8px 0 0;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--pink-muted);
-}
-
-.monster-card-tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: end;
-    gap: 8px;
-}
-
-.monster-tag {
-    padding: 6px 10px;
-    border: 2px solid var(--pink);
-    background: rgba(255, 0, 255, 0.08);
-    font-size: 11px;
-    line-height: 1;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-}
-
-.monster-tag-accent {
-    background: var(--pink);
-    color: #000000;
-}
-
-.monster-tag-dummy {
-    border-color: rgba(255, 255, 255, 0.7);
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-}
-
-.monster-meta-list {
-    margin: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-}
-
-.monster-meta-list div {
-    min-height: 100%;
-    padding: 14px 16px;
-    border: 2px solid var(--pink-line);
-    background: rgba(255, 0, 255, 0.05);
-}
-
-.monster-meta-wide {
-    grid-column: 1 / -1;
-}
-
-.monster-meta-list dt {
-    margin-bottom: 6px;
-    font-family: "DungGeunMo", "Galmuri11", "NeoDunggeunmo", monospace;
-    color: var(--pink);
-}
-
-.monster-meta-list dd {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.8;
-    color: var(--pink-strong);
-}
-
-.monster-meta-list dd ul {
-    margin: 0;
-    padding-left: 20px;
-}
-
-.monster-meta-list dd a {
-    color: var(--pink);
-}
-
-.game-loading,
-.game-error {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.8;
-    color: var(--pink-muted);
-}
-
-@media (max-width: 1120px) {
-    .guide-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .right-panel {
-        border-top: 4px solid var(--pink);
-        border-left: 0;
-    }
-
-    .detail-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .monster-summary-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .monster-section-heading {
-        grid-template-columns: 1fr;
-    }
-
-    .record-section-heading {
-        grid-template-columns: 1fr;
-    }
-}
+.policy-page { width: min(760px, 100% - 2 * var(--gutter)); margin: 0 auto; padding: clamp(32px, 6vw, 80px) 0; }
+.policy-card h1 { margin: 0 0 24px; font-family: var(--display); font-size: clamp(1.625rem, 4vw, 2.1rem); }
+.policy-card h2 { margin: 32px 0 8px; font-size: 1.25rem; }
+.policy-card p { margin: 10px 0; color: var(--text-muted); line-height: 1.85; }
+.policy-card a { text-decoration: underline; }
+.service-status-box { margin: 24px 0; padding: 24px; border-radius: 10px; background: var(--surface); }
+.service-status-box p { margin: 4px 0 0; }
+#service-status { font-size: 1.25rem; }
+#service-status[data-state="online"] { color: #85f4c4; }
+#service-status[data-state="offline"] { color: #ff8a9a; }
+#service-status[data-state="unknown"] { color: #ffda88; }
 
 @media (max-width: 760px) {
-    .site-shell,
-    .page-shell {
-        border-left: 0;
-        border-right: 0;
+    .site-footer__inner { align-items: start; flex-direction: column; }
+    .site-footer__links { gap: 4px 16px; }
+}
+
+@keyframes reading-progress {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+}
+
+@keyframes scroll-arrival {
+    from { opacity: .42; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* 현재 스크롤 위치까지 픽셀 단위로 채워지는 진행 표시 */
+    @supports (animation-timeline: scroll(root)) {
+        .site-header:has(+ #main-content)::after, .game-tabs::before {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+            inset: auto 0 -1px;
+            height: 3px;
+            background: repeating-linear-gradient(90deg, var(--pink) 0 9px, transparent 9px 12px);
+            clip-path: inset(0 100% 0 0);
+            animation: reading-progress linear both;
+            animation-timeline: scroll(root);
+        }
+
+        .game-tabs::before {
+            inset: 0 0 auto;
+            background: repeating-linear-gradient(90deg, var(--aqua) 0 9px, transparent 9px 12px);
+        }
     }
 
-    .site-header,
-    .game-page-header {
-        align-items: stretch;
-        flex-direction: column;
+    .scroll-arrival {
+        animation: scroll-arrival 360ms cubic-bezier(.16, 1, .3, 1) backwards;
     }
-
-    .site-header {
-        padding: 14px 18px 16px;
-    }
-
-    .content-section,
-    .sidebar-section {
-        scroll-margin-top: 184px;
-    }
-
-    .top-nav {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
-        gap: 8px;
-    }
-
-    .top-nav a {
-        min-height: 44px;
-        padding: 8px;
-        text-align: center;
-    }
-
-    .site-footer {
-        padding: 20px 18px 24px;
-    }
-
-    .site-footer__inner {
-        align-items: flex-start;
-        flex-direction: column;
-        min-height: auto;
-        padding: 20px 0 0;
-    }
-
-    .site-footer__link {
-        width: 100%;
-    }
-
-    .site-footer__links {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        width: 100%;
-    }
-
-    .guide-layout {
-        display: block;
-    }
-
-    .right-panel {
-        border: 0;
-        border-top: 4px solid var(--pink);
-    }
-
-    .main-panel,
-    .right-panel,
-    .game-page {
-        padding: 24px 18px;
-        width: 100%;
-    }
-
-    .intro-block h1,
-    .placeholder-title,
-    .game-page-title {
-        font-size: 30px;
-    }
-
-    .info-grid,
-    .feature-grid,
-    .command-columns,
-    .game-hero,
-    .detail-grid,
-    .detail-card-media,
-    .monster-card {
-        grid-template-columns: 1fr;
-    }
-
-    .monster-summary-strip,
-    .monster-meta-list {
-        grid-template-columns: 1fr;
-    }
-
-    .monster-card-header {
-        flex-direction: column;
-    }
-
-    .monster-card-tags {
-        justify-content: start;
-    }
-
-    .monster-index-link {
-        min-width: 0;
-        width: auto;
-    }
-
-    .monster-index-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .guide-search-row {
-        grid-template-columns: 1fr;
-    }
-
-    .guide-search output {
-        text-align: left;
-    }
-
-    .game-feature img,
-    .game-hero-media img {
-        width: min(220px, 100%);
-    }
-
-    .game-feature {
-        grid-template-columns: 88px minmax(0, 1fr);
-        gap: 14px;
-    }
-
-    .game-feature img {
-        width: 88px;
-    }
-
-    .hero-actions .action-button {
-        width: 100%;
-    }
-
-    .detail-card-media-wide .monster-card-media img {
-        width: 100%;
-        max-width: 100%;
+    .scroll-arrival:focus-within, .monster-card:focus-within > .scroll-arrival {
+        animation: none;
     }
 }
 

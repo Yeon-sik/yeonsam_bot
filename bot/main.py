@@ -27,7 +27,7 @@ intents.members = True
 
 bot = commands.Bot(command_prefix="!", intents=intents)
 initial_guild_sync_done = False
-HEALTH_STATE = {"ready": False}
+HEALTH_STATE = {"status": "starting"}
 LOGGER = logging.getLogger("yeonsam")
 
 
@@ -38,13 +38,10 @@ class HealthHandler(BaseHTTPRequestHandler):
             self.end_headers()
             return
 
-        payload = json.dumps(
-            {
-                "status": "ok" if HEALTH_STATE["ready"] else "starting",
-                "ready": HEALTH_STATE["ready"],
-            }
-        ).encode("utf-8")
-        self.send_response(200 if HEALTH_STATE["ready"] else 503)
+        status = HEALTH_STATE["status"]
+        ready = status == "ok"
+        payload = json.dumps({"status": status, "ready": ready}).encode("utf-8")
+        self.send_response(200 if ready else 503)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Cache-Control", "no-store")
@@ -62,7 +59,8 @@ def start_health_server():
     if not port:
         return
 
-    server = ThreadingHTTPServer(("0.0.0.0", int(port)), HealthHandler)
+    host = os.getenv("BOT_HEALTH_HOST", "0.0.0.0")
+    server = ThreadingHTTPServer((host, int(port)), HealthHandler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
 
@@ -100,8 +98,9 @@ async def migrate_legacy_guild_commands(guild: discord.Guild) -> None:
 async def on_ready():
     global initial_guild_sync_done
 
+    # Record the transition before yielding so a later disconnect wins.
+    HEALTH_STATE["status"] = "ok"
     app_info = await bot.application_info()
-    HEALTH_STATE["ready"] = True
     LOGGER.info(
         "Bot ready bot_id=%s application_id=%s guild_count=%s invite_url=%s",
         bot.user.id,
@@ -122,7 +121,14 @@ async def on_ready():
 
 @bot.event
 async def on_disconnect():
-    HEALTH_STATE["ready"] = False
+    HEALTH_STATE["status"] = "reconnecting"
+
+
+@bot.event
+async def on_resumed():
+    # A resumed Discord session does not send a second READY event.
+    HEALTH_STATE["status"] = "ok"
+    LOGGER.info("Discord session resumed")
 
 
 @bot.event
@@ -184,6 +190,7 @@ async def on_app_command_completion(
 async def load_cogs():
     # 기능 단위 Cog를 등록해 명령어와 이벤트 리스너를 분리합니다.
     await bot.load_extension("cogs.yeonsam")
+    await bot.load_extension("cogs.guide_tools")
     await bot.load_extension("cogs.welcome")
     await bot.load_extension("cogs.settings")
     await bot.load_extension("cogs.patch_alerts")
@@ -200,7 +207,24 @@ async def setup_hook():
     await bot.tree.sync()
 
 
-async def main():
+def cancel_when_launcher_closes(pipe_fd: int):
+    """Cancel the bot task on pipe EOF, even if the supervisor exits abruptly."""
+    loop = asyncio.get_running_loop()
+    task = asyncio.current_task()
+
+    def wait_for_eof():
+        try:
+            os.read(pipe_fd, 1)
+        except OSError:
+            # Windows can report a broken pipe instead of EOF.
+            pass
+        if not task.done():
+            loop.call_soon_threadsafe(task.cancel)
+
+    threading.Thread(target=wait_for_eof, daemon=True).start()
+
+
+async def main(launcher_pipe: int | None = None):
     # TOKEN을 기본으로 사용하고, 로컬 .env에서 쓰는 이름도 허용합니다.
     token = os.getenv("TOKEN") or os.getenv("DISCORD_BOT_TOKEN")
     if not token:
@@ -209,12 +233,23 @@ async def main():
     start_health_server()
 
     async with bot:
-        await bot.start(token)
+        if launcher_pipe is not None:
+            cancel_when_launcher_closes(launcher_pipe)
+        try:
+            await bot.start(token)
+        except asyncio.CancelledError:
+            if launcher_pipe is None:
+                raise
+            # The async context closes the Discord client and unloads cogs.
 
 
-if __name__ == "__main__":
+def run(launcher_pipe: int | None = None):
     logging.basicConfig(
         level=os.getenv("LOG_LEVEL", "INFO").upper(),
         format="%(asctime)s %(levelname)s %(name)s %(message)s",
     )
-    asyncio.run(main())
+    asyncio.run(main(launcher_pipe))
+
+
+if __name__ == "__main__":
+    run()

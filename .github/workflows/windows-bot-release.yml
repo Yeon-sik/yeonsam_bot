@@ -1,0 +1,78 @@
+name: Windows bot release
+
+on:
+  push:
+    tags: ["bot-v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || (github.event.created && !github.event.deleted)
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate release tag
+        if: github.event_name == 'push'
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_NAME -cnotmatch '^bot-v[0-9]+\.[0-9]+\.[0-9]+$') {
+            throw 'Expected a release tag such as bot-v1.0.0'
+          }
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - name: Check embedded guide files
+        run: python scripts/sync_game_fallbacks.py --check
+      - name: Check guide image references
+        run: python scripts/guide_previews.py --check
+      - name: Build and run isolated bundle self-test
+        shell: pwsh
+        run: ./scripts/build-bot.ps1
+      - name: Run tests with packaged dependencies
+        env:
+          PYTHONPATH: bot
+        run: ./.tmp/exe-build/Scripts/python.exe -m unittest discover -s tests
+      - name: Generate SHA-256 checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash -LiteralPath ./YeonsamBot.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  YeonsamBot.exe`n" | Set-Content -NoNewline -Encoding ascii -LiteralPath ./YeonsamBot.exe.sha256
+          "SHA-256  $hash" >> $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: YeonsamBot-Windows-x64
+          path: |
+            YeonsamBot.exe
+            YeonsamBot.exe.sha256
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: YeonsamBot-Windows-x64
+      - name: Check files and publish the tagged build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check YeonsamBot.exe.sha256
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --generate-notes --title "연삼이 $GITHUB_REF_NAME" \
+            YeonsamBot.exe YeonsamBot.exe.sha256

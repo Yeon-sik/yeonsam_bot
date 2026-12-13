@@ -1,5 +1,6 @@
 {
   "slug": "Thunderstore",
+  "aliases": ["썬더스토어", "선더스토어"],
   "pagePath": "Thunderstore.html",
   "name": "Thunderstore Mod Manager",
   "botRenderAllGuides": true,
