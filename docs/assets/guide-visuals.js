@@ -8,6 +8,17 @@ function parseMonsterHp(text) {
     return { base, max };
 }
 
+function parseShovelHits(text) {
+    const hits = [];
+    for (const part of String(text ?? "").split(" · ")) {
+        const match = part.trim().match(/^(?:(?:유아|성체|몸통|머리|솔로|멀티): )?삽 ([1-9]\d*)회(?=\s*(?:\/|\(|$))/);
+        if (!match) continue;
+        const count = Number(match[1]);
+        if (Number.isSafeInteger(count)) hits.push(count);
+    }
+    return hits.length ? { base: Math.min(...hits), max: Math.max(...hits) } : null;
+}
+
 function parseSpawnRate(text) {
     const match = String(text ?? "").trim().match(/^(실내|외부) 기본 ((\d+(?:\.\d+)?)%)$/);
     if (!match || Number(match[3]) > 100) return null;
@@ -15,15 +26,21 @@ function parseSpawnRate(text) {
 }
 
 // 한국어 별칭이 맵과 몬스터 문서에서 다를 수 있으므로 영문명을 기준으로 연결합니다.
-function buildGuideVisuals(guides) {
+function buildGuideVisuals(guides, slug) {
     const monsters = guides.find(guide => guide.id === "monsters")?.monsters ?? [];
     const groups = guides.find(guide => guide.id === "maps")?.groups ?? [];
+    const shovelHealth = slug === "LethalCompany";
     const byName = new Map();
     const byMonster = new Map();
+    const hpByMonster = new Map();
     let hpScale = 0;
     for (const monster of monsters) {
         if (monster.name) byName.set(monster.name, monster);
-        hpScale = Math.max(hpScale, parseMonsterHp(monster.health)?.max ?? 0);
+        if (shovelHealth && monster.section === "dummy") continue;
+        const hp = shovelHealth ? parseShovelHits(monster.health) : parseMonsterHp(monster.health);
+        if (!hp) continue;
+        hpByMonster.set(monster.id, hp);
+        hpScale = Math.max(hpScale, hp.max);
     }
     for (const group of groups) {
         for (const moon of group.entries ?? []) {
@@ -35,7 +52,7 @@ function buildGuideVisuals(guides) {
             }
         }
     }
-    return { byName, byMonster, hpScale };
+    return { byName, byMonster, hpByMonster, hpScale, shovelHealth };
 }
 
 function renderStatTrack(value, scale, upper = value) {
@@ -47,20 +64,23 @@ function renderStatTrack(value, scale, upper = value) {
     </span>`;
 }
 
-function renderHpChart(monster, scale, compact = false) {
-    const hp = parseMonsterHp(monster.health);
+function renderHpChart(monster, { hpByMonster, hpScale: scale, shovelHealth }, compact = false) {
+    const hp = hpByMonster.get(monster.id);
     if (!hp || !scale) return "";
     const changing = hp.base !== hp.max;
     const label = changing ? `${hp.base}–${hp.max}` : String(hp.base);
-    const note = changing ? `<span class="hp-note">${escapeHtml(monster.health)}</span>` : "";
+    const unit = shovelHealth ? "회" : " HP";
+    const title = shovelHealth ? "삽" : compact ? "HP" : "체력";
+    const note = !compact && (shovelHealth || changing)
+        ? `<span class="hp-note">${escapeHtml(monster.health)}</span>` : "";
     return `<span class="hp-chart" data-base-hp="${hp.base}">
         <span class="hp-value">
             <svg viewBox="0 0 18 16" aria-hidden="true"><path d="M1 3h2V1h4v2h4V1h4v2h2v6h-2v2h-2v2h-2v2H7v-2H5v-2H3V9H1Z"/></svg>
-            ${compact ? "HP" : "체력"} <strong>${label}</strong>
-            ${compact ? "" : `<span class="hp-scale">비교 기준 ${scale} HP</span>`}
+            ${title} <strong>${label}${shovelHealth ? unit : ""}</strong>
+            ${compact ? "" : `<span class="hp-scale">비교 기준 ${scale}${unit}</span>`}
         </span>
         ${renderStatTrack(hp.base, scale, hp.max)}
-        ${compact ? "" : note}
+        ${note}
     </span>`;
 }
 

@@ -26,7 +26,7 @@ async function loadGamePage() {
             tabId: "guides",
             subtabId: getPreferredCategoryId(data.guides),
             completedSteps: new Set(),
-            visuals: buildGuideVisuals(data.guides ?? [])
+            visuals: buildGuideVisuals(data.guides ?? [], data.slug)
         };
         const hashRoutes = buildHashRoutes(data);
         if (data.release && typeof createGuideTools === "function") {
@@ -547,7 +547,9 @@ function renderMonsterCategory(category, panel, visuals) {
         }
     }
 
-    const placeholder = hasTiers ? "몬스터 이름, 위험도, HP 검색" : "몬스터 이름, 출현 지역 검색";
+    let placeholder = "몬스터 이름, 출현 지역 검색";
+    if (hasTiers) placeholder = "몬스터 이름, 위험도, HP 검색";
+    if (visuals.shovelHealth) placeholder = "몬스터 이름, 출현 지역, 삽 횟수 검색";
     panel.innerHTML = `
         ${renderGuideSearch("monster", "몬스터", placeholder, monsters.length)}
         <div class="panel-heading">
@@ -558,7 +560,7 @@ function renderMonsterCategory(category, panel, visuals) {
         </div>
         ${renderResearchSummary(category.research)}
         <div id="monster-search-results">
-            ${renderMonsterIndex(indexGroups, visuals.hpScale)}
+            ${renderMonsterIndex(indexGroups, visuals)}
             ${sections
                 .filter((section) => section.monsters.length > 0)
                 .map((section) => renderMonsterSection(section.label, section.title, section.copy, section.monsters, visuals))
@@ -586,16 +588,16 @@ function renderMonsterSection(label, title, copy, monsters, visuals) {
     `;
 }
 
-function renderIndexLinks(monsters, hpScale) {
+function renderIndexLinks(monsters, visuals) {
     return monsters
         .map((monster) => `
-            <a class="tab-button monster-index-link" href="#monster-${escapeHtml(monster.id)}" data-monster-link data-monster-search="${escapeHtml(getMonsterSearchText(monster))}">
+            <a class="tab-button monster-index-link" href="#monster-${escapeHtml(monster.id)}" data-monster-link data-monster-search="${escapeHtml(getMonsterSearchText(monster, visuals))}">
                 <span class="index-portrait">${monster.image
                     ? `<img src="${escapeHtml(guidePreview(monster.image))}" alt="" width="140" height="116" loading="lazy" decoding="async">`
                     : '<span class="portrait-missing">이미지 없음</span>'}</span>
                 <span class="monster-index-subname">${escapeHtml(monster.nameKr ?? "-")}</span>
                 <span class="monster-index-name" lang="en">${escapeHtml(monster.name)}</span>
-                ${renderHpChart(monster, hpScale, true)}
+                ${renderHpChart(monster, visuals, true)}
             </a>
         `)
         .join("");
@@ -620,7 +622,7 @@ function renderMonsterCard(monster, visuals) {
     if (isDummyMonster(monster)) {
         tags.push('<span class="monster-tag monster-tag-dummy">DUMMY</span>');
     }
-    const hp = renderHpChart(monster, visuals.hpScale);
+    const hp = renderHpChart(monster, visuals);
     if (monster.health && !hp) {
         metaBlocks.unshift(renderMetaBlock("체력·처치", monster.health));
     }
@@ -659,7 +661,7 @@ function renderMonsterCard(monster, visuals) {
     }
 
     return `
-        <article class="monster-card pixel-box" id="monster-${escapeHtml(monster.id)}" tabindex="-1" aria-label="${escapeHtml(monster.nameKr || monster.name)}" data-monster-card data-monster-search="${escapeHtml(getMonsterSearchText(monster))}">
+        <article class="monster-card pixel-box" id="monster-${escapeHtml(monster.id)}" tabindex="-1" aria-label="${escapeHtml(monster.nameKr || monster.name)}" data-monster-card data-monster-search="${escapeHtml(getMonsterSearchText(monster, visuals))}">
             <div class="monster-portrait">
                 <div class="monster-card-media">${renderCardMedia(monster.image, monster.nameKr || monster.name, 320)}</div>
                 ${hp}
@@ -881,7 +883,7 @@ function renderCardMedia(image, alt, size) {
     return `<div class="monster-image-placeholder" aria-label="${escapeHtml(alt)} image unavailable">NO IMAGE</div>`;
 }
 
-function renderMonsterIndex(groups, hpScale) {
+function renderMonsterIndex(groups, visuals) {
     const visibleGroups = groups.filter((group) => group.monsters.length > 0);
     if (visibleGroups.length === 0) {
         return "";
@@ -891,14 +893,17 @@ function renderMonsterIndex(groups, hpScale) {
         <div class="monster-index pixel-box">
             <div class="monster-index-header">
                 <h3>몬스터 도감</h3>
-                ${hpScale ? `<p class="monster-index-copy">전체 최고 체력 ${hpScale} HP 기준입니다. 빗금은 늘어날 수 있는 체력을 나타냅니다.</p>
-                    <button type="button" class="hp-order" aria-pressed="false">티어별 기본 체력 높은 순</button>` : ""}
+                ${visuals.hpScale ? `<p class="monster-index-copy">${visuals.shovelHealth
+                    ? `처치에 필요한 삽 유효 타격을 ${visuals.hpScale}회 눈금으로 비교합니다. 빗금은 조건에 따른 추가 횟수입니다.`
+                    : `전체 최고 체력 ${visuals.hpScale} HP 기준입니다. 빗금은 늘어날 수 있는 체력을 나타냅니다.`}</p>
+                    <button type="button" class="hp-order" aria-pressed="false">${visuals.shovelHealth
+                        ? "구역별 최소 삽 횟수 많은 순" : "티어별 기본 체력 높은 순"}</button>` : ""}
             </div>
             ${visibleGroups
                 .map((group) => `
                     <div class="monster-index-group" data-monster-index-group>
                         <p class="panel-label">${escapeHtml(group.label)}</p>
-                        <div class="monster-index-list">${renderIndexLinks(group.monsters, hpScale)}</div>
+                        <div class="monster-index-list">${renderIndexLinks(group.monsters, visuals)}</div>
                     </div>
                 `)
                 .join("")}
@@ -1117,12 +1122,12 @@ function bindMonsterSearch(panel, totalCount) {
     });
 }
 
-function getMonsterSearchText(monster) {
-    const hp = parseMonsterHp(monster.health);
+function getMonsterSearchText(monster, visuals) {
+    const hp = visuals.hpByMonster.get(monster.id);
     return [
         monster.name,
         monster.nameKr,
-        hp ? `HP ${hp.base} 체력 ${hp.base} ${hp.base}HP` : "",
+        visuals.shovelHealth ? monster.health : hp ? `HP ${hp.base} 체력 ${hp.base} ${hp.base}HP` : "",
         monster.section,
         monster.section ? getMonsterSectionLabel(monster.section) : "",
         monster.tier ? `tier ${monster.tier} 위험도 ${monster.tier} ${monster.tier}티어` : monster.spawn

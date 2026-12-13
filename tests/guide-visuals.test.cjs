@@ -7,8 +7,8 @@ const vm = require("node:vm");
 const lethal = require("../docs/games/LethalCompany/LethalCompany.json");
 const repo = require("../docs/games/REPO/REPO.json");
 const script = path.resolve(__dirname, "../docs/assets/guide-visuals.js");
-const { buildGuideVisuals, parseSpawnRate, parseMonsterHp } = vm.runInNewContext(
-    readFileSync(script, "utf8") + "\n;({ buildGuideVisuals, parseSpawnRate, parseMonsterHp })",
+const { buildGuideVisuals, parseSpawnRate, parseMonsterHp, parseShovelHits } = vm.runInNewContext(
+    readFileSync(script, "utf8") + "\n;({ buildGuideVisuals, parseSpawnRate, parseMonsterHp, parseShovelHits })",
     {}, { filename: script }
 );
 
@@ -32,7 +32,7 @@ test("구역별 기본 출현 비율은 0~100 범위에서 원문의 소수 자�
 });
 
 test("달 11곳의 38개 출현 항목을 영문명으로 이미지가 있는 몬스터 14종과 연결한다", () => {
-    const index = buildGuideVisuals(lethal.guides);
+    const index = buildGuideVisuals(lethal.guides, lethal.slug);
     const maps = lethal.guides.find(topic => topic.id === "maps");
     const moons = maps.groups.flatMap(group => group.entries);
     const names = new Set();
@@ -78,6 +78,24 @@ test("리썰 컴퍼니의 조건부 횟수와 무효 표기를 HP로 해석하�
         assert.equal(parseMonsterHp(invalid), null, String(invalid));
     }
     assert.equal(buildGuideVisuals(lethal.guides).hpScale, 0);
+});
+
+test("리썰 컴퍼니는 유효 삽 타격만 공통 눈금에 포함하고 조건별 횟수를 유지한다", () => {
+    const visuals = buildGuideVisuals(lethal.guides, lethal.slug);
+    assert.equal(visuals.hpScale, 38);
+    assert.equal(visuals.hpByMonster.size, 19);
+    for (const [id, base, max] of [
+        ["forest-giant", 38, 38], ["bracken", 5, 5], ["eyeless-dog", 6, 12],
+        ["butler", 2, 8], ["maneater", 5, 5], ["backwater-gunkfish", 5, 5],
+    ]) {
+        assert.deepEqual({ ...visuals.hpByMonster.get(id) }, { base, max }, id);
+    }
+    for (const id of ["jester", "old-bird", "lasso-man"]) {
+        assert.equal(visuals.hpByMonster.has(id), false, id);
+    }
+    for (const invalid of ["삽 무효(HP 100) / 칼 2회", "삽 3회 이상", "삽 0회", "칼 8회 / 삽 3회", "12"]) {
+        assert.equal(parseShovelHits(invalid), null, invalid);
+    }
 });
 
 test("R.E.P.O.는 기본 HP와 가변 최대 HP를 나누고 모든 몬스터에 같은 축을 적용한다", () => {
