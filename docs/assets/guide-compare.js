@@ -23,7 +23,7 @@ function comparisonRows(selected, moon, visuals) {
             });
         }
     } else {
-        row("체력", m => renderHpChart(m, visuals.hpScale, true) || escape(m.health));
+        row("체력", m => renderHpChart(m, visuals, !visuals.shovelHealth) || escape(m.health));
         for (const [key, label] of [["tier","티어"], ["threatLevel","위협도"], ["spawn","출현"], ["detection","감지"],
             ["strength","잡기 요구 힘"], ["damage","피해"], ["description","행동"], ["strategy","대응"]]) {
             if (selected.some(m => m[key])) row(label, m => escape(m[key]));
@@ -37,6 +37,10 @@ function bindComparison(root, records, initial, visuals, share) {
     const moon = choices[0].startsWith("maps-");
     const candidates = [...records].filter(([key]) => key.startsWith(moon ? "maps-" : "monster-"));
     const label = entry => escapeHtml(entry.nameKr || entry.name);
+    let note = "게임에서 확인된 체력과 행동을 함께 표시합니다.";
+    if (visuals.hpScale) note = "막대는 기본 체력입니다. 빗금은 늘어날 수 있는 체력입니다.";
+    if (visuals.shovelHealth) note = "처치에 필요한 삽 유효 타격을 비교합니다. 빗금은 조건에 따른 추가 횟수입니다.";
+    if (moon) note = "실내와 외부의 기본 출현 비율입니다. 목록에 없는 몬스터의 비율은 알 수 없습니다.";
     function render() {
         const selected = choices.map(key => records.get(key));
         const picker = (key, index) => `<label>${moon ? "달" : "몬스터"} ${index + 1}
@@ -47,8 +51,7 @@ function bindComparison(root, records, initial, visuals, share) {
             </select></label>`;
         root.innerHTML = `<div class="compare-pickers">${[0,1,2].map(i => picker(choices[i], i)).join("")}</div>
             <div class="compare-info">
-                <p class="tool-note">${moon ? "실내와 외부의 기본 출현 비율입니다. 목록에 없는 몬스터의 비율은 알 수 없습니다."
-                    : visuals.hpScale ? "막대는 기본 체력입니다. 빗금은 늘어날 수 있는 체력입니다." : "게임에서 확인된 체력과 행동을 함께 표시합니다."}</p>
+                <p class="tool-note">${note}</p>
                 <button type="button" data-copy-compare>비교 링크 복사</button>
             </div>
             <p class="compare-hint" hidden>표를 좌우로 밀어 다른 열을 확인하세요.</p>
