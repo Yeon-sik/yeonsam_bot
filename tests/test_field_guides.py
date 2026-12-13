@@ -41,7 +41,7 @@ class FieldGuideTests(unittest.TestCase):
         moons = records(guide("LethalCompany", "maps"))
         monsters = guide("LethalCompany", "monsters")["monsters"]
         jeb = next(entry for entry in monsters if entry["id"] == "company-monster")
-        for entry in [*moons, jeb]:
+        for entry in [*(moon for moon in moons if moon.get("interiors")), jeb]:
             with self.subTest(entry=entry["id"]):
                 self.assertTrue(entry["imagePage"].startswith("https://lethal-company.fandom.com/wiki/File:"))
                 self.assertIn(entry["imagePage"], credits)
@@ -56,6 +56,51 @@ class FieldGuideTests(unittest.TestCase):
         )
         self.assertEqual(resolve_search_selection("일식"), ("LethalCompany", "guides", "terminal", "eclipsed"))
         self.assertEqual(resolve_search_selection("오르골"), ("REPO", "guides", "valuables", "music-box"))
+
+    def test_lethal_moon_odds_and_scrap_use_the_v81_tables(self):
+        destinations = {entry["id"]: entry for entry in records(guide("LethalCompany", "maps"))}
+        moons = {id: entry for id, entry in destinations.items() if entry.get("loot")}
+        scrap = {entry["id"]: entry for entry in records(guide("LethalCompany", "scrap"))}
+        self.assertEqual(len(moons), 11)
+        self.assertEqual(len(scrap), 64)
+        self.assertEqual(len(destinations), 12)
+        self.assertEqual(
+            [entry["name"] for entry in destinations.values()],
+            ["41 Experimentation", "220 Assurance", "56 Vow", "21 Offense", "61 March", "20 Adamance",
+             "85 Rend", "7 Dine", "8 Titan", "5 Embrion", "68 Artifice", "71 Gordion"],
+        )
+        self.assertTrue(all("nameKr" not in entry for entry in destinations.values()))
+        self.assertNotIn("interiors", destinations["gordion"])
+        self.assertEqual(scrap["gold-bar"]["priceRange"], "102~209 크레딧")
+        self.assertEqual(resolve_search_selection("골드바"), ("LethalCompany", "guides", "scrap", "gold-bar"))
+        gold_moons = {}
+        for id, moon in moons.items():
+            with self.subTest(moon=id):
+                weights = {record["id"]: record["weight"] for record in moon["interiors"]}
+                self.assertEqual(set(weights), {"factory", "manor", "mineshaft"})
+                self.assertGreater(sum(weights.values()), 0)
+                self.assertEqual(moon["loot"]["mineBonus"], 6 if weights["mineshaft"] else 0)
+                pool = {record["id"]: record["weight"] for record in moon["loot"]["items"]}
+                self.assertEqual(len(pool), len(moon["loot"]["items"]))
+                self.assertTrue(set(pool) <= set(scrap))
+                self.assertTrue(all(weight > 0 for weight in pool.values()))
+                if "gold-bar" in pool:
+                    gold_moons[id] = (pool["gold-bar"], sum(pool.values()))
+        self.assertEqual(gold_moons, {"experimentation": (1, 569), "march": (4, 876), "artifice": (32, 1354)})
+        self.assertEqual(len(moons["dine"]["loot"]["items"]), 10)
+        self.assertEqual(moons["dine"]["loot"]["max"], 249)
+
+    def test_lethal_map_embeds_show_interior_odds_and_gold(self):
+        selection = ("LethalCompany", "guides", "maps", "artifice")
+        self.assertEqual(resolve_search_selection("아티피스"), selection)
+        self.assertEqual(resolve_search_selection("68 Artifice"), selection)
+        results = {field.name: field.value for field in build_game_browser_embed(
+            *selection
+        ).fields}
+        self.assertEqual(results["이름"], "68 Artifice")
+        self.assertEqual(results["실내 맵 확률"], "Factory 14.95% · Mansion 35.28% · Mineshaft 49.77%")
+        self.assertIn("기본 26~30개 · Mineshaft 32~36개", results["스크랩 생성과 가치"])
+        self.assertIn("골드바 1회 추첨 비중 2.36%", results["스크랩 생성과 가치"])
 
     def test_valuables_distinguish_price_change_from_measured_value(self):
         items = {entry["id"]: entry for entry in records(guide("REPO", "valuables"))}

@@ -389,15 +389,15 @@ function renderRecordCategory(category, panel, visuals) {
     const totalCount = (category.groups ?? [])
         .reduce((count, group) => count + (group.entries ?? []).length, 0);
     const placeholder = {
-        maps: "달 이름, 이동 비용, 몬스터 검색",
+        maps: "달 이름, 날씨, 몬스터, 스크랩 검색",
         items: "아이템 이름, 가격, 수치 검색",
         mods: "모드 이름, 별칭, 버전 검색"
     }[category.id] ?? `${category.label} 이름, 별칭, 수치 검색`;
     const sections = (category.groups ?? [])
         .map((group) => {
             const cards = (group.entries ?? [])
-                .map((entry) => category.id === "maps" && entry.spawnMonsters?.length
-                    ? renderMoonCard(entry, visuals.byName)
+                .map((entry) => category.id === "maps" && (entry.interiors?.length || entry.spawnMonsters?.length)
+                    ? renderMoonCard(entry, visuals)
                     : renderRecordCard(category, group, entry))
                 .join("");
 
@@ -422,9 +422,10 @@ function renderRecordCategory(category, panel, visuals) {
             <p class="panel-label">DETAIL</p>
             <h2 class="game-section-title">${escapeHtml(category.title)}</h2>
             ${category.description ? `<p class="section-lead">${escapeHtml(category.description)}</p>` : ""}
-            ${category.id === "maps" ? '<p class="spawn-note">한 판에서 만날 확률은 시각과 날씨에 따라 달라집니다. 몬스터를 선택하면 상세 공략이 열립니다.</p>' : ""}
+            ${category.id === "maps" ? '<p class="spawn-note">스크랩과 몬스터 표는 기본 추첨 비중입니다. 실제 배치와 수익은 시드, 시간, 날씨, 특수 회차에 따라 달라집니다.</p>' : ""}
         </div>
         ${renderResearchSummary(category.research)}
+        ${category.id === "maps" ? renderMoonOverview(category.groups.flatMap(group => group.entries ?? [])) : ""}
         ${sections}
     `;
     bindRecordSearch(panel, totalCount);
@@ -629,6 +630,9 @@ function renderMonsterCard(monster, visuals) {
     if (monster.spawn) {
         metaBlocks.push(renderMetaBlock("출현", monster.spawn));
     }
+    for (const stat of monster.stats ?? []) {
+        metaBlocks.push(renderMetaBlock(stat.label, stat.value));
+    }
     if (monster.detection) {
         metaBlocks.push(renderMetaBlock("감지·발동", monster.detection));
     }
@@ -688,11 +692,12 @@ function renderRelease(release) {
         <section class="game-release" aria-label="공개 버전과 업데이트 내역">
             <div class="release-meta">
                 <strong>${escapeHtml(release.version)}</strong>
+                ${release.buildId ? `<span>빌드 ${escapeHtml(release.buildId)}</span>` : ""}
                 <span>${escapeHtml(release.releasedAt)} 배포</span>
                 <span>${escapeHtml(release.verifiedAt)} 기준</span>
             </div>
             <details class="release-details">
-                <summary>업데이트 내역과 공식 출처</summary>
+                <summary>업데이트 내역과 출처</summary>
                 ${release.history?.length ? `<ol class="patch-history">${release.history.map(event => `
                     <li><strong>${escapeHtml(event.version)}</strong>
                     <time>${escapeHtml(event.releasedAt)}</time>
@@ -1138,7 +1143,11 @@ function normalizeSearchText(value) {
     return String(value ?? "").toLocaleLowerCase("ko").replace(/\s+|,(?=\d{3}\b)/g, "");
 }
 
-function getRecordSearchText(entry) {
+function getRecordSearchText(entry, scrapById) {
+    const scrapTerms = (entry.loot?.items ?? []).flatMap(({ id }) => {
+        const item = scrapById?.get(id);
+        return item ? [item.name, item.nameKr, ...(item.aliases ?? [])] : [];
+    });
     return [
         entry.id,
         entry.name,
@@ -1148,6 +1157,7 @@ function getRecordSearchText(entry) {
         entry.caution,
         entry.versionNote,
         entry.version,
+        ...scrapTerms,
         ...(entry.spawnMonsters ?? []).flatMap((monster) => [monster.name, monster.nameKr, monster.chance]),
         ...(Array.isArray(entry.aliases) ? entry.aliases : []),
         ...(Array.isArray(entry.stats)

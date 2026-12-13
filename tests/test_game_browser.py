@@ -44,7 +44,7 @@ class GameBrowserTests(unittest.TestCase):
                 guide = next(topic for topic in data["guides"] if topic["id"] == "starter")
                 embed, files = build_game_browser_response(game, "guides", "starter")
                 self.assertFalse(files)
-                self.assertEqual(len(embed.fields), 3)
+                self.assertEqual(len(embed.fields), 4 if game == "LethalCompany" else 3)
                 self.assertEqual([f.name for f in embed.fields], [g["title"] for g in guide["groups"]])
                 for field, group in zip(embed.fields, guide["groups"]):
                     self.assertLessEqual(len(field.value), 1024)

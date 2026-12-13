@@ -4,11 +4,23 @@ function comparisonRows(selected, moon, visuals) {
     const row = (name, value) => rows.push(`<tr><th scope="row">${escape(name)}</th>${selected.map(entry =>
         `<td>${value(entry) || '<span class="missing-value">자료 없음</span>'}</td>`).join("")}</tr>`);
     if (moon) {
-        row("이동 비용", m => m.price === 0 ? "무료" : "$" + Number(m.price).toLocaleString("en-US"));
+        row("이동 비용", m => m.price === 0 ? "무료" : `${Number(m.price).toLocaleString("ko-KR")} 크레딧`);
         row("터미널", m => escape(m.terminalCommand));
+        if (selected.some(entry => entry.loot)) {
+            for (const [id, label] of Object.entries(moonInteriorNames)) {
+                row(`${label} 확률`, m => {
+                    if (!m.interiors?.length) return "해당 없음";
+                    const weight = m.interiors.find(interior => interior.id === id)?.weight;
+                    return formatOdds(weight, totalWeight(m.interiors));
+                });
+            }
+            row("기본 스크랩 개수", m => m.loot ? `${m.loot.min}~${m.loot.max}개` : "해당 없음");
+            row("기본 풀 이론 평균", m => m.loot ? `${m.loot.expectedCredits.toLocaleString("ko-KR")} 크레딧` : "해당 없음");
+            row("골드바 1회 추첨 비중", m => m.loot ? goldBarOdds(m.loot) : "해당 없음");
+        }
         const creatures = new Map();
         for (const entry of selected) {
-            for (const s of entry.spawnMonsters) {
+            for (const s of entry.spawnMonsters ?? []) {
                 const rate = parseSpawnRate(s.chance);
                 if (!rate) continue;
                 const key = s.name + "/" + rate.zone;
@@ -40,7 +52,7 @@ function bindComparison(root, records, initial, visuals, share) {
     let note = "게임에서 확인된 체력과 행동을 함께 표시합니다.";
     if (visuals.hpScale) note = "막대는 기본 체력입니다. 빗금은 늘어날 수 있는 체력입니다.";
     if (visuals.shovelHealth) note = "처치에 필요한 삽 유효 타격을 비교합니다. 빗금은 조건에 따른 추가 횟수입니다.";
-    if (moon) note = "실내와 외부의 기본 출현 비율입니다. 목록에 없는 몬스터의 비율은 알 수 없습니다.";
+    if (moon) note = "실내 맵은 레이아웃 추첨 확률입니다. 몬스터와 골드바는 기본 가중치의 비중입니다.";
     function render() {
         const selected = choices.map(key => records.get(key));
         const picker = (key, index) => `<label>${moon ? "달" : "몬스터"} ${index + 1}

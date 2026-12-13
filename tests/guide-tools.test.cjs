@@ -16,8 +16,9 @@ test("할당량 부족액, 마감일 보너스 하한 및 조기 매각을 계�
     const result = (...args) => ({ ...env.quotaResult(...args) });
     assert.deepEqual(result(130, 0, 3), {remaining: 130, bonus: 0, total: 0});
     assert.deepEqual(result(130, 785, 0), {remaining: 0, bonus: 116, total: 901});
+    assert.deepEqual(result(130, 130, 2), {remaining: 0, bonus: 30, total: 160});
     assert.equal(result(130, 131, 0).bonus, 0);
-    assert.equal(result(130, 151, 3).bonus, 34);
+    assert.equal(result(130, 151, 3).bonus, 49);
 });
 
 test("레포 구매 횟수를 매번 반영하고 각 구매액을 천 단위로 올린다", () => {
@@ -51,7 +52,7 @@ test("두 게임의 공략 링크가 고유하고 실제 이미지와 모든 주
                 for (const entry of group.entries ?? []) {
                     const fragment = guide.id + "-" + entry.id;
                     assert.equal(urls.get(fragment).subtabId,guide.id);
-                    const html = guide.id === "maps" ? env.renderMoonCard(entry, visuals.byName)
+                    const html = guide.id === "maps" && entry.interiors ? env.renderMoonCard(entry, visuals)
                         : env.renderRecordCard(guide, group, entry);
                     assert.ok(html.includes('id="' + fragment + '"'));
                     for (const key of ["versionNote","caution"]) {
@@ -87,4 +88,27 @@ test("리썰 컴퍼니 도감과 비교표에 삽 기준을 표시하고 처치 
     assert.match(compared, /솔로: 삽 2회.*멀티: 삽 8회/);
     assert.match(compared, /삽 무효/);
     assert.equal([...compared.matchAll(/data-base-hp=/g)].length, 2);
+});
+
+test("달 요약표·카드·비교표에 실내 확률, 스크랩 수량과 골드바 비중을 표시한다", () => {
+    const mapGuide = lethal.guides.find(g => g.id === "maps");
+    const entries = mapGuide.groups.flatMap(group => group.entries);
+    const artifice = entries.find(entry => entry.id === "artifice");
+    const gordion = entries.find(entry => entry.id === "gordion");
+    const visuals = env.buildGuideVisuals(lethal.guides, lethal.slug);
+    const overview = env.renderMoonOverview(entries);
+    const card = env.renderMoonCard(artifice, visuals);
+    assert.equal([...overview.matchAll(/href="#maps-/g)].length, 11);
+    assert.match(overview, />Factory<.*>Mansion<.*>Mineshaft</);
+    assert.match(overview, /#maps-dine" lang="en">7 Dine<[^\n]*\n[^\n]*92\.59%[^\n]*\n[^\n]*200~249개/);
+    assert.match(card, /#maps-artifice" lang="en">68 Artifice/);
+    assert.match(card, /Mineshaft 선택 시<\/dt><dd>32~36개/);
+    assert.match(card, /골드바 1회 추첨 비중<\/dt><dd>2\.36%/);
+    assert.match(card, /#scrap-gold-bar[^\n]*\n[^\n]*2\.36%[^\n]*102~209 크레딧/);
+    const searchText = card.match(/data-record-search="([^"]*)"/)[1];
+    assert.match(searchText, /아티피스/);
+    assert.match(searchText, /골드바/);
+    const compared = env.comparisonRows([artifice, gordion], true, visuals);
+    assert.match(compared, /Mineshaft 확률<\/th><td>49\.77%<\/td><td>해당 없음/);
+    assert.match(compared, /골드바 1회 추첨 비중<\/th><td>2\.36%<\/td>/);
 });

@@ -15,7 +15,7 @@ const { buildGuideVisuals, parseSpawnRate, parseMonsterHp, parseShovelHits } = v
 test("구역별 기본 출현 비율은 0~100 범위에서 원문의 소수 자릿수를 유지한다", () => {
     for (const [zone, label, value] of [
         ["실내", "25.33%", 25.33], ["외부", "45.00%", 45],
-        ["외부", "0.52%", 0.52], ["실내", "7.5%", 7.5],
+        ["외부", "0.52%", 0.52], ["주간", "7.5%", 7.5],
         ["실내", "0%", 0], ["외부", "100%", 100],
     ]) {
         const result = parseSpawnRate(`${zone} 기본 ${label}`);
@@ -31,17 +31,17 @@ test("구역별 기본 출현 비율은 0~100 범위에서 원문의 소수 자�
     }
 });
 
-test("달 11곳의 38개 출현 항목을 영문명으로 이미지가 있는 몬스터 14종과 연결한다", () => {
+test("달 11곳의 실내·외부·주간 출현 항목을 몬스터 도감과 연결한다", () => {
     const index = buildGuideVisuals(lethal.guides, lethal.slug);
     const maps = lethal.guides.find(topic => topic.id === "maps");
-    const moons = maps.groups.flatMap(group => group.entries);
+    const moons = maps.groups.flatMap(group => group.entries).filter(moon => moon.spawnMonsters);
     const names = new Set();
     let count = 0;
     assert.equal(moons.length, 11);
     for (const moon of moons) {
         for (const spawn of moon.spawnMonsters) {
             const monster = index.byName.get(spawn.name);
-            assert.ok(monster?.image, spawn.name);
+            assert.ok(monster, spawn.name);
             assert.ok(parseSpawnRate(spawn.chance), spawn.chance);
             const rows = index.byMonster.get(monster.id);
             assert.equal(rows.filter(row => row.moon === moon && row.spawn === spawn).length, 1);
@@ -49,8 +49,8 @@ test("달 11곳의 38개 출현 항목을 영문명으로 이미지가 있는 �
             count++;
         }
     }
-    assert.equal(count, 38);
-    assert.equal(names.size, 14);
+    assert.equal(count, 217);
+    assert.equal(names.size, 28);
     assert.equal([...index.byMonster.values()].flat().length, count);
 });
 

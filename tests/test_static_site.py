@@ -106,7 +106,7 @@ class StaticSiteContractTests(unittest.TestCase):
                 }
                 starter = next(topic for topic in game["guides"] if topic["id"] == "starter")
                 self.assertFalse(starter["entrySelectable"])
-                self.assertEqual(len(starter["groups"]), 3)
+                self.assertEqual(len(starter["groups"]), 4 if game["slug"] == "LethalCompany" else 3)
                 for step in starter["groups"]:
                     self.assertTrue(step["items"])
                     self.assertTrue(step["related"])
@@ -146,6 +146,7 @@ class StaticSiteContractTests(unittest.TestCase):
         self.assertIn("포니", by_href["./games/REPO.html#monster-pony"]["title"])
         self.assertIn("Charging Orb", by_href["./games/REPO.html#items-recharge-orb"]["keywords"])
         self.assertIn("Shovel", by_href["./games/LethalCompany.html#items-shovel"]["keywords"])
+        self.assertEqual(by_href["./games/LethalCompany.html#scrap-gold-bar"]["title"], "골드바")
         self.assertIn("배그", by_href["./games/PUBG.html"]["keywords"])
         self.assertEqual(by_href["./games/Thunderstore.html#install-run"]["topic"], "설치부터 실행")
 

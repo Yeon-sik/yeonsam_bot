@@ -273,7 +273,6 @@
 }
 .moon-overview h4 { margin: 0; font-size: 1.4rem; }
 .moon-overview h4 a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; color: var(--text); }
-.moon-overview h4 span { color: var(--text-muted); font-size: 1rem; font-weight: 500; }
 .moon-overview h4 svg { width: 16px; height: 16px; color: var(--text-muted); }
 .moon-overview h4 a:hover, .moon-overview h4 a:hover svg { color: var(--pink); }
 .moon-facts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 20px 0; }
@@ -282,10 +281,24 @@
 .moon-facts dd { margin: 0; color: var(--aqua); font-weight: 700; }
 .moon-facts code { color: var(--text); font-family: Consolas, monospace; }
 .moon-overview p { margin: 0; color: #e4e1f2; line-height: 1.8; }
-.spawn-heading, .spawn-row, .spawn-caption { display: flex; align-items: center; }
-.spawn-heading { justify-content: space-between; margin-bottom: 6px; }
-.spawn-heading h5, .monster-moons h4 { margin: 0; font-size: 1rem; }
-.spawn-heading span, .monster-moons p { color: var(--text-muted); font-size: .85rem; }
+.moon-data { display: grid; align-content: start; gap: 20px; min-width: 0; }
+.moon-data h5 { margin: 0 0 8px; font-size: 1rem; }
+.moon-data details, .monster-moons { border-top: 1px solid var(--line); }
+.moon-data summary, .monster-moons summary { padding: 9px 0; cursor: pointer; font-weight: 700; }
+.interior-odds + .interior-odds { margin-top: 8px; }
+.interior-odds > div { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.interior-odds .stat-track { --stat-color: var(--aqua); height: 6px; }
+.moon-data .moon-facts { margin: 6px 0 10px; }
+.moon-summary { margin: 0 0 30px; }
+.moon-summary-scroll { overflow-x: auto; }
+.moon-summary .moon-loot-table { min-width: 490px; }
+.moon-loot-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.moon-loot-table th, .moon-loot-table td { padding: 7px 5px; border-bottom: 1px solid var(--line); }
+.moon-loot-table th { text-align: left; }
+.moon-loot-table td, .moon-loot-table th:not(:first-child) { text-align: right; white-space: nowrap; }
+.moon-loot-table tbody span { display: block; color: var(--text-muted); font-weight: 400; }
+.spawn-row, .spawn-caption { display: flex; align-items: center; }
+.monster-moons p { color: var(--text-muted); font-size: .85rem; }
 .spawn-row {
     --stat-color: var(--aqua);
     color: var(--text);
@@ -294,6 +307,7 @@
     padding: 10px 0;
 }
 .spawn-row[data-zone="외부"] { --stat-color: var(--pink); }
+.spawn-row[data-zone="주간"] { --stat-color: #ffd988; }
 .spawn-row + .spawn-row { border-top: 1px solid var(--line); }
 .spawn-row img { border-radius: 6px; padding: 3px; object-fit: contain; }
 .spawn-metric { flex: 1; min-width: 0; }
@@ -511,7 +525,6 @@ a.spawn-row:hover svg { color: var(--stat-color); }
     .spawn-row { gap: 10px; }
     .spawn-row img { width: 60px; height: 60px; }
     .spawn-caption { gap: 5px; flex-wrap: wrap; }
-    .spawn-heading { margin-bottom: 0; }
     .spawn-metric .stat-track { margin-top: 6px; height: 6px; }
     .monster-moons .spawn-row { padding-block: 6px; }
     .detail-card-media, .monster-card, .monster-meta-list { grid-template-columns: minmax(0, 1fr); }
