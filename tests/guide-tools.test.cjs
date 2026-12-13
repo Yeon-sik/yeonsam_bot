@@ -81,12 +81,16 @@ test("리썰 컴퍼니 도감과 비교표에 삽 기준을 표시하고 처치 
     assert.match(panel.innerHTML, /삽 <strong>6–12회<\/strong>/);
     assert.match(panel.innerHTML, /비교 기준 38회/);
     assert.match(panel.innerHTML, /data-monster-search="[^"]*머리:삽6회/);
+    const jesterLink = panel.innerHTML.match(/<a [^>]*href="#monster-jester"[^>]*>[\s\S]*?<\/a>/)?.[0];
+    assert.match(jesterLink ?? "", /<strong>처치 불가<\/strong>/);
+    const jester = category.monsters.find(monster => monster.id === "jester");
+    assert.match(env.renderMonsterCard(jester, visuals), /<strong>처치 불가<\/strong>/);
 
     const monsters = ["eyeless-dog", "butler", "jester"].map(id => category.monsters.find(m => m.id === id));
     const compared = env.comparisonRows(monsters, false, visuals);
     assert.match(compared, /몸통: 삽 12회.*머리: 삽 6회/);
     assert.match(compared, /솔로: 삽 2회.*멀티: 삽 8회/);
-    assert.match(compared, /삽 무효/);
+    assert.match(compared, /<strong>처치 불가<\/strong>/);
     assert.equal([...compared.matchAll(/data-base-hp=/g)].length, 2);
 });
 

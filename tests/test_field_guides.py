@@ -102,6 +102,11 @@ class FieldGuideTests(unittest.TestCase):
         self.assertIn("기본 26~30개 · Mineshaft 32~36개", results["스크랩 생성과 가치"])
         self.assertIn("골드바 1회 추첨 비중 2.36%", results["스크랩 생성과 가치"])
 
+    def test_lethal_monster_embed_displays_unkillable_status(self):
+        embed = build_game_browser_embed("LethalCompany", "guides", "monsters", "jester")
+        fields = {field.name: field.value for field in embed.fields}
+        self.assertEqual(fields["체력·처치"], "처치 불가")
+
     def test_valuables_distinguish_price_change_from_measured_value(self):
         items = {entry["id"]: entry for entry in records(guide("REPO", "valuables"))}
         self.assertEqual(items["music-box"]["priceRange"], "$3,500~$4,500")

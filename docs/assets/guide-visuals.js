@@ -67,6 +67,9 @@ function renderStatTrack(value, scale, upper = value) {
 }
 
 function renderHpChart(monster, { hpByMonster, hpScale: scale, shovelHealth }, compact = false) {
+    if (shovelHealth && monster.health === "처치 불가") {
+        return '<span class="hp-chart"><span class="hp-value"><strong>처치 불가</strong></span></span>';
+    }
     const hp = hpByMonster.get(monster.id);
     if (!hp || !scale) return "";
     const changing = hp.base !== hp.max;

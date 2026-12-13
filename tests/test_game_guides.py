@@ -99,14 +99,24 @@ class GameGuideDataTests(unittest.TestCase):
     def test_lethal_company_combat_and_section_fields(self):
         guide = get_monster_guide(load_game("LethalCompany"))
         allowed_sections = {"inside", "outside", "daytime", "company", "dummy"}
+        unkillable = {"coil-head", "jester", "earth-leviathan", "circuit-bees", "roaming-locust",
+                      "barber", "ghost-girl", "mask-hornets", "spore-lizard", "company-monster"}
+        alternative = {"hygrodere", "old-bird", "cadaver-growth", "vain-shrouds"}
 
         for monster in guide["monsters"]:
             with self.subTest(monster=monster["id"]):
                 self.assertIn(monster["section"], allowed_sections)
                 self.assertTrue(monster.get("detection"))
-                if monster["section"] != "dummy":
-                    health = monster["health"]
+                health = monster["health"]
+                self.assertEqual(health == "처치 불가", monster["id"] in unkillable)
+                if monster["section"] != "dummy" and monster["id"] not in unkillable | alternative:
                     self.assertTrue("삽" in health and "칼" in health)
+        monsters = monsters_by_id("LethalCompany")
+        self.assertIn("Earth Leviathan", monsters["old-bird"]["health"])
+        self.assertIn("Spike Trap", monsters["hygrodere"]["health"])
+        self.assertIn("Weed Killer", monsters["cadaver-growth"]["health"])
+        self.assertIn("Weed Killer", monsters["vain-shrouds"]["health"])
+        self.assertEqual(monsters["maneater"]["health"], "유아: 처치 불가 · 성체: 삽 5회 / 칼 5회")
 
     def test_repo_combat_fields(self):
         guide = get_monster_guide(load_game("REPO"))
