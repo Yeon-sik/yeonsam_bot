@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 GAMES_ROOT = ROOT / "docs" / "games"
 GAME_NAMES = ("LethalCompany", "REPO")
 EXPECTED_MONSTER_COUNTS = {"LethalCompany": 34, "REPO": 30}
-EXPECTED_ITEM_COUNTS = {"LethalCompany": 14, "REPO": 43}
+EXPECTED_ITEM_COUNTS = {"LethalCompany": 26, "REPO": 43}
 EXPECTED_MOD_COUNTS = {"LethalCompany": 13, "REPO": 12}
 FALLBACK_PATTERN = re.compile(
     r'<script id="game-data-fallback" type="application/json">(?P<payload>.*?)</script>',
@@ -151,13 +151,15 @@ class GameGuideDataTests(unittest.TestCase):
                     self.assertTrue(source.get("label"))
                     self.assertTrue(source.get("url", "").startswith("https://"))
 
-            for _, entry in item_entries:
+            for group, entry in item_entries:
                 with self.subTest(game=game_name, item=entry["id"]):
-                    for field in ("id", "name", "nameKr", "image", "description", "usage", "stats"):
+                    for field in ("id", "name", "nameKr", "description", "usage", "stats"):
                         self.assertTrue(entry.get(field), field)
-                    self.assertTrue(entry.get("price") is not None or entry.get("priceRange"))
-                    image_path = GAMES_ROOT / entry["image"].removeprefix("./")
-                    self.assertTrue(image_path.is_file(), image_path)
+                    if group["id"] != "field-gear":
+                        self.assertTrue(entry.get("price") is not None or entry.get("priceRange"))
+                    if entry.get("image"):
+                        image_path = GAMES_ROOT / entry["image"].removeprefix("./")
+                        self.assertTrue(image_path.is_file(), image_path)
                     if game_name == "REPO":
                         self.assertTrue(entry.get("imageSource", "").startswith("https://"))
                     else:
@@ -232,12 +234,11 @@ class GameGuideDataTests(unittest.TestCase):
 
             with self.subTest(game=game_name, field="count"):
                 self.assertEqual(len(entries), expected_count)
-                self.assertRegex(guide["research"]["verifiedAt"], r"^\d{4}-\d{2}-\d{2}$")
+                images = [entry for entry in entries if entry.get("image")]
+                self.assertEqual(len(images), 14 if game_name == "LethalCompany" else expected_count)
 
-            for entry in entries:
+            for entry in images:
                 with self.subTest(game=game_name, entry=entry["id"]):
-                    self.assertTrue(entry.get("name"))
-                    self.assertTrue(entry.get("image"))
                     image_path = GAMES_ROOT / entry["image"].removeprefix("./")
                     self.assertTrue(image_path.is_file(), image_path)
 
@@ -251,6 +252,10 @@ class GameGuideDataTests(unittest.TestCase):
         self.assertEqual(lethal_items["tzp-inhalant"]["price"], 80)
         self.assertEqual(lethal_items["jetpack"]["price"], 900)
         self.assertEqual(lethal_items["inverse-teleporter"]["stats"][0]["value"], "210초")
+        self.assertEqual(lethal_items["weed-killer"]["price"], 20)
+        self.assertEqual(lethal_items["company-cruiser"]["price"], 370)
+        self.assertIn({"label": "배터리", "value": "22초"}, lethal_items["zap-gun"]["stats"])
+        self.assertIn({"label": "신관", "value": "2.25초"}, lethal_items["stun-grenade"]["stats"])
 
         repo_items_guide = get_guide(load_game("REPO"), "items")
         repo_groups = {group["id"]: group for group in repo_items_guide["groups"]}

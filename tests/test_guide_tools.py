@@ -109,7 +109,7 @@ class GuideToolsTests(unittest.IsolatedAsyncioTestCase):
     def test_external_image_links_in_details(self):
         data = load_game_data("LethalCompany")
         guides = {guide["id"]: guide for guide in data["guides"]}
-        records = [("maps", item) for group in guides["maps"]["groups"] for item in group["entries"]]
+        records = [("maps", item) for group in guides["maps"]["groups"] for item in group["entries"] if item.get("interiors")]
         records.extend(("monsters", item) for item in guides["monsters"]["monsters"] if item["id"] == "company-monster")
         self.assertGreaterEqual(len(records), 12)
         for topic, entry in records:

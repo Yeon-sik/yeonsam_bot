@@ -903,6 +903,33 @@ def build_spawn_lines(spawns: list[dict]) -> str:
     )
 
 
+def add_moon_stats_fields(embed: discord.Embed, entry: dict):
+    interiors = entry.get("interiors", [])
+    total = sum(row["weight"] for row in interiors)
+    if total:
+        labels = {"factory": "Factory", "manor": "Mansion", "mineshaft": "Mineshaft"}
+        probabilities = " · ".join(
+            f"{labels.get(row['id'], row['id'])} {row['weight'] / total:.2%}"
+            for row in interiors
+        )
+        safe_add_embed_field(embed, name="실내 맵 확률", value=probabilities)
+
+    loot = entry.get("loot")
+    if not loot:
+        return
+    counts = f"기본 {loot['min']}~{loot['max']}개"
+    if loot["mineBonus"]:
+        bonus = loot["mineBonus"]
+        counts += f" · Mineshaft {loot['min'] + bonus}~{loot['max'] + bonus}개"
+    pool = loot["items"]
+    weight = sum(row["weight"] for row in pool)
+    gold = next((row["weight"] for row in pool if row["id"] == "gold-bar"), 0)
+    lines = [counts, f"기본 풀 이론 평균 {loot['expectedCredits']:,} 크레딧"]
+    if weight:
+        lines.append(f"골드바 1회 추첨 비중 {gold / weight:.2%}")
+    safe_add_embed_field(embed, name="스크랩 생성과 가치", value="\n".join(lines))
+
+
 def add_image_page(embed: discord.Embed, item: dict):
     url = item.get("imagePage")
     if url and is_http_url(url):
@@ -928,6 +955,7 @@ def add_record_entry_fields(embed: discord.Embed, data: dict, category_id: str, 
 
     if category_id == "maps":
         safe_add_embed_field(embed, name="입장료", value=str(item.get("price", "-")), inline=False)
+        add_moon_stats_fields(embed, item)
     elif "price" in item:
         safe_add_embed_field(embed, name="가격", value=str(item.get("price", "-")), inline=False)
     elif "priceRange" in item:
@@ -947,7 +975,7 @@ def add_record_entry_fields(embed: discord.Embed, data: dict, category_id: str, 
             safe_add_embed_field(embed, name=title, value=item[key])
 
     if item.get("spawnMonsters"):
-        safe_add_embed_field(embed, name="출현 몬스터 및 확률", value=build_spawn_lines(item["spawnMonsters"]), inline=False)
+        safe_add_embed_field(embed, name="몬스터 기본 출현 비중", value=build_spawn_lines(item["spawnMonsters"]), inline=False)
 
     install_link = item.get("installLink")
     if install_link:
@@ -1102,6 +1130,9 @@ def build_game_browser_embed(
                 value=clamp_field_value(str(matched_monster["health"])),
                 inline=False,
             )
+        stats_value = build_entry_stats_field_value(matched_monster)
+        if stats_value:
+            safe_add_embed_field(embed, name="게임 데이터", value=stats_value)
         if matched_monster.get("spawn"):
             embed.add_field(
                 name="출현",
