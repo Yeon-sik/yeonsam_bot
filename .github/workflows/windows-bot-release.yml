@@ -54,7 +54,7 @@ jobs:
             YeonsamBot.exe
             YeonsamBot.exe.sha256
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 1
 
   release:
     needs: build
@@ -76,3 +76,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             --verify-tag --generate-notes --title "연삼이 $GITHUB_REF_NAME" \
             YeonsamBot.exe YeonsamBot.exe.sha256
+
